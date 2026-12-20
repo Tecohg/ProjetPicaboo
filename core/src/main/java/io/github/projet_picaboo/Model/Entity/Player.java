@@ -1,4 +1,4 @@
-package io.github.projet_picaboo.Model.Entity;.\gradlew.bat :core:compileJava
+package io.github.projet_picaboo.Model.Entity;
 
 import com.badlogic.gdx.math.Rectangle;
 

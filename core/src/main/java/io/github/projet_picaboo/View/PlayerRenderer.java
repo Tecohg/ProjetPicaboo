@@ -1,37 +1,66 @@
+
 package io.github.projet_picaboo.View;
 
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 
 import io.github.projet_picaboo.Model.Entity.Player;
 
 public class PlayerRenderer {
 
-    private ShapeRenderer shapeRenderer;
+    private SpriteBatch batch;
+    private Texture playerTexture;
+    private Animation<TextureRegion> walkAnimation;
+    private float stateTime;
 
     public PlayerRenderer() {
-        shapeRenderer = new ShapeRenderer();
+        batch = new SpriteBatch();
+
+        playerTexture = new Texture(
+            Gdx.files.internal("Spirits/player.png")
+        );
+
+        TextureRegion[][] frames =
+            TextureRegion.split(playerTexture, 512, 256);
+
+        walkAnimation = new Animation<>(
+            0.2f,
+            frames[0]
+        );
+
+        walkAnimation.setPlayMode(Animation.PlayMode.LOOP);
+
+        stateTime = 0;
     }
 
     public void render(Player player, OrthographicCamera camera) {
 
-        shapeRenderer.setProjectionMatrix(camera.combined);
+        stateTime += Gdx.graphics.getDeltaTime();
 
-        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        TextureRegion currentFrame =
+            walkAnimation.getKeyFrame(stateTime);
 
-        shapeRenderer.setColor(0, 0, 1, 1);
+        batch.setProjectionMatrix(camera.combined);
 
-        shapeRenderer.rect(
+        batch.begin();
+
+        batch.draw(
+            currentFrame,
             player.getX(),
             player.getY(),
-            player.getBounds().width,
-            player.getBounds().height
+            40,
+            40
         );
 
-        shapeRenderer.end();
+        batch.end();
     }
 
     public void dispose() {
-        shapeRenderer.dispose();
+        batch.dispose();
+        playerTexture.dispose();
     }
 }
