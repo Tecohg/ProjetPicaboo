@@ -6,6 +6,7 @@ import com.badlogic.gdx.math.Rectangle;
 import java.util.List;
 
 import io.github.projet_picaboo.Model.Entity.Player;
+import io.github.projet_picaboo.Model.Entity.Player.Direction;
 
 public class InputController {
 
@@ -26,22 +27,34 @@ public class InputController {
 
         if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
             dx -= player.getVitesse() * delta;
+            player.setDirection(Direction.LEFT);
         }
 
         if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
             dx += player.getVitesse() * delta;
+            player.setDirection(Direction.RIGHT);
         }
 
         if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
             dy += player.getVitesse() * delta;
+            player.setDirection(Direction.UP);
         }
 
         if (Gdx.input.isKeyPressed(Input.Keys.DOWN)) {
             dy -= player.getVitesse() * delta;
+            player.setDirection(Direction.DOWN);
         }
 
-        if (collisionSystem.canMove(player.getBounds(), dx, dy, walls)) {
+        boolean moving = dx != 0 || dy != 0;
+
+        if (moving && collisionSystem.canMove(
+            player.getBounds(), dx, dy, walls)) {
+
             player.move(dx, dy);
+            player.setMoving(true);
+
+        } else {
+            player.setMoving(false);
         }
     }
 }

@@ -1,4 +1,3 @@
-
 package io.github.projet_picaboo.View;
 
 import com.badlogic.gdx.Gdx;
@@ -9,40 +8,90 @@ import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 
 import io.github.projet_picaboo.Model.Entity.Player;
+import io.github.projet_picaboo.Model.Entity.Player.Direction;
 
 public class PlayerRenderer {
-
+    private float playerWidth = 90;
+    private float playerHeight = 40;
     private SpriteBatch batch;
     private Texture playerTexture;
-    private Animation<TextureRegion> walkAnimation;
+
+    private TextureRegion[][] frames;
+
+    private Animation<TextureRegion> walkDown;
+    private Animation<TextureRegion> walkLeft;
+    private Animation<TextureRegion> walkRight;
+    private Animation<TextureRegion> walkUp;
+
     private float stateTime;
 
     public PlayerRenderer() {
+
         batch = new SpriteBatch();
 
         playerTexture = new Texture(
             Gdx.files.internal("Spirits/player.png")
         );
 
-        TextureRegion[][] frames =
-            TextureRegion.split(playerTexture, 512, 256);
+        frames = TextureRegion.split(playerTexture, 299, 256);
 
-        walkAnimation = new Animation<>(
-            0.2f,
-            frames[0]
-        );
-
-        walkAnimation.setPlayMode(Animation.PlayMode.LOOP);
-
+        walkDown = new Animation<>(0.18f, frames[0][1], frames[0][2]);
+        walkLeft = new Animation<>(0.18f, frames[1][1], frames[1][2]);
+        walkRight = new Animation<>(0.18f, frames[2][1], frames[2][2]);
+        walkUp = new Animation<>(0.18f, frames[3][1], frames[3][2]);
         stateTime = 0;
     }
 
     public void render(Player player, OrthographicCamera camera) {
 
-        stateTime += Gdx.graphics.getDeltaTime();
+        TextureRegion currentFrame;
 
-        TextureRegion currentFrame =
-            walkAnimation.getKeyFrame(stateTime);
+        if (player.isMoving()) {
+
+            stateTime += Gdx.graphics.getDeltaTime();
+
+            switch (player.getDirection()) {
+                case DOWN:
+                    currentFrame = walkDown.getKeyFrame(stateTime, true);
+                    break;
+
+                case LEFT:
+                    currentFrame = walkLeft.getKeyFrame(stateTime, true);
+                    break;
+
+                case RIGHT:
+                    currentFrame = walkRight.getKeyFrame(stateTime, true);
+                    break;
+
+                case UP:
+                    currentFrame = walkUp.getKeyFrame(stateTime, true);
+                    break;
+
+                default:
+                    currentFrame = frames[0][0];
+            }
+
+        } else {
+
+            stateTime = 0;
+
+            switch (player.getDirection()) {
+                case DOWN:
+                    currentFrame = frames[0][1];
+                    break;
+                case LEFT:
+                    currentFrame = frames[1][1];
+                    break;
+                case RIGHT:
+                    currentFrame = frames[2][1];
+                    break;
+                case UP:
+                    currentFrame = frames[3][1];
+                    break;
+                default:
+                    currentFrame = frames[0][1];
+            }
+        }
 
         batch.setProjectionMatrix(camera.combined);
 
@@ -50,10 +99,10 @@ public class PlayerRenderer {
 
         batch.draw(
             currentFrame,
-            player.getX(),
-            player.getY(),
-            40,
-            40
+            player.getX() - 16,
+            player.getY() - 8,
+            playerWidth,
+            playerHeight
         );
 
         batch.end();
