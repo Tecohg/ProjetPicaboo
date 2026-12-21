@@ -3,11 +3,12 @@ package io.github.projet_picaboo.Model.Entity;
 
 public class Monster extends Entity {
 
+    //variables
     private int pointsDeVie;
     private int experience;
     private int pieces;
     private boolean recompenseDonnee;
-
+    //constructeur
     public Monster(float x, float y, int pointsDeVie,
                    int experience, int pieces) {
         super(x, y);
@@ -16,7 +17,7 @@ public class Monster extends Entity {
         this.pieces = pieces;
         this.recompenseDonnee = false;
     }
-
+    //getters
     public int getPointsDeVie() {
         return pointsDeVie;
     }
@@ -29,6 +30,7 @@ public class Monster extends Entity {
         return pieces;
     }
 
+    //Setter et état
     public void recevoirDegats(int degats) {
         pointsDeVie -= degats;
 
@@ -46,7 +48,7 @@ public class Monster extends Entity {
     }
 
 
-
+    //faudrat m'expliquer a quoi ça sert -Raph
     public boolean isRecompenseDonnee() {
         return recompenseDonnee;
     }
