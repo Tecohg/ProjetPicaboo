@@ -24,4 +24,13 @@ public class CollisionSystem {
 
         return true;
     }
+
+
+
+
+    public boolean toucheMonstre(Rectangle player, Rectangle monster) {
+        return player.overlaps(monster);
+    }
+
+
 }

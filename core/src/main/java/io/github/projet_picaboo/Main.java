@@ -57,6 +57,7 @@ public class Main extends ApplicationAdapter {
     private Array<Monster> monsters;
     private MonsterLoader monsterLoader;
     private MonsterRenderer monsterRenderer;
+    private MonsterController monsterController;
     //-------------------------------------------------
 
     //initialise les éléments au lancement du jeu
@@ -120,6 +121,7 @@ public class Main extends ApplicationAdapter {
 
         playerRenderer = new PlayerRenderer();
         inputController = new InputController(player, walls);
+        monsterController = new MonsterController();
 
         //-----------------------------------------------
     }
@@ -137,6 +139,8 @@ public class Main extends ApplicationAdapter {
 
         //------------------Sarah------------------------------
         inputController.update(delta);
+
+        monsterController.update(player, monsters);
 
 
         // La caméra suit le joueur

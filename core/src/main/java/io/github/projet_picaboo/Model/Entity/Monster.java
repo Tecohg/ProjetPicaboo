@@ -1,14 +1,16 @@
 
 package io.github.projet_picaboo.Model.Entity;
 
+import com.badlogic.gdx.math.Rectangle;
+
 public class Monster extends Entity {
 
-    //variables
     private int pointsDeVie;
     private int experience;
     private int pieces;
     private boolean recompenseDonnee;
-    //constructeur
+    private Rectangle bounds;
+
     public Monster(float x, float y, int pointsDeVie,
                    int experience, int pieces) {
         super(x, y);
@@ -16,8 +18,13 @@ public class Monster extends Entity {
         this.experience = experience;
         this.pieces = pieces;
         this.recompenseDonnee = false;
+        this.bounds = new Rectangle(x, y, 32, 32);
     }
-    //getters
+
+    public Rectangle getBounds() {
+        return bounds;
+    }
+
     public int getPointsDeVie() {
         return pointsDeVie;
     }
@@ -30,7 +37,6 @@ public class Monster extends Entity {
         return pieces;
     }
 
-    //Setter et état
     public void recevoirDegats(int degats) {
         pointsDeVie -= degats;
 
@@ -47,8 +53,6 @@ public class Monster extends Entity {
     public void update(float delta) {
     }
 
-
-    //faudrat m'expliquer a quoi ça sert -Raph
     public boolean isRecompenseDonnee() {
         return recompenseDonnee;
     }
