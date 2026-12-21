@@ -21,6 +21,8 @@ import com.badlogic.gdx.math.Rectangle;
 
 import com.badlogic.gdx.utils.Array;
 import io.github.projet_picaboo.Loader.MonsterLoader;
+import io.github.projet_picaboo.Loader.MapLoader;
+import io.github.projet_picaboo.Model.GameWorld;
 
 
 import java.util.ArrayList;
@@ -34,6 +36,8 @@ public class Main extends ApplicationAdapter {
 
     //l'objet contenant la carte de tiled et tous ces elements
     private TiledMap map;
+    //le monde courant : carte, murs, entités, point de départ
+    private GameWorld world;
     //l'objet du renderer
     private OrthogonalTiledMapRenderer renderer;
 
@@ -59,7 +63,11 @@ public class Main extends ApplicationAdapter {
     @Override
     public void create() {
         //TmxMapLoader() est un lecteur de fichier, il lit le fichier .tmx (la map sur tiled)
-        map = new TmxMapLoader().load("maps/map1.tmx");
+        // AVANT : map = new TmxMapLoader().load("maps/map1.tmx");
+        // à la place de charger la carte avec TmxMapLoader, on demande à MapLoader
+        world = new MapLoader().load("maps/map1.tmx");
+        map = world.getMap();
+        walls = world.getWalls();
         //----------------Sarah---------creation walls--------
         playerHUD = new PlayerHUD();
         float mapWidth = map.getProperties().get("width", Integer.class)
@@ -76,18 +84,19 @@ public class Main extends ApplicationAdapter {
 
         System.out.println("Nombre de monstres : " + monsters.size);
     //-------------------------------------------------------------
-        walls = new ArrayList<>();
+        // à la place de faire une boucle qui lit walls, on utilise world.getWalls()
+        //walls = new ArrayList<>();
 
-        MapLayer collisionLayer = map.getLayers().get("collisions");
+        //MapLayer collisionLayer = map.getLayers().get("collisions");
 
-        for (MapObject object : collisionLayer.getObjects()) {
+        /*for (MapObject object : collisionLayer.getObjects()) {
             if (object instanceof RectangleMapObject) {
                 Rectangle rectangle =
                     ((RectangleMapObject) object).getRectangle();
 
                 walls.add(rectangle);
             }
-        }
+        }*/
         System.out.println("Nombre de murs : " + walls.size());
 
         //-----------------------------------------
@@ -104,7 +113,9 @@ public class Main extends ApplicationAdapter {
         camera.position.set(240,240,0);
 
       //  ---------------Sarah------------------------
-        player = new Player(240, 240, 100);
+        // AVANT : player = new Player(240, 240, 100);
+        // maintenant on démarre sur le PlayerSpawn de Tiled
+        player = new Player(world.getSpawnX(), world.getSpawnY(), 100);
 
 
         playerRenderer = new PlayerRenderer();
