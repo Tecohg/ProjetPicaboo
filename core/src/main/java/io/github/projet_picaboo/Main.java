@@ -8,11 +8,12 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.ScreenUtils;
 //--------------------Sarah--------------------------
+import io.github.projet_picaboo.View.*;
 import com.badlogic.gdx.Gdx;
 import java.util.ArrayList;
 import io.github.projet_picaboo.Model.Entity.Player;
-import io.github.projet_picaboo.Controller.InputController;
-import io.github.projet_picaboo.View.PlayerRenderer;
+import io.github.projet_picaboo.Controller.*;
+
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
@@ -38,6 +39,7 @@ public class Main extends ApplicationAdapter {
     //l'objet etant la caméra
     private OrthographicCamera camera;
   //  -----------------Sarah---------------------------
+    private PlayerHUD playerHUD;
 
     private float mapWidth;
     private float mapHeight;
@@ -53,6 +55,7 @@ public class Main extends ApplicationAdapter {
         //TmxMapLoader() est un lecteur de fichier, il lit le fichier .tmx (la map sur tiled)
         map = new TmxMapLoader().load("maps/map1.tmx");
         //----------------Sarah---------creation walls--------
+        playerHUD = new PlayerHUD();
         float mapWidth = map.getProperties().get("width", Integer.class)
             * map.getProperties().get("tilewidth", Integer.class);
 
@@ -146,6 +149,7 @@ public class Main extends ApplicationAdapter {
         renderer.render();
         //---------------Sarah-----------------
         playerRenderer.render(player, camera);
+        playerHUD.render(player);
         //--------------------------------------
 
     }
@@ -160,6 +164,7 @@ public class Main extends ApplicationAdapter {
         //-------------Sarah-----------
 
             playerRenderer.dispose();
+            playerHUD.dispose();
         //-------------------------------
     }
 }
