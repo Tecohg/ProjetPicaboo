@@ -11,7 +11,7 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import io.github.projet_picaboo.View.*;
 import com.badlogic.gdx.Gdx;
 import java.util.ArrayList;
-import io.github.projet_picaboo.Model.Entity.Player;
+import io.github.projet_picaboo.Model.Entity.*;
 import io.github.projet_picaboo.Controller.*;
 
 import com.badlogic.gdx.maps.MapLayer;
@@ -39,6 +39,8 @@ public class Main extends ApplicationAdapter {
     //l'objet etant la caméra
     private OrthographicCamera camera;
   //  -----------------Sarah---------------------------
+  private List<Piece> pieces;
+    private PieceController pieceController;
     private PlayerHUD playerHUD;
 
     private float mapWidth;
