@@ -11,8 +11,8 @@ import io.github.projet_picaboo.Model.Entity.Player;
 import io.github.projet_picaboo.Model.Entity.Player.Direction;
 
 public class PlayerRenderer {
-    private float playerWidth = 90;
-    private float playerHeight = 40;
+    private float playerWidth = 32;
+    private float playerHeight = 32;
     private SpriteBatch batch;
     private Texture playerTexture;
 

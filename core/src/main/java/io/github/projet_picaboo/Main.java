@@ -19,7 +19,8 @@ import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.math.Rectangle;
 
-
+import com.badlogic.gdx.utils.Array;
+import io.github.projet_picaboo.Loader.MonsterLoader;
 
 
 import java.util.ArrayList;
@@ -49,6 +50,9 @@ public class Main extends ApplicationAdapter {
     private InputController inputController;
     private PlayerRenderer playerRenderer;
     private List<Rectangle> walls;
+    private Array<Monster> monsters;
+    private MonsterLoader monsterLoader;
+    private MonsterRenderer monsterRenderer;
     //-------------------------------------------------
 
     //initialise les éléments au lancement du jeu
@@ -63,6 +67,14 @@ public class Main extends ApplicationAdapter {
 
         float mapHeight = map.getProperties().get("height", Integer.class)
             * map.getProperties().get("tileheight", Integer.class);
+        monsterLoader = new MonsterLoader();
+
+        MapLayer entityLayer = map.getLayers().get("entites");
+
+        monsters = monsterLoader.chargerMonstres(entityLayer);
+        monsterRenderer = new MonsterRenderer();
+
+        System.out.println("Nombre de monstres : " + monsters.size);
     //-------------------------------------------------------------
         walls = new ArrayList<>();
 
@@ -152,6 +164,7 @@ public class Main extends ApplicationAdapter {
         //---------------Sarah-----------------
         playerRenderer.render(player, camera);
         playerHUD.render(player);
+        monsterRenderer.render(monsters, camera);
         //--------------------------------------
 
     }
@@ -167,6 +180,7 @@ public class Main extends ApplicationAdapter {
 
             playerRenderer.dispose();
             playerHUD.dispose();
+        monsterRenderer.dispose();
         //-------------------------------
     }
 }

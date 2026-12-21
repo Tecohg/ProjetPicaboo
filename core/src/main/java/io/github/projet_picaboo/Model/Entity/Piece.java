@@ -1,3 +1,4 @@
+
 package io.github.projet_picaboo.Model.Entity;
 
 public class Piece extends Entity {
