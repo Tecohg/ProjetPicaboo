@@ -1,13 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="73">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="86">
  <tileset firstgid="1" name="TX Tileset Grass" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="../tilesets/TX Tileset Grass.png" width="256" height="256"/>
  </tileset>
  <tileset firstgid="65" source="../tilesets/Stone Ground.tsx"/>
  <tileset firstgid="129" source="../tilesets/Scene Overview.tsx"/>
- <objectgroup id="5" name="collisions" offsetx="-0.852046" offsety="0.852046"/>
- <objectgroup id="6" name="entites">
-  <object id="5" type="PlayerSpawn" x="519.666" y="391.711">
+ <objectgroup id="5" name="collisions" offsetx="-0.852046" offsety="0.852046">
+  <object id="73" x="998.852" y="3.14795" width="253" height="537"/>
+  <object id="74" x="355.852" y="-38.852" width="99" height="348"/>
+  <object id="76" x="390.852" y="443.148" width="31" height="45"/>
+  <object id="79" x="528.852" y="445.148" width="32" height="34"/>
+ </objectgroup>
+ <objectgroup id="6" name="entites" offsetx="-13" offsety="-5">
+  <object id="5" name="player" type="PlayerSpawn" x="519.666" y="391.711">
+   <point/>
+  </object>
+  <object id="83" name="monster1" type="Monster" x="787" y="483">
+   <properties>
+    <property name="experience" type="int" value="10"/>
+    <property name="pieces" type="int" value="5"/>
+    <property name="pointsDeVie" type="int" value="30"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="84" x="545" y="267">
+   <point/>
+  </object>
+  <object id="85" x="818" y="338">
    <point/>
   </object>
  </objectgroup>

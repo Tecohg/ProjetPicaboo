@@ -1,23 +1,35 @@
 
 package io.github.projet_picaboo.Controller;
 
+import com.badlogic.gdx.utils.Array;
+import com.badlogic.gdx.math.Rectangle;
+
 import io.github.projet_picaboo.Model.Entity.Player;
-import io.github.projet_picaboo.Model.Entity.Monster;
+import io.github.projet_picaboo.Model.Entity.Piece;
 
-public class RewardSystem {
+public class PieceController {
 
-    public void donnerRecompense(Player player, Monster monster) {
+    public void update(Player player, Array<Piece> pieces) {
 
-        if (monster.estVaincu() && !monster.isRecompenseDonnee()) {
+        for (Piece piece : pieces) {
 
-            player.gagnerExperience(monster.getExperience());
-            player.gagnerPieces(monster.getPieces());
+            if (!piece.isRamassee()) {
 
-            monster.setRecompenseDonnee(true);
+                Rectangle pieceBounds = new Rectangle(
+                    piece.getX(),
+                    piece.getY(),
+                    16,
+                    16
+                );
 
-            System.out.println("Monstre vaincu !");
-            System.out.println("Experience gagnee : " + monster.getExperience());
-            System.out.println("Pieces gagnees : " + monster.getPieces());
+                if (player.getBounds().overlaps(pieceBounds)) {
+
+                    player.gagnerPieces(piece.getValeur());
+                    piece.ramasser();
+
+                    System.out.println("Piece ramassee !");
+                }
+            }
         }
     }
 }
