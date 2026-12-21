@@ -7,7 +7,8 @@ public class Player extends Entity {
     public enum Direction {
         DOWN, LEFT, RIGHT, UP
     }
-
+    private int experience;
+    private int pieces;
     private float vitesse;
     private Rectangle bounds;
     private Direction direction;
@@ -20,6 +21,8 @@ public class Player extends Entity {
         this.bounds = new Rectangle(x, y, 16, 16);
         this.direction = Direction.DOWN;
         this.moving = false;
+        this.experience = 0;
+        this.pieces = 0;
     }
 
     public float getVitesse() {
@@ -36,6 +39,23 @@ public class Player extends Entity {
 
     public void setDirection(Direction direction) {
         this.direction = direction;
+    }
+
+
+    public int getExperience() {
+        return experience;
+    }
+
+    public int getPieces() {
+        return pieces;
+    }
+
+    public void gagnerExperience(int montant) {
+        experience += montant;
+    }
+
+    public void gagnerPieces(int montant) {
+        pieces += montant;
     }
 
     public boolean isMoving() {
