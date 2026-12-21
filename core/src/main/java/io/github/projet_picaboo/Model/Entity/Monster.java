@@ -6,6 +6,7 @@ public class Monster extends Entity {
     private int pointsDeVie;
     private int experience;
     private int pieces;
+    private boolean recompenseDonnee;
 
     public Monster(float x, float y, int pointsDeVie,
                    int experience, int pieces) {
@@ -13,6 +14,7 @@ public class Monster extends Entity {
         this.pointsDeVie = pointsDeVie;
         this.experience = experience;
         this.pieces = pieces;
+        this.recompenseDonnee = false;
     }
 
     public int getPointsDeVie() {
@@ -41,5 +43,15 @@ public class Monster extends Entity {
 
     @Override
     public void update(float delta) {
+    }
+
+
+
+    public boolean isRecompenseDonnee() {
+        return recompenseDonnee;
+    }
+
+    public void setRecompenseDonnee(boolean recompenseDonnee) {
+        this.recompenseDonnee = recompenseDonnee;
     }
 }

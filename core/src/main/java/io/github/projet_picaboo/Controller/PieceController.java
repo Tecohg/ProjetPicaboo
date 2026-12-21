@@ -1,24 +1,23 @@
+
 package io.github.projet_picaboo.Controller;
 
-import java.util.List;
-
-import io.github.projet_picaboo.Model.Entity.Piece;
 import io.github.projet_picaboo.Model.Entity.Player;
+import io.github.projet_picaboo.Model.Entity.Monster;
 
-public class PieceController {
+public class RewardSystem {
 
-    public void update(Player player, List<Piece> pieces) {
+    public void donnerRecompense(Player player, Monster monster) {
 
-        for (Piece piece : pieces) {
+        if (monster.estVaincu() && !monster.isRecompenseDonnee()) {
 
-            if (!piece.isRamassee()
-                && player.getBounds().contains(piece.getX(), piece.getY())) {
+            player.gagnerExperience(monster.getExperience());
+            player.gagnerPieces(monster.getPieces());
 
-                player.gagnerPieces(piece.getValeur());
-                piece.ramasser();
+            monster.setRecompenseDonnee(true);
 
-                System.out.println("Piece ramassee !");
-            }
+            System.out.println("Monstre vaincu !");
+            System.out.println("Experience gagnee : " + monster.getExperience());
+            System.out.println("Pieces gagnees : " + monster.getPieces());
         }
     }
 }

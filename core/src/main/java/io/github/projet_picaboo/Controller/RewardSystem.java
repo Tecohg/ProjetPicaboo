@@ -2,16 +2,22 @@
 package io.github.projet_picaboo.Controller;
 
 import io.github.projet_picaboo.Model.Entity.Player;
+import io.github.projet_picaboo.Model.Entity.Monster;
 
 public class RewardSystem {
 
-    public void donnerRecompense(Player player, int experience, int pieces) {
+    public void donnerRecompense(Player player, Monster monster) {
 
-        player.gagnerExperience(experience);
-        player.gagnerPieces(pieces);
+        if (monster.estVaincu() && !monster.isRecompenseDonnee()) {
 
-        System.out.println("Monstre vaincu !");
-        System.out.println("XP gagnee : " + experience);
-        System.out.println("Pieces gagnees : " + pieces);
+            player.gagnerExperience(monster.getExperience());
+            player.gagnerPieces(monster.getPieces());
+
+            monster.setRecompenseDonnee(true);
+
+            System.out.println("Monstre vaincu !");
+            System.out.println("Experience gagnee : " + monster.getExperience());
+            System.out.println("Pieces gagnees : " + monster.getPieces());
+        }
     }
 }
