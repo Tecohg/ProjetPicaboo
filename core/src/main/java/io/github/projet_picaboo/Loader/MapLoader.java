@@ -7,6 +7,7 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import io.github.projet_picaboo.Model.GameWorld;
+import io.github.projet_picaboo.Model.Entity.Entity;
 
 /** Lit une carte Tiled et remplit un GameWorld. */
 public class MapLoader {
@@ -17,6 +18,7 @@ public class MapLoader {
         GameWorld world = new GameWorld(map);
         loadWalls(map, world);
         loadSpawn(map, world);
+        loadEntities(map, world);
         return world;
     }
 
@@ -47,5 +49,25 @@ public class MapLoader {
             }
         }
         Gdx.app.log("MapLoader", "PlayerSpawn introuvable");
+    }
+
+    /** Crée les entités du calque "entites" et les ajoute au monde. */
+    private void loadEntities(TiledMap map, GameWorld world) {
+        MapLayer layer = map.getLayers().get("entites");
+        if (layer == null) {
+            Gdx.app.log("MapLoader", "Calque entites introuvable");
+            return;
+        }
+        EntityFactory factory = new EntityFactory();
+        for (MapObject object : layer.getObjects()) {
+            String type = object.getProperties().get("type", String.class);
+            if ("PlayerSpawn".equals(type)) {
+                continue; // déjà lu par loadSpawn
+            }
+            Entity entity = factory.create(object);
+            if (entity != null) {
+                world.addEntity(entity);
+            }
+        }
     }
 }

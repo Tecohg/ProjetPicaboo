@@ -7,6 +7,9 @@ import io.github.projet_picaboo.Model.Entity.Entity;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.badlogic.gdx.utils.Array;
+import io.github.projet_picaboo.Model.Entity.Monster;
+
 /**
  * Représente le monde de jeu courant : la carte, les murs, les entités
  * et le point d'apparition du joueur.
@@ -43,6 +46,17 @@ public class GameWorld {
 
     public float getSpawnX() { return spawnX; }
     public float getSpawnY() { return spawnY; }
+
+    /** @return seulement les monstres, parmi toutes les entités */
+    public Array<Monster> getMonsters() {
+        Array<Monster> monsters = new Array<>();
+        for (Entity entity : entities) {
+            if (entity instanceof Monster) {
+                monsters.add((Monster) entity);
+            }
+        }
+        return monsters;
+    }
 
     /** Fait avancer toutes les entités d'une frame. */
     public void update(float delta) {
