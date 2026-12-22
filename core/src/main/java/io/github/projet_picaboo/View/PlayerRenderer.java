@@ -1,110 +1,174 @@
 package io.github.projet_picaboo.View;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.graphics.g2d.Animation;
-import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.utils.JsonReader;
+import com.badlogic.gdx.utils.JsonValue;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import io.github.projet_picaboo.Model.Entity.Player;
-import io.github.projet_picaboo.Model.Entity.Player.Direction;
 
+/**
+ * Dessine le joueur à partir de data/player.json.
+ * Marche : animations "walkDown", "walkLeft", "walkRight", "walkUp".
+ * Toute autre animation du JSON est jouée seulement si elle a une touche (xxxKey).
+ */
 public class PlayerRenderer {
-    private float playerWidth = 32;
-    private float playerHeight = 32;
-    private SpriteBatch batch;
-    private Texture playerTexture;
 
-    private TextureRegion[][] frames;
+    private final SpriteBatch batch;
+    private final Texture playerTexture;
+    private final TextureRegion[][] frames;
 
-    private Animation<TextureRegion> walkDown;
-    private Animation<TextureRegion> walkLeft;
-    private Animation<TextureRegion> walkRight;
-    private Animation<TextureRegion> walkUp;
+    private final Map<String, Animation<TextureRegion>> animations = new HashMap<>();
+    private final Map<String, TextureRegion> idleFrames = new HashMap<>();
+    private final Map<String, Integer> animationKeys = new HashMap<>();
 
-    private float stateTime;
+    private String specialAnimation; // animation déclenchée par une touche (null = aucune)
+    private float specialTime;
+    private float walkTime;
+
+    private final int playerWidth;
+    private final int playerHeight;
 
     public PlayerRenderer() {
-
         batch = new SpriteBatch();
 
-        playerTexture = new Texture(
-            Gdx.files.internal("Spirits/player.png")
-        );
+        JsonValue json = new JsonReader().parse(Gdx.files.internal("Data/player.json"));
 
-        frames = TextureRegion.split(playerTexture, 299, 256);
+        playerTexture = new Texture(Gdx.files.internal(json.getString("sprite")));
+        playerWidth = json.getInt("playerWidth");
+        playerHeight = json.getInt("playerHeight");
 
-        walkDown = new Animation<>(0.18f, frames[0][1], frames[0][2]);
-        walkLeft = new Animation<>(0.18f, frames[1][1], frames[1][2]);
-        walkRight = new Animation<>(0.18f, frames[2][1], frames[2][2]);
-        walkUp = new Animation<>(0.18f, frames[3][1], frames[3][2]);
-        stateTime = 0;
+        frames = TextureRegion.split(
+            playerTexture, json.getInt("frameWidth"), json.getInt("frameHeight"));
+
+        chargerAnimations(json, json.getFloat("animationSpeed"));
+    }
+
+    /**
+     * Parcourt le JSON : chaque propriété "xxxRow" définit une animation "xxx".
+     * Une animation qui n'est pas une marche et qui n'a pas de touche est ignorée.
+     */
+    private void chargerAnimations(JsonValue json, float animationSpeed) {
+        for (JsonValue p = json.child; p != null; p = p.next) {
+            if (!p.name.endsWith("Row")) {
+                continue;
+            }
+
+            String nom = p.name.substring(0, p.name.length() - 3);
+            boolean estMarche = nom.startsWith("walk");
+            String nomTouche = json.getString(nom + "Key", null);
+
+            // Pas une marche et pas de touche : on ne fait rien
+            if (!estMarche && nomTouche == null) {
+                Gdx.app.log("PlayerRenderer", nom + " ignoree (pas de touche)");
+                continue;
+            }
+
+            int row = p.asInt();
+            int start = json.getInt(nom + "Start", 0);
+            int count = json.getInt(nom + "Columns", 0);
+
+            if (row < 0 || row >= frames.length || count <= 0
+                || start + count > frames[row].length) {
+                Gdx.app.error("PlayerRenderer", "Ligne ou colonnes invalides : " + nom);
+                continue;
+            }
+
+            TextureRegion[] images = new TextureRegion[count];
+            for (int i = 0; i < count; i++) {
+                images[i] = frames[row][start + i];
+            }
+
+            Animation<TextureRegion> animation = new Animation<>(animationSpeed, images);
+            animation.setPlayMode(estMarche ? Animation.PlayMode.LOOP
+                : Animation.PlayMode.NORMAL);
+            animations.put(nom, animation);
+
+            if (estMarche) {
+                idleFrames.put(nom, images[0]); // image affichée à l'arrêt
+            } else {
+                enregistrerTouche(nom, nomTouche);
+            }
+        }
+    }
+
+    /** Associe une touche à une animation (en vérifiant qu'elle existe et est libre). */
+    private void enregistrerTouche(String nomAnimation, String nomTouche) {
+        int keyCode = getKeyCode(nomTouche.toUpperCase());
+
+        if (keyCode == -1) {
+            return;
+        }
+        if (animationKeys.containsValue(keyCode)) {
+            Gdx.app.error("PlayerRenderer", "Touche deja utilisee : " + nomTouche);
+            return;
+        }
+        animationKeys.put(nomAnimation, keyCode);
+        Gdx.app.log("PlayerRenderer", nomAnimation + " -> " + nomTouche);
+    }
+
+    /** Convertit un nom ("SPACE", "A", "5"...) en code de touche LibGDX, ou -1. */
+    private int getKeyCode(String nomTouche) {
+        try {
+            if (nomTouche.length() == 1 && Character.isDigit(nomTouche.charAt(0))) {
+                return Input.Keys.NUM_0 + (nomTouche.charAt(0) - '0');
+            }
+            return Input.Keys.class.getField(nomTouche).getInt(null);
+        } catch (Exception e) {
+            Gdx.app.error("PlayerRenderer", "Touche inconnue : " + nomTouche);
+            return -1;
+        }
+    }
+
+    /** Lance l'animation de la touche pressée (si une touche est pressée). */
+    public void verifierTouches() {
+        for (Map.Entry<String, Integer> entry : animationKeys.entrySet()) {
+            if (Gdx.input.isKeyJustPressed(entry.getValue())) {
+                specialAnimation = entry.getKey();
+                specialTime = 0;
+                break;
+            }
+        }
     }
 
     public void render(Player player, OrthographicCamera camera) {
+        // DOWN -> "walkDown", LEFT -> "walkLeft"... (marche avec toute valeur de l'enum)
+        String dir = player.getDirection().name();
+        String walk = "walk" + dir.charAt(0) + dir.substring(1).toLowerCase();
 
+        float delta = Gdx.graphics.getDeltaTime();
         TextureRegion currentFrame;
 
-        if (player.isMoving()) {
-
-            stateTime += Gdx.graphics.getDeltaTime();
-
-            switch (player.getDirection()) {
-                case DOWN:
-                    currentFrame = walkDown.getKeyFrame(stateTime, true);
-                    break;
-
-                case LEFT:
-                    currentFrame = walkLeft.getKeyFrame(stateTime, true);
-                    break;
-
-                case RIGHT:
-                    currentFrame = walkRight.getKeyFrame(stateTime, true);
-                    break;
-
-                case UP:
-                    currentFrame = walkUp.getKeyFrame(stateTime, true);
-                    break;
-
-                default:
-                    currentFrame = frames[0][0];
+        if (specialAnimation != null) {
+            // Animation déclenchée par une touche : elle va jusqu'au bout
+            specialTime += delta;
+            Animation<TextureRegion> animation = animations.get(specialAnimation);
+            currentFrame = animation.getKeyFrame(specialTime);
+            if (animation.isAnimationFinished(specialTime)) {
+                specialAnimation = null;
             }
-
+        } else if (player.isMoving() && animations.containsKey(walk)) {
+            walkTime += delta;
+            currentFrame = animations.get(walk).getKeyFrame(walkTime);
         } else {
-
-            stateTime = 0;
-
-            switch (player.getDirection()) {
-                case DOWN:
-                    currentFrame = frames[0][1];
-                    break;
-                case LEFT:
-                    currentFrame = frames[1][1];
-                    break;
-                case RIGHT:
-                    currentFrame = frames[2][1];
-                    break;
-                case UP:
-                    currentFrame = frames[3][1];
-                    break;
-                default:
-                    currentFrame = frames[0][1];
+            walkTime = 0;
+            currentFrame = idleFrames.get(walk);
+            if (currentFrame == null) {
+                currentFrame = frames[0][0];
             }
         }
 
         batch.setProjectionMatrix(camera.combined);
-
         batch.begin();
-
-        batch.draw(
-            currentFrame,
-            player.getX() - 16,
-            player.getY() - 8,
-            playerWidth,
-            playerHeight
-        );
-
+        batch.draw(currentFrame, player.getX(), player.getY(), playerWidth, playerHeight);
         batch.end();
     }
 

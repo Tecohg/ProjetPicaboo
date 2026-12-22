@@ -1,26 +1,38 @@
+
 package io.github.projet_picaboo.Controller;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Rectangle;
+
 import java.util.List;
 
 import io.github.projet_picaboo.Model.Entity.Player;
 import io.github.projet_picaboo.Model.Entity.Player.Direction;
+import io.github.projet_picaboo.View.PlayerRenderer;
 
 public class InputController {
 
     private Player player;
     private CollisionSystem collisionSystem;
     private List<Rectangle> walls;
+    private PlayerRenderer playerRenderer;
 
-    public InputController(Player player, List<Rectangle> walls) {
+    public InputController(
+        Player player,
+        List<Rectangle> walls,
+        PlayerRenderer playerRenderer
+    ) {
         this.player = player;
         this.walls = walls;
+        this.playerRenderer = playerRenderer;
         this.collisionSystem = new CollisionSystem();
     }
 
     public void update(float delta) {
+
+        // Vérifier les touches configurées dans le JSON
+        playerRenderer.verifierTouches();
 
         float dx = 0;
         float dy = 0;

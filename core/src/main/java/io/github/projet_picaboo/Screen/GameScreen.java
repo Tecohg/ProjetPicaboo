@@ -66,10 +66,10 @@ public class GameScreen extends ScreenAdapter {
         walls = world.getWalls();
         //----------------Sarah---------creation walls--------
         playerHUD = new PlayerHUD();
-        float mapWidth = map.getProperties().get("width", Integer.class)
+        this.mapWidth = map.getProperties().get("width", Integer.class)
             * map.getProperties().get("tilewidth", Integer.class);
 
-        float mapHeight = map.getProperties().get("height", Integer.class)
+        this.mapHeight = map.getProperties().get("height", Integer.class)
             * map.getProperties().get("tileheight", Integer.class);
         // j'enlève ça (sara) :
         // monsterLoader = new MonsterLoader();
@@ -113,9 +113,13 @@ public class GameScreen extends ScreenAdapter {
         // maintenant on démarre sur le PlayerSpawn de Tiled
         player = new Player(world.getSpawnX(), world.getSpawnY(), 100);
 
-
         playerRenderer = new PlayerRenderer();
-        inputController = new InputController(player, walls);
+
+        inputController = new InputController(
+            player,
+            walls,
+            playerRenderer
+        );
         monsterController = new MonsterController();
 
         //-----------------------------------------------
