@@ -17,6 +17,7 @@ public abstract class Combatant {
     }
 
     /**
+     * retire des pv sans descendre en dessous de 0
      * @param degats nombre de degats a enlever au combatant
      */
     public void takeDamage(int degats) {
@@ -37,6 +38,7 @@ public abstract class Combatant {
     }
 
     /**
+     * redonne des p sans depasser maxpv
      * @param soin nombre de points de vie a rendre au combatant
      */
     public void heal(int soin) {
