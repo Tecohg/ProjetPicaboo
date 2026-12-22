@@ -50,6 +50,8 @@ public class GameScreen extends ScreenAdapter {
     //private MonsterLoader monsterLoader;
     private final MonsterRenderer monsterRenderer;
     private final MonsterController monsterController;
+
+    private Monster monstreIgnore; //monstre qu'on vient de fuir : pas de combat tant qu'on le touche encore
     //-------------------------------------------------
 
 
@@ -144,6 +146,11 @@ public class GameScreen extends ScreenAdapter {
 
         //le contrôleur détecte le contact, le game manager décide de lancer le combat
         Monster monstreTouche = monsterController.update(player, monsters);
+        if (monstreTouche != null && monstreTouche == monstreIgnore) {
+            monstreTouche = null;   //on vient de le fuir : pas de nouveau combat tant qu'on le touche
+        } else if (monstreTouche == null) {
+            monstreIgnore = null;   //on ne le touche plus : il redevient combattable
+        }
         if (monstreTouche != null) {
             game.setScreen(new CombatScreen(game, this, monstreTouche));
             return; //on arrête de dessiner la carte pour cette frame
@@ -190,6 +197,17 @@ public class GameScreen extends ScreenAdapter {
         renderer.setMap(map);
         player.move(world.getSpawnX() - player.getX(), world.getSpawnY() - player.getY());
         inputController = new InputController(player, walls, playerRenderer);
+    }
+
+
+    /** @return le joueur, pour que le combat puisse lui donner ses récompenses */
+    public Player getPlayer() {
+        return player;
+    }
+
+    /** Empêche ce monstre de relancer un combat tant que le joueur le touche encore (après une fuite). */
+    public void ignorer(Monster monstre) {
+        monstreIgnore = monstre;
     }
 
     @Override

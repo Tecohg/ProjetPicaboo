@@ -5,7 +5,7 @@ public class CombatTest {
 
     public static void main(String[] args) {
         //valeurs de test : à l'étape 4, elles viendront de monsters.json
-        Hero hero = new Hero("Raph", 50, 8);
+        Hero hero = new Hero("arnaud", 50,8,10);
         Enemy slime = new Enemy("Slime", 30, 4, 10, 5);
         CombatAction attaque = new Attack();
         CombatAction soin = new Heal(10);

@@ -7,6 +7,7 @@ public abstract class Combatant {
     private final int pvMax;
     private final int attaque;
     private int pv; //change pendant le combat
+    private boolean defending; // boolean si le joueur defend ce tour la ou non
 
     public Combatant(String nom, int pvMax, int attaque) {
         this.nom = nom;
@@ -16,8 +17,22 @@ public abstract class Combatant {
     }
 
     //retire de la vie
+    /** Retire des PV, sans jamais descendre sous 0. Si le combattant se défend, les dégâts sont divisés par 2. */
     public void takeDamage(int degats) {
+        if (defending) {
+            degats = degats / 2;
+        }
         pv = Math.max(0, pv - degats);
+    }
+
+    /** Active ou désactive la défense. */
+    public void setDefending(boolean defending) {
+        this.defending = defending;
+    }
+
+    /** @return vrai si le combattant se défend */
+    public boolean isDefending() {
+        return defending;
     }
 
     //donne des points de vies
