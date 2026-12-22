@@ -15,6 +15,11 @@ public class EntityFactory {
      * @param object l'objet lu dans le calque "entites"
      * @return l'entité créée, ou null si la classe de l'objet est inconnue
      */
+    
+    /* create regarde la classe de l'objet Tiled et choisit quoi fabriquer.
+    Elle renvoie une Entity, donc MapLoader n'a pas besoin de connaître Monster.
+    Pour les PNJ d'Arnaud, il suffira d'ajouter un case "Npc" et sa méthode de
+    création. */
     public Entity create(MapObject object) {
         String type = object.getProperties().get("type", "", String.class);
         switch (type) {

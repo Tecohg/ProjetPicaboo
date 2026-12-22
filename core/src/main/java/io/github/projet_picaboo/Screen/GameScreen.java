@@ -70,7 +70,7 @@ public class GameScreen extends ScreenAdapter {
 
         float mapHeight = map.getProperties().get("height", Integer.class)
             * map.getProperties().get("tileheight", Integer.class);
-        // j'enlève ça - sara
+        // j'enlève ça (sara) :
         // monsterLoader = new MonsterLoader();
         // MapLayer entityLayer = map.getLayers().get("entites");
         // monsters = monsterLoader.chargerMonstres(entityLayer);
@@ -107,7 +107,7 @@ public class GameScreen extends ScreenAdapter {
         //camera au centre
         camera.position.set(240,240,0);
 
-        //  ---------------Sarah------------------------
+        //  ---------------Sarah et Sara------------------------
         // AVANT : player = new Player(240, 240, 100);
         // maintenant on démarre sur le PlayerSpawn de Tiled
         player = new Player(world.getSpawnX(), world.getSpawnY(), 100);
