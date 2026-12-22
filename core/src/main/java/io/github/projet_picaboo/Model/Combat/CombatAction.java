@@ -6,9 +6,15 @@ package io.github.projet_picaboo.Model.Combat;
  **/
 public interface CombatAction {
 
-    //retourne le nom du combattant
+    /**
+     * @return le nom de l'action
+     */
     String getName();
 
-    //applique une action au combattant visé depuis un autre combattant
+    /**
+     * execute une CombatAction, par l'hote sur la cible
+     * @param user l'hote
+     * @param target la cible
+     */
     void execute(Combatant user, Combatant target);
 }

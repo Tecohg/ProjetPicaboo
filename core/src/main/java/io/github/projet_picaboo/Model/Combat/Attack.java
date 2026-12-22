@@ -1,6 +1,8 @@
 package io.github.projet_picaboo.Model.Combat;
 
-//attaque basique qui fait juste baisser la vie de l'enemie
+/**
+ * C'est une CombatAction qui fait juste des degats simples
+ */
 public class Attack implements CombatAction {
 
     @Override

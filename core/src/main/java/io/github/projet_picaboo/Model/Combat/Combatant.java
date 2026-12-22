@@ -16,8 +16,9 @@ public abstract class Combatant {
         this.pv = pvMax; //le combat commence avec tous les PV
     }
 
-    //retire de la vie
-    /** Retire des PV, sans jamais descendre sous 0. Si le combattant se défend, les dégâts sont divisés par 2. */
+    /**
+     * @param degats nombre de degats a enlever au combatant
+     */
     public void takeDamage(int degats) {
         if (defending) {
             degats = degats / 2;
@@ -35,16 +36,23 @@ public abstract class Combatant {
         return defending;
     }
 
-    //donne des points de vies
+    /**
+     * @param soin nombre de points de vie a rendre au combatant
+     */
     public void heal(int soin) {
         pv = Math.min(pvMax, pv + soin);
     }
 
-    //combatant mort ou non
+    /**
+     * @return true si la vie est a zero (mort) sinon false
+     */
     public boolean isKO() {
         return pv == 0;
     }
 
+    /*
+    getters
+     */
     public String getNom() { return nom; }
     public int getPv() { return pv; }
     public int getPvMax() { return pvMax; }
