@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="120">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="123">
  <tileset firstgid="1" name="TX Tileset Grass" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="../tilesets/TX Tileset Grass.png" width="256" height="256"/>
  </tileset>
@@ -39,8 +39,16 @@
    <polygon points="0,0 13,-12.458 22,-15.5725 65,28.0305 63,73.7099 56,77.8626 36,83.0534 29,88.2443 24,113.16 28,120.427 15,120.427 17,101.74 11,84.0916 0,82.0153 -8,78.9008 -19,80.9771 -23,76.8244 -25,65.4046 -21,50.8702 -20,39.4504 -21,25.9542 -17,30.1069 -11,6.22901 -10,7.26718"/>
   </object>
  </objectgroup>
+ <objectgroup id="13" name="passages">
+  <object id="122" type="Warp" x="224" y="584" width="25" height="76">
+   <properties>
+    <property name="targetMap" value="maps/map1.tmx"/>
+    <property name="targetSpawn" value="PlayerSpawn"/>
+   </properties>
+  </object>
+ </objectgroup>
  <objectgroup id="6" name="entites" offsetx="-13" offsety="-5">
-  <object id="5" name="player" type="PlayerSpawn" x="488.899" y="434.021">
+  <object id="5" name="player" type="PlayerSpawn" x="317.899" y="620.687">
    <point/>
   </object>
  </objectgroup>

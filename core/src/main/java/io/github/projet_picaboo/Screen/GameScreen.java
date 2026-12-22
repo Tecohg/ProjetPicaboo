@@ -20,6 +20,7 @@ import io.github.projet_picaboo.Model.GameWorld;
 import io.github.projet_picaboo.View.MonsterRenderer;
 import io.github.projet_picaboo.View.PlayerHUD;
 import io.github.projet_picaboo.View.PlayerRenderer;
+import io.github.projet_picaboo.Model.Entity.Warp; // SARA
 
 import java.util.List;
 
@@ -65,10 +66,10 @@ public class GameScreen extends ScreenAdapter {
         walls = world.getWalls();
         //----------------Sarah---------creation walls--------
         playerHUD = new PlayerHUD();
-        float mapWidth = map.getProperties().get("width", Integer.class)
+        this.mapWidth = map.getProperties().get("width", Integer.class)
             * map.getProperties().get("tilewidth", Integer.class);
 
-        float mapHeight = map.getProperties().get("height", Integer.class)
+        this.mapHeight = map.getProperties().get("height", Integer.class)
             * map.getProperties().get("tileheight", Integer.class);
         // j'enlève ça (sara) :
         // monsterLoader = new MonsterLoader();
@@ -112,9 +113,13 @@ public class GameScreen extends ScreenAdapter {
         // maintenant on démarre sur le PlayerSpawn de Tiled
         player = new Player(world.getSpawnX(), world.getSpawnY(), 100);
 
-
         playerRenderer = new PlayerRenderer();
-        inputController = new InputController(player, walls);
+
+        inputController = new InputController(
+            player,
+            walls,
+            playerRenderer
+        );
         monsterController = new MonsterController();
 
         //-----------------------------------------------
@@ -130,6 +135,12 @@ public class GameScreen extends ScreenAdapter {
 
         //------------------Sarah------------------------------
         inputController.update(delta);
+
+        // Sara : si le joueur entre dans un passage, on change de carte
+        Warp warp = world.getWarpAt(player.getBounds());
+        if (warp != null) {
+            changeMap(warp);
+        }
 
         monsterController.update(player, monsters);
 
@@ -159,6 +170,21 @@ public class GameScreen extends ScreenAdapter {
         monsterRenderer.render(monsters, camera);
         //--------------------------------------
 
+    }
+
+    /**
+     * Remplace la carte courante par celle du passage, et place le joueur
+     * sur le PlayerSpawn de la nouvelle carte. Le joueur garde son XP et ses pièces.
+     */
+    private void changeMap(Warp warp) {
+        map.dispose(); // libère l'ancienne carte
+        world = new MapLoader().load(warp.getTargetMap());
+        map = world.getMap();
+        walls = world.getWalls();
+        monsters = world.getMonsters();
+        renderer.setMap(map);
+        player.move(world.getSpawnX() - player.getX(), world.getSpawnY() - player.getY());
+        inputController = new InputController(player, walls, playerRenderer);
     }
 
     @Override
