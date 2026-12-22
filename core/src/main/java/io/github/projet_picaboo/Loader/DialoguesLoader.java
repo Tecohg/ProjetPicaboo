@@ -3,10 +3,18 @@ package io.github.projet_picaboo.Loader;
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.utils.*;
 
-//Lit les dialogues des PNJ depuis le fichier JSON (dialogues.json).
+/**
+ *Lit les dialogues des PNJ depuis le fichier JSON (dialogues.json).
+ */
 public class DialoguesLoader {
 
-    //On test tout les dialogues jusqu'à trouver celui qui correspond.
+    /**
+     * Charge tous les dialogues du fichier JSON, rangés par clé.
+     * On test tout les dialogues jusqu'à trouver celui qui correspond.
+     * Fichier absent ou mal écrit : on avertit sans faire planter le jeu.
+     * @param path  chemin du fichier JSON, relatif au dossier assets
+     * @return      les lignes de chaque dialogue, rangées par clé ou le cas d'erreur.
+     */
     public ObjectMap<String, Array<String>> load(String path) {
         ObjectMap<String, Array<String>> dialogues = new ObjectMap<>();
         try {
@@ -20,12 +28,10 @@ public class DialoguesLoader {
             }
         }
 
-        //Si on mets trop de temps
+        //Fichier absent ou mal écrit : on avertit sans faire planter le jeu.
         catch (RuntimeException e) {
             Gdx.app.log("DialoguesLoader", "Lecture impossible de " + path + " : " + e.getMessage());
         }
-
-        //On renvoie le dialogue ou le cas d'erreur.
         return dialogues;
     }
 }

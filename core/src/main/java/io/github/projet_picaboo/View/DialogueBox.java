@@ -5,11 +5,15 @@ import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Matrix4;
 
-// Affiche le texte sur l'écran.
+/**
+ * Affiche le texte sur l'écran.
+ */
 public class DialogueBox {
 
-    //A QUOI RESSEMBLE LA BOITE
-    //Dimensions
+    /**
+     * A QUOI RESSEMBLE LA BOITE
+     * Dimensions
+     */
     private static final int MARGIN = 20;
     private static final int WIDTH = 600;
     private static final int HEIGHT = 110;
@@ -18,10 +22,16 @@ public class DialogueBox {
     private final ShapeRenderer shapes = new ShapeRenderer();
     private final SpriteBatch batch = new SpriteBatch();
     private final BitmapFont font = new BitmapFont();
-    //la boîte ne bouge pas avec la caméra
+    /**
+     * la boîte ne bouge pas avec la caméra
+     */
     private final Matrix4 projection = new Matrix4().setToOrtho2D(0, 0, 640, 480);
 
-    //Le fond, le nom et la réplique
+   /**
+     * Le fond
+     * @param name le nom
+     * @param line la réplique
+     */
     public void render(String name, String line) {
         shapes.setProjectionMatrix(projection);
         shapes.begin(ShapeRenderer.ShapeType.Filled);
@@ -39,7 +49,9 @@ public class DialogueBox {
         batch.end();
     }
 
-    //Libère ce qui doit l'être
+    /**
+     * Libère ce qui doit l'être
+     */
     public void dispose() {
         shapes.dispose();
         batch.dispose();
