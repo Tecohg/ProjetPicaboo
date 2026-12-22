@@ -12,9 +12,9 @@ public interface CombatAction {
     String getName();
 
     /**
-     * execute une CombatAction, par l'hote sur la cible
-     * @param user l'hote
-     * @param target la cible
+     * execute une CombatAction, par le combatant qui agit sur le combatan visé
+     * @param user combatant qui agit
+     * @param target combatant visé
      */
     void execute(Combatant user, Combatant target);
 }

@@ -17,7 +17,7 @@ public class Heal implements CombatAction {
     }
 
     /**
-     * Donne int vie points de vie a l'hote executeur
+     * rends des pv a l'utilisateur sans depassser son maximum
      */
     @Override
     public void execute(Combatant user, Combatant target) {

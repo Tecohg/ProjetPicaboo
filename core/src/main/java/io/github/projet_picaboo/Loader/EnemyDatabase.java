@@ -6,17 +6,28 @@ import com.badlogic.gdx.utils.JsonValue;
 
 import io.github.projet_picaboo.Model.Combat.Enemy;
 
-//lis les données des monstres puis construit les stats pour le combat
+/**
+ * La classe lit le monsters.json des enemies
+ */
 public class EnemyDatabase {
 
     private final JsonValue racine; //tout le contenu du fichier JSON
 
-    //lecture du json au lancement du jeu
+    /**
+     * on creer un lecteur de json a la racine contenant monsters.json, c'est un arbre contenant le monstre puis ces valeurs
+     * @param chemin du fichier json contenant les stats/données des enemies
+     */
     public EnemyDatabase(String chemin) {
         racine = new JsonReader().parse(Gdx.files.internal(chemin));
     }
 
-    //creer un nouvel enemi grace a son id du json, puis retourne l'enemi ou null
+    /**
+     *on creer un nouvel enemi a partir de son identifiant dans le fichier json
+     * chaque fois on create(), on fait un nouvel objet enemy
+     *
+     * @param id c'est l'id du monstre, si elle est dans la racine alors il existe, on peux creer un nouvel objet enemi avec ses donnees
+     * @return le nouvel enemi creer, ou null si l'identifiant n'existe pas
+     */
     public Enemy create(String id) {
         JsonValue data = racine.get(id);
         if (data == null) {
