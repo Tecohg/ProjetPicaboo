@@ -1,4 +1,3 @@
-
 package io.github.projet_picaboo.Model.Entity;
 public abstract class Entity {
     //variable
@@ -17,7 +16,7 @@ public abstract class Entity {
     //getters de position horizontal et vertical
     public float getX() {
         return x;
-    }   
+    }
 
     public float getY() {
         return y;

@@ -19,6 +19,7 @@ import io.github.projet_picaboo.Model.GameWorld;
 import io.github.projet_picaboo.View.MonsterRenderer;
 import io.github.projet_picaboo.View.PlayerHUD;
 import io.github.projet_picaboo.View.PlayerRenderer;
+import io.github.projet_picaboo.Model.Entity.Warp; // SARA
 
 import java.util.List;
 
@@ -26,7 +27,9 @@ public class GameScreen extends ScreenAdapter {
     /** VARIABLES **/
 
     //l'objet contenant la carte de tiled et tous ces elements
-    private final TiledMap map;
+    private TiledMap map;
+    //le monde courant:  carte, murs, entités, ppo,t de depart: etc
+    private GameWorld world;
     //l'objet du renderer
     private final  OrthogonalTiledMapRenderer renderer;
 
@@ -40,10 +43,10 @@ public class GameScreen extends ScreenAdapter {
     private float mapWidth;
     private float mapHeight;
     private final Player player;
-    private final InputController inputController;
+    private InputController inputController;
     private final PlayerRenderer playerRenderer;
-    private final List<Rectangle> walls;
-    private final Array<Monster> monsters;
+    private List<Rectangle> walls;
+    private Array<Monster> monsters;
     //private MonsterLoader monsterLoader;
     private final MonsterRenderer monsterRenderer;
     private final MonsterController monsterController;
@@ -58,17 +61,17 @@ public class GameScreen extends ScreenAdapter {
         // AVANT : map = new TmxMapLoader().load("maps/map1.tmx");
         // à la place de charger la carte avec TmxMapLoader, on demande à MapLoader
         //le monde courant : carte, murs, entités, point de départ
-        GameWorld world = new MapLoader().load("maps/map1.tmx");
+        world = new MapLoader().load("maps/map1.tmx");
         map = world.getMap();
         walls = world.getWalls();
         //----------------Sarah---------creation walls--------
         playerHUD = new PlayerHUD();
-        float mapWidth = map.getProperties().get("width", Integer.class)
+        this.mapWidth = map.getProperties().get("width", Integer.class)
             * map.getProperties().get("tilewidth", Integer.class);
 
-        float mapHeight = map.getProperties().get("height", Integer.class)
+        this.mapHeight = map.getProperties().get("height", Integer.class)
             * map.getProperties().get("tileheight", Integer.class);
-        // j'enlève ça - sara
+        // j'enlève ça (sara) :
         // monsterLoader = new MonsterLoader();
         // MapLayer entityLayer = map.getLayers().get("entites");
         // monsters = monsterLoader.chargerMonstres(entityLayer);
@@ -105,14 +108,18 @@ public class GameScreen extends ScreenAdapter {
         //camera au centre
         camera.position.set(240,240,0);
 
-        //  ---------------Sarah------------------------
+        //  ---------------Sarah et Sara------------------------
         // AVANT : player = new Player(240, 240, 100);
         // maintenant on démarre sur le PlayerSpawn de Tiled
         player = new Player(world.getSpawnX(), world.getSpawnY(), 100);
 
-
         playerRenderer = new PlayerRenderer();
-        inputController = new InputController(player, walls);
+
+        inputController = new InputController(
+            player,
+            walls,
+            playerRenderer
+        );
         monsterController = new MonsterController();
 
         //-----------------------------------------------
@@ -128,6 +135,12 @@ public class GameScreen extends ScreenAdapter {
 
         //------------------Sarah------------------------------
         inputController.update(delta);
+
+        // Sara : si le joueur entre dans un passage, on change de carte
+        Warp warp = world.getWarpAt(player.getBounds());
+        if (warp != null) {
+            changeMap(warp);
+        }
 
         //le contrôleur détecte le contact, le game manager décide de lancer le combat
         Monster monstreTouche = monsterController.update(player, monsters);
@@ -162,6 +175,21 @@ public class GameScreen extends ScreenAdapter {
         monsterRenderer.render(monsters, camera);
         //--------------------------------------
 
+    }
+
+    /**
+     * Remplace la carte courante par celle du passage, et place le joueur
+     * sur le PlayerSpawn de la nouvelle carte. Le joueur garde son XP et ses pièces.
+     */
+    private void changeMap(Warp warp) {
+        map.dispose(); // libère l'ancienne carte
+        world = new MapLoader().load(warp.getTargetMap());
+        map = world.getMap();
+        walls = world.getWalls();
+        monsters = world.getMonsters();
+        renderer.setMap(map);
+        player.move(world.getSpawnX() - player.getX(), world.getSpawnY() - player.getY());
+        inputController = new InputController(player, walls, playerRenderer);
     }
 
     @Override

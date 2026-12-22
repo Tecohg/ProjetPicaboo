@@ -1,0 +1,21 @@
+{
+"sprite": "Spirits/Blood Monster_A.png",
+
+"monsterWidth": 32,
+"monsterHeight": 32,
+
+"animationSpeed": 0.18,
+
+"idleRow": 0,
+"walkRow": 1,
+"attackRow": 2,
+"damagedRow": 4,
+"deathRow": 5,
+
+"idleFrames": 6,
+"walkFrames": 8,
+"attackFrames": 8,
+"damagedFrames": 4,
+"deathFrames": 4
+}
+
