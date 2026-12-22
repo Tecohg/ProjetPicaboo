@@ -68,10 +68,15 @@ public class EntityFactory {
         float x = properties.get("x", Float.class);
         float y = properties.get("y", Float.class);
         String name = properties.get("name", object.getName(), String.class);
-        String dialogueId = properties.get("dialogue", String.class);
-        if (dialogueId == null) {
-            Gdx.app.log("EntityFactory", "Npc sans propriété dialogue : " + name);
+        String dialogue = properties.get("dialogue", String.class);
+        if (dialogue == null || dialogue.trim().isEmpty()) {
+            Gdx.app.log("EntityFactory", "Npc sans propriété dialogue, ignoré : " + name);
+            return null;
         }
-        return new NPC(x, y, name, dialogueId);
+        String[] dialogueIds = dialogue.split(",");
+        for (int i = 0; i < dialogueIds.length; i++) {
+            dialogueIds[i] = dialogueIds[i].trim();
+        }
+        return new NPC(x, y, name, dialogueIds);
     }
 }
