@@ -10,6 +10,8 @@ import java.util.List;
 import com.badlogic.gdx.utils.Array;
 import io.github.projet_picaboo.Model.Entity.Monster;
 
+import io.github.projet_picaboo.Model.Entity.Warp;
+
 /**
  * Représente le monde de jeu courant : la carte, les murs, les entités
  * et le point d'apparition du joueur.
@@ -56,6 +58,21 @@ public class GameWorld {
             }
         }
         return monsters;
+    }
+
+    /**
+     * Cherche le passage dans lequel se trouve une zone (en général, celle du joueur).
+     *
+     * @param zone la zone à tester
+     * @return le Warp touché, ou null s'il n'y en a aucun
+     */
+    public Warp getWarpAt(Rectangle zone) {
+        for (Entity entity : entities) {
+            if (entity instanceof Warp && ((Warp) entity).getBounds().overlaps(zone)) {
+                return (Warp) entity;
+            }
+        }
+        return null;
     }
 
     /** Fait avancer toutes les entités d'une frame. */

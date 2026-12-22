@@ -20,6 +20,7 @@ import io.github.projet_picaboo.Model.GameWorld;
 import io.github.projet_picaboo.View.MonsterRenderer;
 import io.github.projet_picaboo.View.PlayerHUD;
 import io.github.projet_picaboo.View.PlayerRenderer;
+import io.github.projet_picaboo.Model.Entity.Warp; // SARA
 
 import java.util.List;
 
@@ -131,6 +132,12 @@ public class GameScreen extends ScreenAdapter {
         //------------------Sarah------------------------------
         inputController.update(delta);
 
+        // Sara : si le joueur entre dans un passage, on change de carte
+        Warp warp = world.getWarpAt(player.getBounds());
+        if (warp != null) {
+            changeMap(warp);
+        }
+
         monsterController.update(player, monsters);
 
 
@@ -159,6 +166,21 @@ public class GameScreen extends ScreenAdapter {
         monsterRenderer.render(monsters, camera);
         //--------------------------------------
 
+    }
+
+    /**
+     * Remplace la carte courante par celle du passage, et place le joueur
+     * sur le PlayerSpawn de la nouvelle carte. Le joueur garde son XP et ses pièces.
+     */
+    private void changeMap(Warp warp) {
+        map.dispose(); // libère l'ancienne carte
+        world = new MapLoader().load(warp.getTargetMap());
+        map = world.getMap();
+        walls = world.getWalls();
+        monsters = world.getMonsters();
+        renderer.setMap(map);
+        player.move(world.getSpawnX() - player.getX(), world.getSpawnY() - player.getY());
+        inputController = new InputController(player, walls);
     }
 
     @Override

@@ -3,8 +3,10 @@ package io.github.projet_picaboo.Loader;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapProperties;
+import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import io.github.projet_picaboo.Model.Entity.Entity;
 import io.github.projet_picaboo.Model.Entity.Monster;
+import io.github.projet_picaboo.Model.Entity.Warp;
 
 /** Transforme un objet Tiled en entité du jeu, selon sa classe (pattern Factory). */
 public class EntityFactory {
@@ -23,6 +25,8 @@ public class EntityFactory {
         switch (type) {
             case "Monster":
                 return createMonster(object.getProperties());
+            case "Warp":
+                return createWarp(object);
             default:
                 Gdx.app.log("EntityFactory", "Type inconnu, objet ignoré : " + type);
                 return null;
@@ -37,5 +41,21 @@ public class EntityFactory {
         int xp = properties.get("experience", 0, Integer.class);
         int pieces = properties.get("pieces", 0, Integer.class);
         return new Monster(x, y, hp, xp, pieces);
+    }
+
+    /** Crée un passage vers une autre carte. Le Warp doit être un rectangle dans Tiled. */
+    private Warp createWarp(MapObject object) {
+        if (!(object instanceof RectangleMapObject)) {
+            Gdx.app.log("EntityFactory", "Un Warp doit être un rectangle, objet ignoré");
+            return null;
+        }
+        MapProperties properties = object.getProperties();
+        String targetMap = properties.get("targetMap", String.class);
+        if (targetMap == null) {
+            Gdx.app.log("EntityFactory", "Warp sans targetMap, objet ignoré");
+            return null;
+        }
+        String targetSpawn = properties.get("targetSpawn", "PlayerSpawn", String.class);
+        return new Warp(((RectangleMapObject) object).getRectangle(), targetMap, targetSpawn);
     }
 }
