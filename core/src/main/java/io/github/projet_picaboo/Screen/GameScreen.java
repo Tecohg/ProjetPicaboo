@@ -184,7 +184,7 @@ public class GameScreen extends ScreenAdapter {
         monsters = world.getMonsters();
         renderer.setMap(map);
         player.move(world.getSpawnX() - player.getX(), world.getSpawnY() - player.getY());
-        inputController = new InputController(player, walls);
+        inputController = new InputController(player, walls, playerRenderer);
     }
 
     @Override
