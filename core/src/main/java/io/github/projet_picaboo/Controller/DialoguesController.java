@@ -13,7 +13,7 @@ public class DialoguesController {
     private int index;
 
     /**
-     *On range les répliques
+     * On range les répliques
      * @param dialogues les répliques rangées par clé
      */
     public DialoguesController(ObjectMap<String, Array<String>> dialogues) {
