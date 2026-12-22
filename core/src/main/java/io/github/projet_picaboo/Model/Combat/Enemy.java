@@ -1,8 +1,12 @@
 package io.github.projet_picaboo.Model.Combat;
 
-//monstre ou npc combattant
+/**
+ * cette classe permet a un npc ou un monstre d'etre un enemy pour le combat
+ */
 public class Enemy extends Combatant {
-
+    /*
+    variables
+     */
     private final int experience;
     private final int pieces;
 
@@ -12,9 +16,13 @@ public class Enemy extends Combatant {
         this.pieces = pieces;
     }
 
-    //retourne l'xp donnée par l'enemie
+    /**
+     * @return l'experience a donner au joueur quand l'enemi meurt
+     */
     public int getExperience() { return experience; }
 
-    //retourne les pieces données par l'enemie
+    /**
+     * @return l'argent a donner au joueur quand l'enemi meurt
+     */
     public int getPieces() { return pieces; }
 }

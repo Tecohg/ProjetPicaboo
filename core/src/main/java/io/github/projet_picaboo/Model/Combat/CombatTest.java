@@ -1,6 +1,6 @@
 package io.github.projet_picaboo.Model.Combat;
 
-/** Test console du modèle de combat (à lancer avec la flèche verte, sans ouvrir le jeu). */
+/** Test console du modèle de combat (à lancer avec la flèche verte, sans ouvrir le jeu). supprimer plus tard */
 public class CombatTest {
 
     public static void main(String[] args) {

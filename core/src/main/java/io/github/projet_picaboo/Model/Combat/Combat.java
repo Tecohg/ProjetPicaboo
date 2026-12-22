@@ -17,9 +17,22 @@ public class Combat {
     private final CombatAction defend;            //la case "Defendre"
     private final CombatAction enemyAction;       //pour l'instant le monstre attaque toujours (plus tard : MonsterBehavior)
 
+    /**
+     *  state c'est l'etat actuel de la partie, qui n'est donc pas final car il change constement
+     */
     private State state;
-    private String message; //la dernière chose qui s'est passée, affichée à l'écran
+    /**
+     * affiche la derniere action effectuée ou l'etat de la partie
+     */
+    private String message;
 
+
+    /**
+     * Constructeur, initialise aussi le message par "<nom d'enemi> apparait!"
+     * @param hero reçois les objets hero
+     * @param enemy reçois les objets enemy
+     * @param heroActions les actions disponibles pour le hero
+     */
     public Combat(Hero hero, Enemy enemy, List<CombatAction> heroActions) {
         this.hero = hero;
         this.enemy = enemy;
@@ -30,12 +43,17 @@ public class Combat {
         this.message = enemy.getNom() + " apparait !";
     }
 
-    /** Le joueur fait une action*/
+    /**
+     * Cette fonction permet au joueur d'effectuer une action pendant son tour, de plus elle verifie si l'enemi est mort ou non,
+     * a la fin elle laisse le tour a l'enemi
+     * @param action c'est l'action selectionée par le joueur qui vas etre effectuée si c'est bien son tour
+     */
     public void playerUse(CombatAction action) {
         if (state != State.PLAYER_TURN) {
             return; //ce n'est pas au joueur de jouer
         }
-        hero.setDefending(false); //la défense du tour précédent s'arrête quand on rejoue
+        //nouveau tour,donc on arette de defendre
+        hero.setDefending(false);
         //l'action est faite sur l'enemi visé
         action.execute(hero, enemy);
         //affichage de quel action est faite
@@ -51,7 +69,9 @@ public class Combat {
         }
     }
 
-    /** pour ne pas creer plusieurs fois d'objet defend on l'apelle avec une fonction simple */
+    /** pour ne pas creer plusieurs fois d'objet defend on l'apelle avec une fonction simple
+     *elle active juste la defense
+     */
     public void playerDefend() {
         playerUse(defend);
     }
@@ -70,9 +90,10 @@ public class Combat {
         if (state != State.ENEMY_TURN) {
             return;
         }
+        //execute l'action de l'enemi, pour l'instant c'est une attaque basique mais plus tard ce seras dirigé par son behavior
         enemyAction.execute(enemy, hero);
         message = enemy.getNom() + " utilise " + enemyAction.getName();
-
+        //verifie si le joueur est mort puis change la partie d'état
         if (hero.isKO()) {
             state = State.DEFEAT;
             message = hero.getNom() + " est K.O...";
