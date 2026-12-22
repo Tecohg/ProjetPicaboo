@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="120">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="123">
  <tileset firstgid="1" name="TX Tileset Grass" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="../tilesets/TX Tileset Grass.png" width="256" height="256"/>
  </tileset>
@@ -51,11 +51,14 @@
    </properties>
    <point/>
   </object>
-  <object id="84" x="545" y="267">
-   <point/>
-  </object>
-  <object id="85" x="818" y="338">
-   <point/>
+ </objectgroup>
+ <objectgroup id="13" name="passages">
+  <object id="120" x="1096" y="620" width="12" height="2"/>
+  <object id="122" type="Warp" x="1096" y="609.5" width="20.5" height="61.8333">
+   <properties>
+    <property name="targetMap" value="maps/map2.tmx"/>
+    <property name="targetSpawn" value="PlayerSpawn"/>
+   </properties>
   </object>
  </objectgroup>
  <layer id="11" name="Gras" width="39" height="39">
