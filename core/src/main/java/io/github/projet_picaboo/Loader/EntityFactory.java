@@ -7,6 +7,7 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import io.github.projet_picaboo.Model.Entity.Entity;
 import io.github.projet_picaboo.Model.Entity.Monster;
 import io.github.projet_picaboo.Model.Entity.Warp;
+import io.github.projet_picaboo.Model.Entity.NPC;
 
 /** Transforme un objet Tiled en entité du jeu, selon sa classe (pattern Factory). */
 public class EntityFactory {
@@ -27,6 +28,8 @@ public class EntityFactory {
                 return createMonster(object.getProperties());
             case "Warp":
                 return createWarp(object);
+            case "Npc":
+                return createNpc(object);
             default:
                 Gdx.app.log("EntityFactory", "Type inconnu, objet ignoré : " + type);
                 return null;
@@ -57,5 +60,18 @@ public class EntityFactory {
         }
         String targetSpawn = properties.get("targetSpawn", "PlayerSpawn", String.class);
         return new Warp(((RectangleMapObject) object).getRectangle(), targetMap, targetSpawn);
+    }
+
+    /** Crée un PNJ. "dialogue" est la clé de ses répliques dans dialogues.json. */
+    private NPC createNpc(MapObject object) {
+        MapProperties properties = object.getProperties();
+        float x = properties.get("x", Float.class);
+        float y = properties.get("y", Float.class);
+        String name = properties.get("name", object.getName(), String.class);
+        String dialogueId = properties.get("dialogue", String.class);
+        if (dialogueId == null) {
+            Gdx.app.log("EntityFactory", "Npc sans propriété dialogue : " + name);
+        }
+        return new NPC(x, y, name, dialogueId);
     }
 }
