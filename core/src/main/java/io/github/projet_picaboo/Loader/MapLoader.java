@@ -52,7 +52,6 @@ public class MapLoader {
         Gdx.app.log("MapLoader", "PlayerSpawn introuvable");
     }
 
-    /** Crée les entités du calque "entites" et les ajoute au monde. */
     /** Crée les entités d'un calque d'objets ("entites", "passages") et les ajoute au monde. */
     private void loadEntities(TiledMap map, GameWorld world, String layerName) {
         MapLayer layer = map.getLayers().get(layerName);

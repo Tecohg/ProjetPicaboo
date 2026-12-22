@@ -36,6 +36,7 @@ public class GameWorld {
     public List<Rectangle> getWalls() { return walls; }
 
     /** @return les entités présentes sur la carte (PNJ, monstres, objets...) */
+    // va peut-être servir à Arnaud, sinon on supprime
     public List<Entity> getEntities() { return entities; }
 
     public void addEntity(Entity entity) { entities.add(entity); }
