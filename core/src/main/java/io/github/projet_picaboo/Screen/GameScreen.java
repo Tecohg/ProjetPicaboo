@@ -1,6 +1,5 @@
 package io.github.projet_picaboo.Screen;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.maps.tiled.TiledMap;
@@ -27,29 +26,27 @@ public class GameScreen extends ScreenAdapter {
     /** VARIABLES **/
 
     //l'objet contenant la carte de tiled et tous ces elements
-    private TiledMap map;
-    //le monde courant : carte, murs, entités, point de départ
-    private GameWorld world;
+    private final TiledMap map;
     //l'objet du renderer
-    private OrthogonalTiledMapRenderer renderer;
+    private final  OrthogonalTiledMapRenderer renderer;
 
     //l'objet etant la caméra
-    private OrthographicCamera camera;
+    private final OrthographicCamera camera;
     //  -----------------Sarah---------------------------
     private List<Piece> pieces;
     private PieceController pieceController;
-    private PlayerHUD playerHUD;
+    private final PlayerHUD playerHUD;
 
     private float mapWidth;
     private float mapHeight;
-    private Player player;
-    private InputController inputController;
-    private PlayerRenderer playerRenderer;
-    private List<Rectangle> walls;
-    private Array<Monster> monsters;
+    private final Player player;
+    private final InputController inputController;
+    private final PlayerRenderer playerRenderer;
+    private final List<Rectangle> walls;
+    private final Array<Monster> monsters;
     //private MonsterLoader monsterLoader;
-    private MonsterRenderer monsterRenderer;
-    private MonsterController monsterController;
+    private final MonsterRenderer monsterRenderer;
+    private final MonsterController monsterController;
     //-------------------------------------------------
 
 
@@ -60,7 +57,8 @@ public class GameScreen extends ScreenAdapter {
         //TmxMapLoader() est un lecteur de fichier, il lit le fichier .tmx (la map sur tiled)
         // AVANT : map = new TmxMapLoader().load("maps/map1.tmx");
         // à la place de charger la carte avec TmxMapLoader, on demande à MapLoader
-        world = new MapLoader().load("maps/map1.tmx");
+        //le monde courant : carte, murs, entités, point de départ
+        GameWorld world = new MapLoader().load("maps/map1.tmx");
         map = world.getMap();
         walls = world.getWalls();
         //----------------Sarah---------creation walls--------
@@ -131,7 +129,12 @@ public class GameScreen extends ScreenAdapter {
         //------------------Sarah------------------------------
         inputController.update(delta);
 
-        monsterController.update(player, monsters);
+        //le contrôleur détecte le contact, le game manager décide de lancer le combat
+        Monster monstreTouche = monsterController.update(player, monsters);
+        if (monstreTouche != null) {
+            game.setScreen(new CombatScreen(game, this, monstreTouche));
+            return; //on arrête de dessiner la carte pour cette frame
+        }
 
 
         // La caméra suit le joueur

@@ -9,7 +9,7 @@ import io.github.projet_picaboo.Model.Entity.Monster;
 
 public class MonsterRenderer {
 
-    private ShapeRenderer shapeRenderer;
+    private final ShapeRenderer shapeRenderer;
 
     public MonsterRenderer() {
         shapeRenderer = new ShapeRenderer();
@@ -23,6 +23,9 @@ public class MonsterRenderer {
         shapeRenderer.setColor(Color.RED);
 
         for (Monster monster : monsters) {
+            if (monster.estVaincu()) {
+                continue;
+            }
             shapeRenderer.rect(
                 monster.getX(),
                 monster.getY(),
