@@ -1,50 +1,34 @@
-
 {
   "sprite": "Spirits/player.png",
-
   "frameWidth": 120,
   "frameHeight": 99,
   "totalRows": 11,
-
   "playerWidth": 32,
   "playerHeight": 32,
-
   "animationSpeed": 0.18,
-
   "walkDownRow": 0,
   "walkDownColumns": 5,
-
   "walkLeftRow": 1,
   "walkLeftColumns": 5,
-
   "walkRightRow": 2,
   "walkRightColumns": 5,
-
   "walkUpRow": 3,
   "walkUpColumns": 5,
-
-  "attackDownRow": 4,
+  "attackRow": 4,
+  "attackColumns": 5,
+  "attackDownRow": 5,
   "attackDownColumns": 5,
   "attackDownKey": "NUM_1",
-
-  "attackLeftRow": 5,
-  "attackLeftColumns": 5,
-  "attackLeftKey": "NUM_2",
-
-  "attackRightRow": 6,
-  "attackRightColumns": 5,
-  "attackRightKey": "NUM_3",
-
+  "attack2Row": 6,
+  "attack2Columns": 5,
+  "attack2Key": "NUM_2",
   "attackUpRow": 7,
   "attackUpColumns": 5,
   "attackUpKey": "NUM_4",
-
   "hurtRow": 8,
   "hurtColumns": 5,
-
   "deathRow": 9,
   "deathColumns": 5,
-
   "protectionRow": 10,
   "protectionColumns": 5,
   "protectionKey": "NUM_5"
