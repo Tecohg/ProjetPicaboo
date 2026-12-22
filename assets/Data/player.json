@@ -1,3 +1,4 @@
+
 {
   "sprite": "Spirits/player.png",
 
@@ -24,19 +25,19 @@
 
   "attackDownRow": 4,
   "attackDownColumns": 5,
-  "attackDownKey": "1",
+  "attackDownKey": "NUM_1",
 
   "attackLeftRow": 5,
   "attackLeftColumns": 5,
-  "attackLeftKey": "2",
+  "attackLeftKey": "NUM_2",
 
   "attackRightRow": 6,
   "attackRightColumns": 5,
-  "attackRightKey": "3",
+  "attackRightKey": "NUM_3",
 
   "attackUpRow": 7,
   "attackUpColumns": 5,
-  "attackUpKey": "4",
+  "attackUpKey": "NUM_4",
 
   "hurtRow": 8,
   "hurtColumns": 5,
@@ -46,5 +47,5 @@
 
   "protectionRow": 10,
   "protectionColumns": 5,
-  "protectionKey": "5"
+  "protectionKey": "NUM_5"
 }
