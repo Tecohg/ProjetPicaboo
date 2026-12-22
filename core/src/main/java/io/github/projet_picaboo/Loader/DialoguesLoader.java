@@ -3,10 +3,10 @@ package io.github.projet_picaboo.Loader;
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.utils.*;
 
-// Lit les dialogues des PNJ depuis le fichier JSON (dialogues.json).
+//Lit les dialogues des PNJ depuis le fichier JSON (dialogues.json).
 public class DialoguesLoader {
 
-    // On test tout les dialogues jusqu'à trouver celui qui correspond.
+    //On test tout les dialogues jusqu'à trouver celui qui correspond.
     public ObjectMap<String, Array<String>> load(String path) {
         ObjectMap<String, Array<String>> dialogues = new ObjectMap<>();
         try {
