@@ -63,7 +63,7 @@ public class GameScreen extends ScreenAdapter {
         // AVANT : map = new TmxMapLoader().load("maps/map1.tmx");
         // à la place de charger la carte avec TmxMapLoader, on demande à MapLoader
         //le monde courant : carte, murs, entités, point de départ
-        world = new MapLoader().load("maps/map1.tmx");
+        world = new MapLoader().load("maps/map1.tmx", "player");
         map = world.getMap();
         walls = world.getWalls();
         //----------------Sarah---------creation walls--------
@@ -138,6 +138,8 @@ public class GameScreen extends ScreenAdapter {
         //------------------Sarah------------------------------
         inputController.update(delta);
 
+        world.update(delta);
+
         // Sara : si le joueur entre dans un passage, on change de carte
         Warp warp = world.getWarpAt(player.getBounds());
         if (warp != null) {
@@ -190,7 +192,7 @@ public class GameScreen extends ScreenAdapter {
      */
     private void changeMap(Warp warp) {
         map.dispose(); // libère l'ancienne carte
-        world = new MapLoader().load(warp.getTargetMap());
+        world = new MapLoader().load(warp.getTargetMap(), warp.getTargetSpawn());
         map = world.getMap();
         walls = world.getWalls();
         monsters = world.getMonsters();

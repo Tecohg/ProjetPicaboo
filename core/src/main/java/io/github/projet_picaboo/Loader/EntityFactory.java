@@ -40,7 +40,7 @@ public class EntityFactory {
     private Monster createMonster(MapProperties properties) {
         float x = properties.get("x", Float.class);
         float y = properties.get("y", Float.class);
-        int hp = properties.get("pointsDeVie", 0, Integer.class);
+        int hp = properties.get("pointsDeVie", 1, Integer.class);
         int xp = properties.get("experience", 0, Integer.class);
         int pieces = properties.get("pieces", 0, Integer.class);
         return new Monster(x, y, hp, xp, pieces);
@@ -56,6 +56,10 @@ public class EntityFactory {
         String targetMap = properties.get("targetMap", String.class);
         if (targetMap == null) {
             Gdx.app.log("EntityFactory", "Warp sans targetMap, objet ignoré");
+            return null;
+        }
+        if (!Gdx.files.internal(targetMap).exists()) {
+            Gdx.app.log("EntityFactory", "Carte introuvable, Warp ignoré : " + targetMap);
             return null;
         }
         String targetSpawn = properties.get("targetSpawn", "PlayerSpawn", String.class);

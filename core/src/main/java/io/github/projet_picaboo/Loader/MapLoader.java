@@ -13,11 +13,11 @@ import io.github.projet_picaboo.Model.Entity.Entity;
 public class MapLoader {
 
     /** Charge la carte située à ce chemin (ex. "maps/map1.tmx"). */
-    public GameWorld load(String path) {
+    public GameWorld load(String path, String spawnName) {
         TiledMap map = new TmxMapLoader().load(path);
         GameWorld world = new GameWorld(map);
         loadWalls(map, world);
-        loadSpawn(map, world);
+        loadSpawn(map, world, spawnName);
         loadEntities(map, world, "entites");
         loadEntities(map, world, "passages");
         return world;
@@ -35,21 +35,26 @@ public class MapLoader {
         }
     }
 
-    /** Cherche l'objet PlayerSpawn dans le calque "entites". */
-    private void loadSpawn(TiledMap map, GameWorld world) {
+    /** Cherche le PlayerSpawn qui porte ce nom. Sinon, prend le premier de la carte. */
+    private void loadSpawn(TiledMap map, GameWorld world, String spawnName) {
         MapLayer layer = map.getLayers().get("entites");
+        MapObject spawn = null;
         if (layer != null) {
             for (MapObject object : layer.getObjects()) {
                 String type = object.getProperties().get("type", String.class);
-                if ("PlayerSpawn".equals(type)) {
-                    float x = object.getProperties().get("x", Float.class);
-                    float y = object.getProperties().get("y", Float.class);
-                    world.setSpawn(x, y);
-                    return;
+                if ("PlayerSpawn".equals(type)
+                    && (spawn == null || spawnName.equals(object.getName()))) {
+                    spawn = object;
                 }
             }
         }
-        Gdx.app.log("MapLoader", "PlayerSpawn introuvable");
+        if (spawn == null) {
+            Gdx.app.log("MapLoader", "PlayerSpawn introuvable");
+            return;
+        }
+        float x = spawn.getProperties().get("x", Float.class);
+        float y = spawn.getProperties().get("y", Float.class);
+        world.setSpawn(x, y);
     }
 
     /** Crée les entités d'un calque d'objets ("entites", "passages") et les ajoute au monde. */
