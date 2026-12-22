@@ -9,14 +9,23 @@
         },
         "C:/Users/rapha/Documents/Cours/Pcoo/ProjetPicaboo/assets/maps/map1.tmx": {
             "scale": 3,
-            "selectedLayer": 2,
+            "selectedLayer": 0,
             "viewCenter": {
                 "x": 229.83333333333334,
-                "y": 398.8333333333333
+                "y": 1082.8333333333333
             }
+        },
+        "C:/Users/rapha/Documents/Cours/Pcoo/ProjetPicaboo/assets/maps/map1.tmx#TX Tileset Grass": {
+            "scaleInDock": 1
         },
         "C:/Users/rapha/Documents/Cours/Pcoo/ProjetPicaboo/assets/maps/map1.tmx#tileset1": {
             "scaleInDock": 8
+        },
+        "C:/Users/rapha/Documents/Cours/Pcoo/ProjetPicaboo/assets/tilesets/Scene Overview.tsx": {
+            "scaleInDock": 1
+        },
+        "C:/Users/rapha/Documents/Cours/Pcoo/ProjetPicaboo/assets/tilesets/Stone Ground.tsx": {
+            "scaleInDock": 1
         }
     },
     "last.imagePath": "C:/Users/rapha/Documents/Cours/Pcoo/ProjetPicaboo/assets/tilesets",
