@@ -5,10 +5,11 @@ public class CombatTest {
 
     public static void main(String[] args) {
         //valeurs de test : à l'étape 4, elles viendront de monsters.json
-        Hero hero = new Hero("arnaud", 50,8,10);
+        Hero hero = new Hero("arnaud", 50, 8, 100, java.util.Arrays.asList("light_attack"));
         Enemy slime = new Enemy("Slime", 30, 4, 10, 5);
+        //actions
         CombatAction attaque = new Attack();
-        CombatAction soin = new Heal(10);
+        CombatAction soin = new Heal("Petit soin", 10, 0, 0);
 
         int tour = 1;
         while (!hero.isKO() && !slime.isKO()) {

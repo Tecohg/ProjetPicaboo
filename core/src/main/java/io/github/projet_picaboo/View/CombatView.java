@@ -37,9 +37,16 @@ public class CombatView {
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         dessinerBarre(combat.getHero(), 40, 330);
         dessinerBarre(combat.getEnemy(), 400, 330);
+        dessinerEnergie(combat.getHero(), 40, 290);
         for (int i = 0; i < options.length; i++) {
             boolean choisie = tourJoueur && i == controller.getSelection();
-            shapes.setColor(choisie ? Color.GOLDENROD : Color.DARK_GRAY);
+            if (choisie) {
+                shapes.setColor(Color.GOLDENROD);
+            } else if (controller.estDisponible(i)) {
+                shapes.setColor(Color.DARK_GRAY);
+            } else {
+                shapes.setColor(0.18f, 0.18f, 0.18f, 1f); //case grisée
+            }
             shapes.rect(caseX(i), 40, 130, 50);
         }
         shapes.end();
@@ -49,17 +56,19 @@ public class CombatView {
         font.draw(batch, titre(combat), 260, 450);
         font.draw(batch, combat.getHero().getNom(), 40, 400);
         font.draw(batch, combat.getHero().getPv() + "/" + combat.getHero().getPvMax() + " PV", 40, 320);
+        font.draw(batch, combat.getHero().getEnergie() + "/" + combat.getHero().getEnergieMax() + " EN", 40, 280);
         font.draw(batch, combat.getEnemy().getNom(), 400, 400);
         font.draw(batch, combat.getEnemy().getPv() + "/" + combat.getEnemy().getPvMax() + " PV", 400, 320);
         font.draw(batch, combat.getMessage(), 40, 260);
         for (int i = 0; i < options.length; i++) {
-            font.draw(batch, options[i], caseX(i) + 12, 70);
+            font.setColor(controller.estDisponible(i) ? Color.WHITE : Color.GRAY);
+            font.draw(batch, options[i], caseX(i) + 12, 75);
+            int cout = controller.getCoutEnergie(i);
+            if (cout > 0) {
+                font.draw(batch, cout + " EN", caseX(i) + 12, 55); //le coût, sous le nom
+            }
         }
-        if (combat.isOver()) {
-            font.draw(batch, "Entree : continuer", 250, 150);
-        } else if (controller.getMenu() == CombatController.Menu.ACTIONS) {
-            font.draw(batch, "Echap : retour", 260, 150);
-        }
+        font.setColor(Color.WHITE);
         batch.end();
     }
 
@@ -75,6 +84,16 @@ public class CombatView {
         shapes.rect(x, y, 200, 16);
         shapes.setColor(Color.FOREST);
         shapes.rect(x, y, 200f * c.getPv() / c.getPvMax(), 16);
+    }
+
+    /** Barre d'énergie : fond gris, partie bleue proportionnelle à l'énergie actuelle. */
+    private void dessinerEnergie(Combatant c, float x, float y) {
+        shapes.setColor(Color.DARK_GRAY);
+        shapes.rect(x, y, 200, 10);
+        if (c.getEnergieMax() > 0) {
+            shapes.setColor(Color.ROYAL);
+            shapes.rect(x, y, 200f * c.getEnergie() / c.getEnergieMax(), 10);
+        }
     }
 
     /**

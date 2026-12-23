@@ -15,6 +15,7 @@ public class Combat {
     private final Enemy enemy;
     private final List<CombatAction> heroActions; //le contenu du sous-menu "Action"
     private final CombatAction defend;            //la case "Defendre"
+
     private final CombatAction enemyAction;       //pour l'instant le monstre attaque toujours (plus tard : MonsterBehavior)
 
     /**
@@ -32,15 +33,19 @@ public class Combat {
      * @param hero reçois les objets hero
      * @param enemy reçois les objets enemy
      * @param heroActions les actions disponibles pour le hero
+     * @param defend l'action de la case "Defendre"
      */
-    public Combat(Hero hero, Enemy enemy, List<CombatAction> heroActions) {
+    public Combat(Hero hero, Enemy enemy, List<CombatAction> heroActions, CombatAction defend) {
         this.hero = hero;
         this.enemy = enemy;
         this.heroActions = heroActions;
-        this.defend = new Defend();
+        this.defend = defend;
         this.enemyAction = new Attack();
         this.state = State.PLAYER_TURN;
         this.message = enemy.getNom() + " apparait !";
+        //chaque combat repart de zéro pour l'énergie et la défense
+        hero.debutCombat();
+        enemy.debutCombat();
     }
 
     /**
@@ -52,10 +57,17 @@ public class Combat {
         if (state != State.PLAYER_TURN) {
             return; //ce n'est pas au joueur de jouer
         }
-        //nouveau tour,donc on arette de defendre
+        //l'action coûte trop cher : on reste sur le tour du joueur
+        if (!hero.hasEnergy(action.getEnergyCost())) {
+            message = "Pas assez d'energie pour " + action.getName();
+            return;
+        }
+        //nouveau tour, donc on arrête de défendre
         hero.setDefending(false);
-        //l'action est faite sur l'enemi visé
+        //on paie l'énergie, on fait l'action, puis on gagne l'énergie de l'action
+        hero.spendEnergy(action.getEnergyCost());
         action.execute(hero, enemy);
+        hero.gainEnergy(action.getEnergyGain());
         //affichage de quel action est faite
         message = hero.getNom() + " utilise " + action.getName();
 

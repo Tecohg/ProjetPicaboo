@@ -1,17 +1,28 @@
 package io.github.projet_picaboo.Model.Combat;
 
-/** Défense : l'utilisateur subit deux fois moins de dégâts jusqu'à sa prochaine action. */
+/** Défense : les dégâts reçus sont divisés par 2 jusqu'à la prochaine action, et elle rend de l'énergie. */
 public class Defend implements CombatAction {
-    @Override
-    public String getName() {
-        return "Defendre";
+
+    private final String nom;
+    private final int gainEnergie;
+
+    public Defend(String nom, int gainEnergie) {
+        this.nom = nom;
+        this.gainEnergie = gainEnergie;
     }
 
-    /**
-     * Dans ce cas execute ne vise que user, et le mets en mode defense ce qui reduit les degats
-     * @param user l'hote
-     * @param target la cible
-     */
+    /** Défense sans gain d'énergie, si elle n'est pas définie dans le JSON. */
+    public Defend() {
+        this("Defendre", 0);
+    }
+
+    @Override
+    public String getName() { return nom; }
+
+    @Override
+    public int getEnergyGain() { return gainEnergie; }
+
+    /** Met l'utilisateur en défense. La cible n'est pas utilisée. */
     @Override
     public void execute(Combatant user, Combatant target) {
         user.setDefending(true);

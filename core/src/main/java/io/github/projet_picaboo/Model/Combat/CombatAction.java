@@ -11,6 +11,16 @@ public interface CombatAction {
      */
     String getName();
 
+    /** @return l'énergie qu'il faut pour utiliser l'action (0 par défaut) */
+    default int getEnergyCost() {
+        return 0;
+    }
+
+    /** @return l'énergie gagnée en utilisant l'action (0 par défaut) */
+    default int getEnergyGain() {
+        return 0;
+    }
+
     /**
      * execute une CombatAction, par le combatant qui agit sur le combatan visé
      * @param user combatant qui agit

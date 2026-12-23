@@ -99,6 +99,28 @@ public class CombatController {
     }
 
 
+    /**
+     * @param i le numéro de la case
+     * @return son coût en énergie (0 dans le menu principal)
+     */
+    public int getCoutEnergie(int i) {
+        if (menu == Menu.MAIN) {
+            return 0;
+        }
+        return combat.getHeroActions().get(i).getEnergyCost();
+    }
+
+    /**
+     * @param i le numéro de la case
+     * @return vrai si cette case peut être choisie maintenant
+     */
+    public boolean estDisponible(int i) {
+        if (menu == Menu.MAIN) {
+            return i != 2; //la case Item n'est pas encore disponible
+        }
+        return combat.getHero().hasEnergy(getCoutEnergie(i));
+    }
+
     //getters
     public Menu getMenu() { return menu; }
     public int getSelection() { return selection; }
