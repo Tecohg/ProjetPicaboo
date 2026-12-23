@@ -12,7 +12,12 @@ import io.github.projet_picaboo.Model.Entity.Entity;
 /** Lit une carte Tiled et remplit un GameWorld. */
 public class MapLoader {
 
-    /** Charge la carte située à ce chemin (ex. "maps/map1.tmx"). */
+    /**
+     * Charge une carte Tiled et remplit un GameWorld.
+     * @param path chemin de la carte, ex. "maps/map1.tmx"
+     * @param spawnName nom du PlayerSpawn où le joueur arrive
+     * @return le monde rempli : carte, murs, entités, point de départ
+     */
     public GameWorld load(String path, String spawnName) {
         TiledMap map = new TmxMapLoader().load(path);
         GameWorld world = new GameWorld(map);
