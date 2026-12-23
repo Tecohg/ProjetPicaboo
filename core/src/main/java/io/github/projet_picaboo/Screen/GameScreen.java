@@ -81,10 +81,6 @@ public class GameScreen extends ScreenAdapter {
         world = new MapLoader().load("maps/map1.tmx", "player");
         map = world.getMap();
         walls = world.getWalls();
-        //Test
-        for (Object entity : world.getEntities()) {
-            System.out.println("Entité : " + entity.getClass().getSimpleName());
-        }
         //----------------Sarah---------creation walls--------
         playerHUD = new PlayerHUD();
         this.mapWidth = map.getProperties().get("width", Integer.class)

@@ -70,7 +70,7 @@
   </object>
   <object id="142" name="Nabot" type="Npc" x="683.667" y="209">
    <properties>
-    <property name="dialogue" value="nabot"/>
+    <property name="dialogue" value="nabot, perdu"/>
     <property name="sprite" value="nabot.jpg"/>
    </properties>
    <point/>
