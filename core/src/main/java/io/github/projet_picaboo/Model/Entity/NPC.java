@@ -16,7 +16,7 @@ public class NPC extends Entity {
      * @param x            position horizontale sur la carte
      * @param y            position verticale sur la carte
      * @param name         le nom du PNJ
-     * @param dialogueIds  clés des dialogues, dans l'ordre (au moins une)
+     * @param dialogueIds  clés des dialogues, dans l'ordre (au moins une).
      */
     public NPC(float x, float y, String name, String[] dialogueIds, String spritePath) {
         super(x, y);
