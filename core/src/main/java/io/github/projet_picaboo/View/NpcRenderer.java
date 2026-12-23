@@ -1,7 +1,8 @@
 package io.github.projet_picaboo.View;
 
 import com.badlogic.gdx.graphics.*;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.ObjectMap;
 import io.github.projet_picaboo.Model.Entity.*;
 
 /**
@@ -14,7 +15,8 @@ public class NpcRenderer {
      */
     private static final int SIZE = 32;
 
-    private final ShapeRenderer shapes = new ShapeRenderer();
+    private final SpriteBatch batch = new SpriteBatch();
+    private final ObjectMap<String, Texture> textures = new ObjectMap<>();
 
     /**
      * Dessine un carré bleu à la position de chaque PNJ
@@ -22,21 +24,28 @@ public class NpcRenderer {
      * @param entities dessine les PNJ
      */
     public void render(Camera camera, Iterable<? extends Entity> entities) {
-        shapes.setProjectionMatrix(camera.combined);
-        shapes.begin(ShapeRenderer.ShapeType.Filled);
-        shapes.setColor(Color.BLUE);
+        batch.setProjectionMatrix(camera.combined);
+        batch.begin();
         for (Entity entity : entities) {
             if (entity instanceof NPC) {
-                shapes.rect(entity.getX(), entity.getY(), SIZE, SIZE);
+                String path = ((NPC) entity).getSpritePath();
+                // Chaque image n'est chargée qu'une seule fois
+                if (!textures.containsKey(path)) {
+                    textures.put(path, new Texture(path));
+                }
+                batch.draw(textures.get(path), entity.getX(), entity.getY(), SIZE, SIZE);
             }
         }
-        shapes.end();
+        batch.end();
     }
 
     /**
      * Libère ce qui doit l'être
      */
-    public void dispose() {
-        shapes.dispose();
+   public void dispose() {
+        batch.dispose();
+        for (Texture texture : textures.values()) {
+            texture.dispose();
+        }
     }
 }

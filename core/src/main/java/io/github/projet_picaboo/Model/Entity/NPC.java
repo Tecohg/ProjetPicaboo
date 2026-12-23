@@ -9,6 +9,7 @@ public class NPC extends Entity {
     private final String name;
     private final String[] dialogueIds;
     private int nextDialogue;
+    private final String spritePath;
 
     /**
      *Constructeur
@@ -17,15 +18,23 @@ public class NPC extends Entity {
      * @param name         le nom du PNJ
      * @param dialogueIds  clés des dialogues, dans l'ordre (au moins une)
      */
-    public NPC(float x, float y, String name, String[] dialogueIds) {
+    public NPC(float x, float y, String name, String[] dialogueIds, String spritePath) {
         super(x, y);
         this.name = name;
         this.dialogueIds = dialogueIds;
+        this.spritePath = spritePath;
     }
 
-    //le getter
+    //les getters
     public String getName() {
         return name;
+    }
+
+    /**
+     * @return le chemin de l'image du PNJ, relatif à assets
+     */
+    public String getSpritePath() {
+        return spritePath;
     }
 
     /**
