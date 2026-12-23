@@ -31,7 +31,7 @@ public class NPC extends Entity {
     }
 
     /**
-     * @return le chemin de l'image du PNJ, relatif à assets
+     * @return le chemin de l'image du PNJ, relatif à assets.
      */
     public String getSpritePath() {
         return spritePath;
