@@ -2,15 +2,15 @@ package io.github.projet_picaboo.Model;
 
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.math.Rectangle;
-import io.github.projet_picaboo.Model.Entity.Entity;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import com.badlogic.gdx.utils.Array;
+import io.github.projet_picaboo.Model.Entity.Entity;
 import io.github.projet_picaboo.Model.Entity.Monster;
-
 import io.github.projet_picaboo.Model.Entity.Warp;
+import io.github.projet_picaboo.Model.Entity.NPC;
 
 /**
  * Représente le monde de jeu courant : la carte, les murs, les entités
@@ -39,8 +39,13 @@ public class GameWorld {
     /** @return les entités présentes sur la carte (PNJ, monstres, objets...) */
     public List<Entity> getEntities() { return entities; }
 
-    /** Ajoute une entité au monde. */
-    public void addEntity(Entity entity) { entities.add(entity); }
+    /** Ajoute une entité au monde. Un PNJ compte aussi comme un mur : on ne peut pas le traverser. */
+    public void addEntity(Entity entity) {
+        entities.add(entity);
+        if (entity instanceof NPC) {
+            walls.add(((NPC) entity).getBounds());
+        }
+    }
 
     /** Définit l'endroit où le joueur apparaît (objet PlayerSpawn). */
     public void setSpawn(float x, float y) {

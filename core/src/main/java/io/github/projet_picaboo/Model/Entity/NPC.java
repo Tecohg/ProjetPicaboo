@@ -1,5 +1,7 @@
 package io.github.projet_picaboo.Model.Entity;
 
+import com.badlogic.gdx.math.Rectangle;
+
 /**
  *La classe des PNJS, versions non combattants.
  *Peut être modifier ou rajouter une autre classe si on veut des combattants.
@@ -26,6 +28,11 @@ public class NPC extends Entity {
     }
 
     //les getters
+    /** @return la zone occupée par le PNJ, que le joueur ne peut pas traverser */
+    public Rectangle getBounds() {
+        return new Rectangle(x, y, 32, 32);
+    }
+
     public String getName() {
         return name;
     }
