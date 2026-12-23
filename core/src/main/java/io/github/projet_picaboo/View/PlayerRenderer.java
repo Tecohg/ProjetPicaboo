@@ -40,7 +40,7 @@ public class PlayerRenderer {
         batch = new SpriteBatch();
 
         JsonValue json = new JsonReader().parse(
-            Gdx.files.internal("data/Player.json")
+            Gdx.files.internal("data/player.json")
         );
 
         JsonValue sprite = json.get("sprite");
