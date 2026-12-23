@@ -47,9 +47,8 @@ public class CombatScreen extends ScreenAdapter {
         this.retour = retour;
         this.monstre = monstre;
 
-        //TEMPORAIRE : en attendant getEnemyId() et la propriété "enemy" de Sara
-        //Enemy ennemi = game.getEnemyDatabase().create(monstre.getEnemyId());
-        Enemy ennemi = game.getEnemyDatabase().create("slime");
+        //l'ennemi est choisi dans Tiled (propriété "enemy"), ses stats viennent de monsters.json
+        Enemy ennemi = game.getEnemyDatabase().create(monstre.getEnemyId());
         if (ennemi == null) {
             ennemi = new Enemy("Inconnu", 1, 0, 0, 0); //évite un crash si l'identifiant est faux
         }
