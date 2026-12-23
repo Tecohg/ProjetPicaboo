@@ -3,20 +3,14 @@ package io.github.projet_picaboo.Screen;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
+import io.github.projet_picaboo.Controller.CombatController;
+import io.github.projet_picaboo.Main;
+import io.github.projet_picaboo.Model.Combat.*;
+import io.github.projet_picaboo.Model.Entity.Monster;
+import io.github.projet_picaboo.View.CombatView;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import io.github.projet_picaboo.Controller.CombatController;
-import io.github.projet_picaboo.Main;
-import io.github.projet_picaboo.Model.Combat.Attack;
-import io.github.projet_picaboo.Model.Combat.Combat;
-import io.github.projet_picaboo.Model.Combat.CombatAction;
-import io.github.projet_picaboo.Model.Combat.Enemy;
-import io.github.projet_picaboo.Model.Combat.Heal;
-import io.github.projet_picaboo.Model.Combat.Hero;
-import io.github.projet_picaboo.Model.Entity.Monster;
-import io.github.projet_picaboo.View.CombatView;
 
 /**
  * Écran de combat, affiché quand le joueur touche un monstre.
@@ -54,11 +48,25 @@ public class CombatScreen extends ScreenAdapter {
         }
 
         Hero hero = game.getHero();
-        List<CombatAction> actions = new ArrayList<>(); //le contenu du sous-menu "Action"
-        actions.add(new Attack());
-        actions.add(new Heal(hero.getPuissanceSoin()));
+        //le sous-menu "Action" : les actions du héros, créées depuis actions.json
+        List<CombatAction> actions = new ArrayList<>();
+        for (String id : hero.getActionIds()) {
+            CombatAction action = game.getActionDatabase().create(id);
+            if (action != null) {
+                actions.add(action);
+            }
+        }
+        if (actions.isEmpty()) {
+            actions.add(new Attack()); //au moins une attaque, pour que le combat reste jouable
+        }
 
-        combat = new Combat(hero, ennemi, actions);
+        //la case "Defendre", elle aussi définie dans actions.json
+        CombatAction defense = game.getActionDatabase().create("defend");
+        if (defense == null) {
+            defense = new Defend();
+        }
+
+        combat = new Combat(hero, ennemi, actions, defense);
         controller = new CombatController(combat);
         view = new CombatView();
     }

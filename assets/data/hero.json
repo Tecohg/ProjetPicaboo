@@ -1,1 +1,1 @@
-{ "name": "Raph", "hp": 50, "attack": 8, "heal": 10 }
+{ "name": "Sarah", "hp": 50, "attack": 8, "energy": 100, "actions": ["light_attack", "heavy_attack", "small_heal"] }

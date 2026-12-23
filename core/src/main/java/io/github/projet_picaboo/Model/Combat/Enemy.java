@@ -11,7 +11,7 @@ public class Enemy extends Combatant {
     private final int pieces;
 
     public Enemy(String nom, int pvMax, int attaque, int experience, int pieces) {
-        super(nom, pvMax, attaque);
+        super(nom, pvMax, attaque, 0); //les ennemis n'utilisent pas encore l'énergie ce qui changeras quand enemy behavior existeras
         this.experience = experience;
         this.pieces = pieces;
     }

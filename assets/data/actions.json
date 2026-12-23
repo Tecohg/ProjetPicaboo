@@ -1,0 +1,7 @@
+{
+  "light_attack": { "name": "Attaque legere", "type": "attack", "power": 1.0, "energyGain": 10 },
+  "heavy_attack": { "name": "Attaque lourde", "type": "attack", "power": 1.8, "energyCost": 30 },
+  "small_heal":   { "name": "Petit soin",     "type": "heal",   "amount": 10, "energyCost": 20 },
+  "big_heal":     { "name": "Grand soin",     "type": "heal",   "amount": 25, "energyCost": 45 },
+  "defend":       { "name": "Defendre",       "type": "defend", "energyGain": 25 }
+}
