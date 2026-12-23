@@ -1,6 +1,5 @@
 package io.github.projet_picaboo.Screen;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.maps.tiled.TiledMap;
@@ -29,28 +28,30 @@ public class GameScreen extends ScreenAdapter {
 
     //l'objet contenant la carte de tiled et tous ces elements
     private TiledMap map;
-    //le monde courant : carte, murs, entités, point de départ
+    //le monde courant:  carte, murs, entités, ppo,t de depart: etc
     private GameWorld world;
     //l'objet du renderer
-    private OrthogonalTiledMapRenderer renderer;
+    private final  OrthogonalTiledMapRenderer renderer;
 
     //l'objet etant la caméra
-    private OrthographicCamera camera;
+    private final OrthographicCamera camera;
     //  -----------------Sarah---------------------------
     private List<Piece> pieces;
     private PieceController pieceController;
-    private PlayerHUD playerHUD;
+    private final PlayerHUD playerHUD;
 
     private float mapWidth;
     private float mapHeight;
-    private Player player;
+    private final Player player;
     private InputController inputController;
-    private PlayerRenderer playerRenderer;
+    private final PlayerRenderer playerRenderer;
     private List<Rectangle> walls;
     private Array<Monster> monsters;
     //private MonsterLoader monsterLoader;
-    private MonsterRenderer monsterRenderer;
-    private MonsterController monsterController;
+    private final MonsterRenderer monsterRenderer;
+    private final MonsterController monsterController;
+
+    private Monster monstreIgnore; //monstre qu'on vient de fuir : pas de combat tant qu'on le touche encore
     //-------------------------------------------------
 
 
@@ -61,7 +62,8 @@ public class GameScreen extends ScreenAdapter {
         //TmxMapLoader() est un lecteur de fichier, il lit le fichier .tmx (la map sur tiled)
         // AVANT : map = new TmxMapLoader().load("maps/map1.tmx");
         // à la place de charger la carte avec TmxMapLoader, on demande à MapLoader
-        world = new MapLoader().load("maps/map1.tmx");
+        //le monde courant : carte, murs, entités, point de départ
+        world = new MapLoader().load("maps/map1.tmx", "player");
         map = world.getMap();
         walls = world.getWalls();
         //----------------Sarah---------creation walls--------
@@ -136,13 +138,25 @@ public class GameScreen extends ScreenAdapter {
         //------------------Sarah------------------------------
         inputController.update(delta);
 
+        world.update(delta);
+
         // Sara : si le joueur entre dans un passage, on change de carte
         Warp warp = world.getWarpAt(player.getBounds());
         if (warp != null) {
             changeMap(warp);
         }
 
-        monsterController.update(player, monsters);
+        //le contrôleur détecte le contact, le game manager décide de lancer le combat
+        Monster monstreTouche = monsterController.update(player, monsters);
+        if (monstreTouche != null && monstreTouche == monstreIgnore) {
+            monstreTouche = null;   //on vient de le fuir : pas de nouveau combat tant qu'on le touche
+        } else if (monstreTouche == null) {
+            monstreIgnore = null;   //on ne le touche plus : il redevient combattable
+        }
+        if (monstreTouche != null) {
+            game.setScreen(new CombatScreen(game, this, monstreTouche));
+            return; //on arrête de dessiner la carte pour cette frame
+        }
 
 
         // La caméra suit le joueur
@@ -178,13 +192,24 @@ public class GameScreen extends ScreenAdapter {
      */
     private void changeMap(Warp warp) {
         map.dispose(); // libère l'ancienne carte
-        world = new MapLoader().load(warp.getTargetMap());
+        world = new MapLoader().load(warp.getTargetMap(), warp.getTargetSpawn());
         map = world.getMap();
         walls = world.getWalls();
         monsters = world.getMonsters();
         renderer.setMap(map);
         player.move(world.getSpawnX() - player.getX(), world.getSpawnY() - player.getY());
         inputController = new InputController(player, walls, playerRenderer);
+    }
+
+
+    /** @return le joueur, pour que le combat puisse lui donner ses récompenses */
+    public Player getPlayer() {
+        return player;
+    }
+
+    /** Empêche ce monstre de relancer un combat tant que le joueur le touche encore (après une fuite). */
+    public void ignorer(Monster monstre) {
+        monstreIgnore = monstre;
     }
 
     @Override

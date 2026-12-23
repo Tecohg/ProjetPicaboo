@@ -78,6 +78,10 @@ public class MonsterRenderer {
         batch.begin();
 
         for (Monster monster : monsters) {
+            //un monstre vaincu disparaît de la carte
+            if (monster.estVaincu()) {
+                continue;
+            }
 
             TextureRegion currentFrame =
                 idle.getKeyFrame(stateTime, true);

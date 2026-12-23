@@ -7,6 +7,7 @@ import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import io.github.projet_picaboo.Model.Entity.Entity;
 import io.github.projet_picaboo.Model.Entity.Monster;
 import io.github.projet_picaboo.Model.Entity.Warp;
+import io.github.projet_picaboo.Model.Entity.NPC;
 
 /** Transforme un objet Tiled en entité du jeu, selon sa classe (pattern Factory). */
 public class EntityFactory {
@@ -27,6 +28,8 @@ public class EntityFactory {
                 return createMonster(object.getProperties());
             case "Warp":
                 return createWarp(object);
+            case "Npc":
+                return createNpc(object);
             default:
                 Gdx.app.log("EntityFactory", "Type inconnu, objet ignoré : " + type);
                 return null;
@@ -37,7 +40,7 @@ public class EntityFactory {
     private Monster createMonster(MapProperties properties) {
         float x = properties.get("x", Float.class);
         float y = properties.get("y", Float.class);
-        int hp = properties.get("pointsDeVie", 0, Integer.class);
+        int hp = properties.get("pointsDeVie", 1, Integer.class);
         int xp = properties.get("experience", 0, Integer.class);
         int pieces = properties.get("pieces", 0, Integer.class);
         return new Monster(x, y, hp, xp, pieces);
@@ -55,7 +58,29 @@ public class EntityFactory {
             Gdx.app.log("EntityFactory", "Warp sans targetMap, objet ignoré");
             return null;
         }
+        if (!Gdx.files.internal(targetMap).exists()) {
+            Gdx.app.log("EntityFactory", "Carte introuvable, Warp ignoré : " + targetMap);
+            return null;
+        }
         String targetSpawn = properties.get("targetSpawn", "PlayerSpawn", String.class);
         return new Warp(((RectangleMapObject) object).getRectangle(), targetMap, targetSpawn);
+    }
+
+    /** Crée un PNJ. "dialogue" est la clé de ses répliques dans dialogues.json. */
+    private NPC createNpc(MapObject object) {
+        MapProperties properties = object.getProperties();
+        float x = properties.get("x", Float.class);
+        float y = properties.get("y", Float.class);
+        String name = properties.get("name", object.getName(), String.class);
+        String dialogue = properties.get("dialogue", String.class);
+        if (dialogue == null || dialogue.trim().isEmpty()) {
+            Gdx.app.log("EntityFactory", "Npc sans propriété dialogue, ignoré : " + name);
+            return null;
+        }
+        String[] dialogueIds = dialogue.split(",");
+        for (int i = 0; i < dialogueIds.length; i++) {
+            dialogueIds[i] = dialogueIds[i].trim();
+        }
+        return new NPC(x, y, name, dialogueIds);
     }
 }

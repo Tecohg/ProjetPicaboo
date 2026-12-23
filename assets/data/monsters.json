@@ -1,0 +1,4 @@
+{
+  "slime": { "name": "Slime", "hp": 30, "attack": 4, "experience": 10, "pieces": 5 },
+  "golem": { "name": "Golem", "hp": 60, "attack": 7, "experience": 25, "pieces": 12 }
+}

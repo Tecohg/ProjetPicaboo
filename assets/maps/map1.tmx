@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="123">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="142">
  <tileset firstgid="1" name="TX Tileset Grass" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="../tilesets/TX Tileset Grass.png" width="256" height="256"/>
  </tileset>
@@ -35,12 +35,31 @@
   <object id="113" x="791.852" y="110.148" width="8" height="39"/>
   <object id="115" x="702.852" y="255.148" width="8" height="44"/>
   <object id="116" x="760.852" y="257.148" width="5" height="43"/>
-  <object id="119" x="543.852" y="130.72">
-   <polygon points="0,0 13,-12.458 22,-15.5725 65,28.0305 63,73.7099 56,77.8626 36,83.0534 29,88.2443 24,113.16 28,120.427 15,120.427 17,101.74 11,84.0916 0,82.0153 -8,78.9008 -19,80.9771 -23,76.8244 -25,65.4046 -21,50.8702 -20,39.4504 -21,25.9542 -17,30.1069 -11,6.22901 -10,7.26718"/>
-  </object>
+  <object id="119" x="552" y="207" width="24" height="44"/>
+  <object id="123" name="bord" x="0" y="0" width="478" height="334"/>
+  <object id="124" name="bord" x="478" y="0" width="160" height="207"/>
+  <object id="125" name="bord" x="638" y="0" width="191" height="110"/>
+  <object id="126" name="bord" x="829" y="0" width="419" height="207"/>
+  <object id="127" name="bord" x="895" y="207" width="353" height="97"/>
+  <object id="128" name="bord" x="957" y="304" width="291" height="96"/>
+  <object id="129" name="bord" x="0" y="334" width="384" height="66"/>
+  <object id="130" name="bord" x="0" y="400" width="352" height="128"/>
+  <object id="131" name="bord" x="0" y="528" width="224" height="190"/>
+  <object id="132" name="bord" x="0" y="718" width="352" height="194"/>
+  <object id="133" name="bord" x="0" y="912" width="288" height="160"/>
+  <object id="134" name="bord" x="0" y="1072" width="672" height="176"/>
+  <object id="135" name="bord" x="672" y="1135" width="253" height="113"/>
+  <object id="136" name="bord" x="925" y="1072" width="323" height="176"/>
+  <object id="137" name="bord" x="1052" y="912" width="196" height="160"/>
+  <object id="138" name="bord" x="989" y="785" width="259" height="127"/>
+  <object id="139" name="bord" x="1117" y="560" width="131" height="225"/>
+  <object id="140" name="bord" x="989" y="400" width="259" height="160"/>
  </objectgroup>
  <objectgroup id="6" name="entites" offsetx="-13" offsety="-5">
-  <object id="5" name="player" type="PlayerSpawn" x="747.566" y="167.354">
+  <object id="5" name="player" type="PlayerSpawn" x="733.066" y="169.854">
+   <point/>
+  </object>
+  <object id="141" name="depuis_map2" type="PlayerSpawn" x="1050" y="651.333">
    <point/>
   </object>
   <object id="83" name="monster1" type="Monster" x="787" y="483">
@@ -53,11 +72,10 @@
   </object>
  </objectgroup>
  <objectgroup id="13" name="passages">
-  <object id="120" x="1096" y="620" width="12" height="2"/>
   <object id="122" type="Warp" x="1096" y="609.5" width="20.5" height="61.8333">
    <properties>
     <property name="targetMap" value="maps/map2.tmx"/>
-    <property name="targetSpawn" value="PlayerSpawn"/>
+    <property name="targetSpawn" value="player"/>
    </properties>
   </object>
  </objectgroup>
