@@ -1,4 +1,21 @@
 {
-  "slime": { "name": "Slime", "hp": 30, "attack": 4, "experience": 10, "pieces": 5 },
-  "golem": { "name": "Golem", "hp": 60, "attack": 7, "experience": 25, "pieces": 12 }
+  "slime": {
+    "name": "Slime", "hp": 30, "attack": 4, "experience": 10, "pieces": 5,
+    "sprite": "BloodMonster_A.png", "frameSize": 100,
+    "animations": {
+      "idle":    { "row": 0, "frames": 6, "speed": 0.2 },
+      "walk":    { "row": 1, "frames": 8, "speed": 0.12 },
+      "attack1": { "row": 2, "frames": 8, "speed": 0.12 },
+      "attack2": { "row": 3, "frames": 8, "speed": 0.12 },
+      "damaged": { "row": 4, "frames": 4, "speed": 0.15 },
+      "death":   { "row": 5, "frames": 4, "speed": 0.15 }
+    }
+  },
+  "golem": {
+    "name": "Golem", "hp": 60, "attack": 7, "experience": 25, "pieces": 12,
+    "sprite": "Golem.png", "frameSize": 32,
+    "animations": {
+      "idle": { "row": 0, "frames": 4, "speed": 0.2 }
+    }
+  }
 }
