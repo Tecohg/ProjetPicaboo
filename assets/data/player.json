@@ -1,35 +1,92 @@
+
 {
-  "sprite": "Spirits/player.png",
-  "frameWidth": 120,
-  "frameHeight": 99,
-  "totalRows": 11,
-  "playerWidth": 32,
-  "playerHeight": 32,
-  "animationSpeed": 0.18,
-  "walkDownRow": 0,
-  "walkDownColumns": 5,
-  "walkLeftRow": 1,
-  "walkLeftColumns": 5,
-  "walkRightRow": 2,
-  "walkRightColumns": 5,
-  "walkUpRow": 3,
-  "walkUpColumns": 5,
-  "attackRow": 4,
-  "attackColumns": 5,
-  "attackDownRow": 5,
-  "attackDownColumns": 5,
-  "attackDownKey": "NUM_1",
-  "attack2Row": 6,
-  "attack2Columns": 5,
-  "attack2Key": "NUM_2",
-  "attackUpRow": 7,
-  "attackUpColumns": 5,
-  "attackUpKey": "NUM_4",
-  "hurtRow": 8,
-  "hurtColumns": 5,
-  "deathRow": 9,
-  "deathColumns": 5,
-  "protectionRow": 10,
-  "protectionColumns": 5,
-  "protectionKey": "NUM_5"
+  "sprite": {
+    "file": "Spirits/Player.jpg",
+    "frameWidth": 175,
+    "frameHeight": 122,
+    "columns": 5,
+    "totalRows": 8,
+    "marginX": 0,
+    "marginY": 0,
+    "spacingX": 0,
+    "spacingY": 0
+  },
+
+  "display": {
+    "width": 32,
+    "height": 32
+  },
+
+  "settings": {
+    "animationSpeed": 0.18
+  },
+
+  "controls": {
+    "up": "UP",
+    "down": "DOWN",
+    "left": "LEFT",
+    "right": "RIGHT"
+  },
+
+  "movement": {
+    "DOWN": "walkDown",
+    "UP": "walkUp",
+    "LEFT": "walkLeft",
+    "RIGHT": "walkRight"
+  },
+
+  "animations": {
+    "walkDown": {
+      "row": 0,
+      "start": 0,
+      "columns": 5,
+      "loop": true
+    },
+    "walkLeft": {
+      "row": 1,
+      "start": 0,
+      "columns": 5,
+      "loop": true
+    },
+    "walkRight": {
+      "row": 2,
+      "start": 0,
+      "columns": 5,
+      "loop": true
+    },
+    "walkUp": {
+      "row": 3,
+      "start": 0,
+      "columns": 5,
+      "loop": true
+    },
+
+    "attack": {
+      "row": 4,
+      "start": 0,
+      "columns": 5,
+      "key": "NUM_1",
+      "loop": false
+    },
+
+    "hurt": {
+      "row": 5,
+      "start": 0,
+      "columns": 5,
+      "loop": false
+    },
+    "death": {
+      "row": 6,
+      "start": 0,
+      "columns": 5,
+      "loop": false
+    },
+    "protection": {
+      "row": 7,
+      "start": 0,
+      "columns": 5,
+      "key": "NUM_2",
+      "loop": false
+    }
+  }
 }

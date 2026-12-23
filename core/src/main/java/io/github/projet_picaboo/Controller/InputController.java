@@ -2,7 +2,6 @@
 package io.github.projet_picaboo.Controller;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.Rectangle;
 
 import java.util.List;
@@ -31,30 +30,43 @@ public class InputController {
 
     public void update(float delta) {
 
-        // Vérifier les touches configurées dans le JSON
         playerRenderer.verifierTouches();
 
         float dx = 0;
         float dy = 0;
 
-        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
-            dx -= player.getVitesse() * delta;
+        float vitesse = player.getVitesse() * delta;
+
+        // Récupération des touches depuis le JSON
+        int up = playerRenderer.getControlKey("up");
+        int down = playerRenderer.getControlKey("down");
+        int left = playerRenderer.getControlKey("left");
+        int right = playerRenderer.getControlKey("right");
+
+        if (left != -1 && Gdx.input.isKeyPressed(left)) {
+            dx -= vitesse;
             player.setDirection(Direction.LEFT);
         }
 
-        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-            dx += player.getVitesse() * delta;
+        if (right != -1 && Gdx.input.isKeyPressed(right)) {
+            dx += vitesse;
             player.setDirection(Direction.RIGHT);
         }
 
-        if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
-            dy += player.getVitesse() * delta;
+        if (up != -1 && Gdx.input.isKeyPressed(up)) {
+            dy += vitesse;
             player.setDirection(Direction.UP);
         }
 
-        if (Gdx.input.isKeyPressed(Input.Keys.DOWN)) {
-            dy -= player.getVitesse() * delta;
+        if (down != -1 && Gdx.input.isKeyPressed(down)) {
+            dy -= vitesse;
             player.setDirection(Direction.DOWN);
+        }
+
+        // Normaliser le déplacement diagonal
+        if (dx != 0 && dy != 0) {
+            dx *= 0.7071f;
+            dy *= 0.7071f;
         }
 
         boolean moving = dx != 0 || dy != 0;

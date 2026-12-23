@@ -111,7 +111,7 @@ public class GameScreen extends ScreenAdapter {
         camera.position.set(240,240,0);
 
         //  ---------------Sarah et Sara------------------------
-        // AVANT : player = new Player(240, 240, 100);
+
         // maintenant on démarre sur le PlayerSpawn de Tiled
         player = new Player(world.getSpawnX(), world.getSpawnY(), 100);
 

@@ -4,25 +4,15 @@ package io.github.projet_picaboo.Controller;
 import com.badlogic.gdx.math.Rectangle;
 import java.util.List;
 
-/**
- *le systeme de colision pour le joueur, permet de deplacer sa hitbox et de gerer sa collision avec l'environnement
- */
-
 public class CollisionSystem {
 
-
-    /**
-     * dicte si le joueur peux continuer a se deplacer dans une direction
-     *
-     * @param player l'objet joueur
-     * @param dx position du joueur horizontale
-     * @param dy position du joueur verticale
-     * @param walls regroupe toutes les collisions des murs du jeu
-     * @return true ou false (1/0) si le joueur peux continuer a bouger
-     */
     public boolean canMove(Rectangle player, float dx, float dy,
                            List<Rectangle> walls) {
-        //creer un nouveau rectangle pour la prochaine frame de la taille du joueur
+
+        if (player == null) {
+            return false;
+        }
+
         Rectangle nextPosition = new Rectangle(
             player.x + dx,
             player.y + dy,
@@ -30,9 +20,12 @@ public class CollisionSystem {
             player.height
         );
 
-        //detect si il y a coolision entre les deux rectangles wall et joueur
+        if (walls == null) {
+            return true;
+        }
+
         for (Rectangle wall : walls) {
-            if (nextPosition.overlaps(wall)) {
+            if (wall != null && nextPosition.overlaps(wall)) {
                 return false;
             }
         }
@@ -40,17 +33,22 @@ public class CollisionSystem {
         return true;
     }
 
-
-    /**
-     * permet de detecter si la collision du joueur depasse celle du monstre
-     *
-     * @param player la collision du joueur
-     * @param monster la collision du monstre
-     * @return true/false si le joueur est en collision avec un monstre ou non
-     */
-    public boolean toucheMonstre(Rectangle player, Rectangle monster) {
-        return player.overlaps(monster);
+    public boolean canMoveX(Rectangle player, float dx,
+                            List<Rectangle> walls) {
+        return canMove(player, dx, 0, walls);
     }
 
+    public boolean canMoveY(Rectangle player, float dy,
+                            List<Rectangle> walls) {
+        return canMove(player, 0, dy, walls);
+    }
 
+    public boolean toucheMonstre(Rectangle player, Rectangle monster) {
+
+        if (player == null || monster == null) {
+            return false;
+        }
+
+        return player.overlaps(monster);
+    }
 }
