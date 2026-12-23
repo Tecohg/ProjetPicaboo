@@ -20,6 +20,14 @@ import io.github.projet_picaboo.View.MonsterRenderer;
 import io.github.projet_picaboo.View.PlayerHUD;
 import io.github.projet_picaboo.View.PlayerRenderer;
 import io.github.projet_picaboo.Model.Entity.Warp; // SARA
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import io.github.projet_picaboo.Controller.DialoguesController;
+import io.github.projet_picaboo.Loader.DialoguesLoader;
+import io.github.projet_picaboo.Model.Entity.Entity;
+import io.github.projet_picaboo.Model.Entity.NPC;
+import io.github.projet_picaboo.View.DialogueBox;
+import io.github.projet_picaboo.View.NpcRenderer; //Arnaud
 
 import java.util.List;
 
@@ -57,6 +65,13 @@ public class GameScreen extends ScreenAdapter {
 
     private final Main game; //switch l'ecran
 
+    //Pour les NPCs
+    private final NpcRenderer NpcRenderer = new NpcRenderer();
+    private final DialogueBox dialogueBox = new DialogueBox();
+    private final DialoguesController dialogues =
+        new DialoguesController(new DialoguesLoader().load("data/dialogues.json"));
+    private NPC speaker;
+
     public GameScreen(Main game) {
         this.game=game;
         //TmxMapLoader() est un lecteur de fichier, il lit le fichier .tmx (la map sur tiled)
@@ -66,6 +81,10 @@ public class GameScreen extends ScreenAdapter {
         world = new MapLoader().load("maps/map1.tmx", "player");
         map = world.getMap();
         walls = world.getWalls();
+        //Test
+        for (Object entity : world.getEntities()) {
+            System.out.println("Entité : " + entity.getClass().getSimpleName());
+        }
         //----------------Sarah---------creation walls--------
         playerHUD = new PlayerHUD();
         this.mapWidth = map.getProperties().get("width", Integer.class)
@@ -135,8 +154,12 @@ public class GameScreen extends ScreenAdapter {
         //-----------------Sarah------------------
 
 
-        //------------------Sarah------------------------------
-        inputController.update(delta);
+        //Arnaud
+        updateDialogue();
+        // Le joueur ne bouge pas pendant une conversation
+        if (!dialogues.isActive()) {
+            inputController.update(delta);
+        }
 
         world.update(delta);
 
@@ -178,11 +201,17 @@ public class GameScreen extends ScreenAdapter {
         renderer.setView(camera);
         //le renderer draw les pixels*/
         renderer.render();
+        //Arnaud
+        NpcRenderer.render(camera, world.getEntities());
         //---------------Sarah-----------------
         playerRenderer.render(player, camera);
         playerHUD.render(player);
         monsterRenderer.render(monsters, camera);
         //--------------------------------------
+        //Arnaud
+        if (dialogues.isActive()) {
+            dialogueBox.render(speaker.getName(), dialogues.getCurrentLine());
+        }
 
     }
 
@@ -199,6 +228,30 @@ public class GameScreen extends ScreenAdapter {
         renderer.setMap(map);
         player.move(world.getSpawnX() - player.getX(), world.getSpawnY() - player.getY());
         inputController = new InputController(player, walls, playerRenderer);
+    }
+
+    //Arnaud
+    /**
+     * Avec la touche E, parle au PNJ proche ou passe à la réplique suivante.
+     * */
+    private void updateDialogue() {
+        if (!Gdx.input.isKeyJustPressed(Input.Keys.E)) {
+            return;
+        }
+        if (dialogues.isActive()) {
+            dialogues.next();
+            return;
+        }
+        // Zone un peu plus grande que le joueur, pour parler sans chevaucher le PNJ
+        Rectangle reach = new Rectangle(player.getBounds());
+        reach.set(reach.x - 8, reach.y - 8, reach.width + 16, reach.height + 16);
+        for (Entity entity : world.getEntities()) {
+            if (entity instanceof NPC && reach.overlaps(new Rectangle(entity.getX(), entity.getY(), 32, 32))) {
+                speaker = (NPC) entity;
+                dialogues.start(speaker.startConversation());
+                return;
+            }
+        }
     }
 
 
@@ -225,6 +278,10 @@ public class GameScreen extends ScreenAdapter {
         playerHUD.dispose();
         monsterRenderer.dispose();
         //-------------------------------
+
+        //Pouet (Arnaud)
+        NpcRenderer.dispose();
+        dialogueBox.dispose();
     }
 
 
