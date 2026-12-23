@@ -1,7 +1,7 @@
 
 {
   "sprite": {
-    "file": "Sprites/Player.jpg",
+    "file": "Sprites/Player.png",
     "frameWidth": 175,
     "frameHeight": 122,
     "columns": 5,
