@@ -10,16 +10,22 @@ public class Monster extends Entity {
     private int pieces;
     private boolean recompenseDonnee;
     private Rectangle bounds;
+    private final String enemyId; //CHANGEMENT de SARA : la clé dans monsters.json, ex. "slime"
+
 
     public Monster(float x, float y, int pointsDeVie,
-                   int experience, int pieces) {
+                   int experience, int pieces, String enemyId) {
         super(x, y);
         this.pointsDeVie = pointsDeVie;
         this.experience = experience;
         this.pieces = pieces;
+        this.enemyId = enemyId;
         this.recompenseDonnee = false;
         this.bounds = new Rectangle(x, y, 32, 32);
     }
+
+    /** @return la clé de ce monstre dans monsters.json */
+    public String getEnemyId() { return enemyId; }
 
     public Rectangle getBounds() {
         return bounds;

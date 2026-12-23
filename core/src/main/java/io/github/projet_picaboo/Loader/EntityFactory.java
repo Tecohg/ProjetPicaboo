@@ -43,7 +43,11 @@ public class EntityFactory {
         int hp = properties.get("pointsDeVie", 1, Integer.class);
         int xp = properties.get("experience", 0, Integer.class);
         int pieces = properties.get("pieces", 0, Integer.class);
-        return new Monster(x, y, hp, xp, pieces);
+        String enemyId = properties.get("enemy", "", String.class);
+        if (enemyId.isEmpty()) {
+            Gdx.app.log("EntityFactory", "Monster sans propriété 'enemy' dans Tiled");
+        }
+        return new Monster(x, y, hp, xp, pieces, enemyId);
     }
 
     /** Crée un passage vers une autre carte. Le Warp doit être un rectangle dans Tiled. */

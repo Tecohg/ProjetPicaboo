@@ -56,17 +56,15 @@
   <object id="140" name="bord" x="989" y="400" width="259" height="160"/>
  </objectgroup>
  <objectgroup id="6" name="entites" offsetx="-13" offsety="-5">
-  <object id="5" name="player" type="PlayerSpawn" x="733.066" y="169.854">
+  <object id="5" name="player" type="PlayerSpawn" x="746.066" y="170.187">
    <point/>
   </object>
-  <object id="141" name="depuis_map2" type="PlayerSpawn" x="1050" y="651.333">
+  <object id="141" name="depuis_map2" type="PlayerSpawn" x="1050" y="690">
    <point/>
   </object>
   <object id="83" name="monster1" type="Monster" x="787" y="483">
    <properties>
-    <property name="experience" type="int" value="10"/>
-    <property name="pieces" type="int" value="5"/>
-    <property name="pointsDeVie" type="int" value="30"/>
+    <property name="enemy" value="slime"/>
    </properties>
    <point/>
   </object>
