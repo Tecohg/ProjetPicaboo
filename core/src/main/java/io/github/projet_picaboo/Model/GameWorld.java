@@ -25,6 +25,7 @@ public class GameWorld {
     private float spawnX;
     private float spawnY;
 
+    /** Crée un monde vide autour de cette carte. MapLoader le remplit ensuite. */
     public GameWorld(TiledMap map) {
         this.map = map;
     }
@@ -36,9 +37,9 @@ public class GameWorld {
     public List<Rectangle> getWalls() { return walls; }
 
     /** @return les entités présentes sur la carte (PNJ, monstres, objets...) */
-    // va peut-être servir à Arnaud, sinon on supprime
     public List<Entity> getEntities() { return entities; }
 
+    /** Ajoute une entité au monde. */
     public void addEntity(Entity entity) { entities.add(entity); }
 
     /** Définit l'endroit où le joueur apparaît (objet PlayerSpawn). */
@@ -47,7 +48,10 @@ public class GameWorld {
         this.spawnY = y;
     }
 
+    /** @return la position horizontale de départ du joueur */
     public float getSpawnX() { return spawnX; }
+
+    /** @return la position verticale de départ du joueur */
     public float getSpawnY() { return spawnY; }
 
     /** @return seulement les monstres, parmi toutes les entités */

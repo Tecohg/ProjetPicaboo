@@ -11,6 +11,7 @@ import com.badlogic.gdx.utils.Array;
 
 import io.github.projet_picaboo.Model.Entity.Monster;
 
+/** Dessine les monstres de la carte. Ils ont tous la même image pour le moment. */
 public class MonsterRenderer {
 
     private SpriteBatch batch;
@@ -29,6 +30,7 @@ public class MonsterRenderer {
     private float monsterWidth = 32;
     private float monsterHeight = 32;
 
+    /** Charge l'image du monstre et la découpe en animations. */
     public MonsterRenderer() {
 
         batch = new SpriteBatch();
@@ -69,6 +71,11 @@ public class MonsterRenderer {
         stateTime = 0;
     }
 
+    /**
+     * Dessine tous les monstres qui ne sont pas vaincus.
+     * @param monsters les monstres de la carte
+     * @param camera la caméra, pour dessiner au bon endroit
+     */
     public void render(Array<Monster> monsters,
                        OrthographicCamera camera) {
 
@@ -98,6 +105,7 @@ public class MonsterRenderer {
         batch.end();
     }
 
+    /** Libère la mémoire graphique. */
     public void dispose() {
         batch.dispose();
         monsterTexture.dispose();

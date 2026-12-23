@@ -4,8 +4,17 @@ package io.github.projet_picaboo.Controller;
 import com.badlogic.gdx.math.Rectangle;
 import java.util.List;
 
+/** Vérifie les collisions : joueur contre murs, joueur contre monstre. */
 public class CollisionSystem {
 
+    /**
+     * Vérifie si le joueur peut se déplacer sans toucher un mur.
+     * @param player la zone du joueur
+     * @param dx déplacement horizontal voulu
+     * @param dy déplacement vertical voulu
+     * @param walls les murs de la carte
+     * @return true si aucun mur ne bloque
+     */
     public boolean canMove(Rectangle player, float dx, float dy,
                            List<Rectangle> walls) {
 
@@ -33,16 +42,19 @@ public class CollisionSystem {
         return true;
     }
 
+    /** @return true si aucun mur ne bloque ce déplacement horizontal */
     public boolean canMoveX(Rectangle player, float dx,
                             List<Rectangle> walls) {
         return canMove(player, dx, 0, walls);
     }
 
+    /** @return true si aucun mur ne bloque ce déplacement vertical */
     public boolean canMoveY(Rectangle player, float dy,
                             List<Rectangle> walls) {
         return canMove(player, 0, dy, walls);
     }
 
+    /** @return true si le joueur touche le monstre */
     public boolean toucheMonstre(Rectangle player, Rectangle monster) {
 
         if (player == null || monster == null) {

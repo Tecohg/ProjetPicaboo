@@ -10,6 +10,7 @@ import io.github.projet_picaboo.Model.Entity.Player;
 import io.github.projet_picaboo.Model.Entity.Player.Direction;
 import io.github.projet_picaboo.View.PlayerRenderer;
 
+/** Lit le clavier et déplace le joueur, sauf si un mur le bloque. */
 public class InputController {
 
     private Player player;
@@ -17,6 +18,11 @@ public class InputController {
     private List<Rectangle> walls;
     private PlayerRenderer playerRenderer;
 
+    /**
+     * @param player le joueur à déplacer
+     * @param walls les murs de la carte
+     * @param playerRenderer donne les touches lues dans player.json
+     */
     public InputController(
         Player player,
         List<Rectangle> walls,
@@ -28,6 +34,10 @@ public class InputController {
         this.collisionSystem = new CollisionSystem();
     }
 
+    /**
+     * Lit les touches, tourne le joueur et le déplace si aucun mur ne bloque.
+     * @param delta temps écoulé depuis la frame précédente, en secondes
+     */
     public void update(float delta) {
 
         playerRenderer.verifierTouches();

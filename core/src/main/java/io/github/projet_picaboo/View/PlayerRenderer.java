@@ -16,6 +16,7 @@ import java.util.Map;
 
 import io.github.projet_picaboo.Model.Entity.Player;
 
+/** Dessine le joueur avec la bonne animation. Tout est lu dans data/player.json. */
 public class PlayerRenderer {
 
     private final SpriteBatch batch;
@@ -35,6 +36,7 @@ public class PlayerRenderer {
     private final int playerWidth;
     private final int playerHeight;
 
+    /** Lit player.json, puis charge et découpe l'image du joueur. */
     public PlayerRenderer() {
 
         batch = new SpriteBatch();
@@ -229,6 +231,7 @@ public class PlayerRenderer {
         }
     }
 
+    /** Lance l'animation spéciale dont la touche vient d'être pressée. */
     public void verifierTouches() {
 
         for (Map.Entry<String, Integer> entry
@@ -243,6 +246,11 @@ public class PlayerRenderer {
         }
     }
 
+    /**
+     * Dessine le joueur : animation spéciale en cours, sinon marche, sinon repos.
+     * @param player le joueur à dessiner
+     * @param camera la caméra, pour dessiner au bon endroit
+     */
     public void render(Player player, OrthographicCamera camera) {
 
         String direction = player.getDirection().name();
@@ -299,18 +307,22 @@ public class PlayerRenderer {
         batch.end();
     }
 
+    /** @return le code de la touche ("up", "down", "left", "right"), ou -1 si elle n'existe pas */
     public int getControlKey(String nom) {
         return controlKeys.getOrDefault(nom.toLowerCase(), -1);
     }
 
+    /** @return true si cette animation existe */
     public boolean hasAnimation(String nom) {
         return animations.containsKey(nom);
     }
 
+    /** @return l'animation qui porte ce nom, ou null si elle n'existe pas */
     public Animation<TextureRegion> getAnimation(String nom) {
         return animations.get(nom);
     }
 
+    /** Lance une animation spéciale. Les animations de marche et les noms inconnus sont ignorés. */
     public void playAnimation(String nom) {
 
         if (animations.containsKey(nom)
@@ -321,14 +333,17 @@ public class PlayerRenderer {
         }
     }
 
+    /** @return la largeur du joueur sur la carte, en pixels */
     public int getPlayerWidth() {
         return playerWidth;
     }
 
+    /** @return la hauteur du joueur sur la carte, en pixels */
     public int getPlayerHeight() {
         return playerHeight;
     }
 
+    /** Libère la mémoire graphique. */
     public void dispose() {
         batch.dispose();
         playerTexture.dispose();
