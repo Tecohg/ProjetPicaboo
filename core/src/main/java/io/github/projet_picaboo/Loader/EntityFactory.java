@@ -36,7 +36,7 @@ public class EntityFactory {
         }
     }
 
-    /** Crée un monstre à partir des propriétés de Tiled (0 si une propriété manque). */
+    /** Crée un monstre à partir de Tiled. Sans pointsDeVie, il a 1 PV (avec 0, il serait invisible). */
     private Monster createMonster(MapProperties properties) {
         float x = properties.get("x", Float.class);
         float y = properties.get("y", Float.class);
