@@ -34,7 +34,7 @@ public class MonsterRenderer {
         batch = new SpriteBatch();
 
         monsterTexture = new Texture(
-            Gdx.files.internal("Spirits/Blood Monster_A.png")
+            Gdx.files.internal("Sprites/BloodMonster_A.png")
         );
 
         frames = TextureRegion.split(monsterTexture, 100, 100);
