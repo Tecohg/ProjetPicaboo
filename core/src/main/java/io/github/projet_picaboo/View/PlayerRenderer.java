@@ -325,6 +325,11 @@ public class PlayerRenderer {
         return playerHeight;
     }
 
+    /** @return l'image du joueur immobile, de face, ou null si elle manque */
+    public TextureRegion getCombatSprite() {
+        return idleFrames.get(movement.get("DOWN"));
+    }
+
     public void dispose() {
 
         batch.dispose();

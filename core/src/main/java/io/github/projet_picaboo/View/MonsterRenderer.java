@@ -64,6 +64,15 @@ public class MonsterRenderer {
         batch.end();
     }
 
+    /**
+     * @param enemyId identifiant du monstre dans monsters.json
+     * @return sa première image de repos, ou null s'il n'en a pas
+     */
+    public TextureRegion getSprite(String enemyId) {
+        Animation<TextureRegion> animation = animations.get(enemyId + "/idle");
+        return animation == null ? null : animation.getKeyFrame(0);
+    }
+
     /** Libère la mémoire graphique. */
     public void dispose() {
         batch.dispose();
