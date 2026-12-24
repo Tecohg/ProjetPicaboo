@@ -71,6 +71,7 @@ public class GameScreen extends ScreenAdapter {
     // --- Affichage (Raphaël, Sarah, Arnaud) ---
     private final OrthogonalTiledMapRenderer renderer;
     private final OrthographicCamera camera;
+    private final OrthographicCamera combatCamera = new OrthographicCamera(320, 240);
     private final PlayerRenderer playerRenderer;
     private final MonsterRenderer monsterRenderer;
     private final NpcRenderer npcRenderer;
@@ -176,6 +177,22 @@ public class GameScreen extends ScreenAdapter {
         if (dialogues.isActive()) {
             dialogueBox.render(speaker.getName(), dialogues.getCurrentLine());
         }
+    }
+
+    /**
+     * Dessine le lieu du combat, centré entre le joueur et le monstre.
+     *
+     * @param monster le monstre affronté
+     */
+    public void renderCombatBackground(Monster monster) {
+        // +16 : demi-tuile, pour viser le centre des personnages
+        combatCamera.position.set(
+            (player.getX() + monster.getX()) / 2 + 16,
+            (player.getY() + monster.getY()) / 2 + 16,
+            0);
+        combatCamera.update();
+        renderer.setView(combatCamera);
+        renderer.render();
     }
 
     /**

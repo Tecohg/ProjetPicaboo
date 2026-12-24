@@ -48,7 +48,6 @@ public class CombatView {
      * @param controller le contrôleur, pour savoir quel menu est ouvert et quelle case est choisie
      */
     public void render(Combat combat, CombatController controller) {
-        ScreenUtils.clear(0.12f, 0.08f, 0.15f, 1f);
         String[] options = controller.getOptions();
         boolean tourJoueur = combat.getState() == Combat.State.PLAYER_TURN;
 
@@ -77,7 +76,7 @@ public class CombatView {
             batch.draw(heroSprite, 40, 110, 96, 96);
         }
         if (enemySprite != null) {
-            batch.draw(enemySprite, 260, 290, 120, 120);
+            batch.draw(enemySprite, 320, 10, 360, 360);
         }
         //Fin de l'ajout des sprites
         font.draw(batch, titre(combat), 260, 450);
