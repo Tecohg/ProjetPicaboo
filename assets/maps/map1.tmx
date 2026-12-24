@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="143">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="165">
  <tileset firstgid="1" name="TX Tileset Grass" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="../tilesets/TX Tileset Grass.png" width="256" height="256"/>
  </tileset>
@@ -9,15 +9,10 @@
   <object id="73" x="998.852" y="3.14795" width="253" height="537"/>
   <object id="74" x="355.852" y="-38.852" width="99" height="348"/>
   <object id="76" x="386.852" y="435.148" width="61" height="63"/>
-  <object id="79" x="528.852" y="445.148" width="32" height="34"/>
-  <object id="86" x="394.852" y="444.148"/>
-  <object id="87" x="383.852" y="432.148" width="65" height="63"/>
-  <object id="88" x="393.852" y="437.148" width="57" height="53"/>
-  <object id="89" x="387.852" y="438.148" width="63" height="52"/>
+  <object id="152" x="508.852" y="432.148" width="61" height="63"/>
   <object id="90" x="411.852" y="624.148" width="130" height="57"/>
   <object id="91" x="465.852" y="678.148"/>
   <object id="92" x="456.852" y="669.148" width="27" height="29"/>
-  <object id="93" x="389.852" y="440.148" width="62" height="55"/>
   <object id="95" x="638.852" y="207.148" width="69" height="61"/>
   <object id="98" x="633.852" y="249.148" width="17" height="18"/>
   <object id="99" x="628.852" y="248.148" width="30" height="44"/>
@@ -54,9 +49,26 @@
   <object id="138" name="bord" x="989" y="785" width="259" height="127"/>
   <object id="139" name="bord" x="1117" y="560" width="131" height="225"/>
   <object id="140" name="bord" x="989" y="400" width="259" height="160"/>
+  <object id="143" x="671.519" y="343.148" width="32.6667" height="31.3333"/>
+  <object id="144" x="630.852" y="411.815" width="16" height="40.6667"/>
+  <object id="145" x="725.519" y="403.148" width="19.3333" height="46.6667"/>
+  <object id="146" x="843.519" y="291.815" width="9.33333" height="27.3333"/>
+  <object id="147" x="874.185" y="288.481" width="5.33333" height="30.6667"/>
+  <object id="148" x="849.519" y="201.815" width="57.3333" height="82"/>
+  <object id="149" x="928.852" y="292.481" width="16" height="29.3333"/>
+  <object id="150" x="921.519" y="410.481" width="14.6667" height="42.6667"/>
+  <object id="151" x="574.852" y="397.148" width="219" height="6"/>
+  <object id="153" x="447.852" y="432.148" width="4" height="91"/>
+  <object id="154" x="505.852" y="432.148" width="7" height="89"/>
+  <object id="155" x="518.852" y="541.148"/>
+  <object id="158" x="465.852" y="332.148" width="24" height="62"/>
+  <object id="160" x="543.852" y="328.148" width="13" height="32"/>
+  <object id="163" x="544.852" y="390.148" width="13" height="32"/>
+  <object id="164" x="401.852" y="391.148" width="13" height="32"/>
+  <object id="161" x="400.852" y="327.148" width="13" height="32"/>
  </objectgroup>
  <objectgroup id="6" name="entites" offsetx="-13" offsety="-5">
-  <object id="5" name="player" type="PlayerSpawn" x="746.066" y="170.187">
+  <object id="5" name="player" type="PlayerSpawn" x="747.066" y="151.187">
    <point/>
   </object>
   <object id="141" name="depuis_map2" type="PlayerSpawn" x="1050" y="690">

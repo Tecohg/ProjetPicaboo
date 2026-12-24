@@ -73,9 +73,6 @@
    </properties>
    <point/>
   </object>
-  <object id="142" x="636" y="471">
-   <point/>
-  </object>
  </objectgroup>
  <layer id="11" name="Gras" width="39" height="39" visible="0">
   <data encoding="csv">
