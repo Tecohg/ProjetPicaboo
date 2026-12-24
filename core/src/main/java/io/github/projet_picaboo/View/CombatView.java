@@ -56,6 +56,7 @@ public class CombatView {
         dessinerBarre(combat.getHero(), 40, 330);
         dessinerBarre(combat.getEnemy(), 400, 330);
         dessinerEnergie(combat.getHero(), 40, 290);
+        dessinerEnergie(combat.getEnemy(), 400, 290);
         for (int i = 0; i < options.length; i++) {
             boolean choisie = tourJoueur && i == controller.getSelection();
             if (choisie) {
@@ -83,6 +84,7 @@ public class CombatView {
         font.draw(batch, combat.getHero().getNom(), 40, 400);
         font.draw(batch, combat.getHero().getPv() + "/" + combat.getHero().getPvMax() + " PV", 40, 320);
         font.draw(batch, combat.getHero().getEnergie() + "/" + combat.getHero().getEnergieMax() + " EN", 40, 280);
+        font.draw(batch, combat.getEnemy().getEnergie() + "/" + combat.getEnemy().getEnergieMax() + " EN", 400, 280);
         font.draw(batch, combat.getEnemy().getNom(), 400, 400);
         font.draw(batch, combat.getEnemy().getPv() + "/" + combat.getEnemy().getPvMax() + " PV", 400, 320);
         font.draw(batch, combat.getMessage(), 40, 260, 560, Align.left, true); //revient à la ligne après 560 px

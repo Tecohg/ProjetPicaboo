@@ -18,8 +18,8 @@ public class Main extends Game {
     @Override
     public void create() {
         hero = new HeroLoader().load("data/hero.json");
-        enemyDatabase = new EnemyDatabase("data/monsters.json");
         actionDatabase = new ActionDatabase("data/actions.json");
+        enemyDatabase = new EnemyDatabase("data/monsters.json", actionDatabase);
         //creer un nouvel ecran qu'on set sur le main
         setScreen(new GameScreen(this));
     }

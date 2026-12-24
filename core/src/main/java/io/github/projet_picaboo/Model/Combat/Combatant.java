@@ -92,6 +92,19 @@ public abstract class Combatant {
         return energie >= cout;
     }
 
+    /**
+     * @param debutNom le début du nom du statut, ex. "Poison" ou "Defense" (majuscules ignorées)
+     * @return vrai si le combattant a un statut dont le nom commence ainsi
+     */
+    public boolean hasStatus(String debutNom) {
+        for (StatusEffect statut : statuts) {
+            if (statut.getNom().toLowerCase().startsWith(debutNom.toLowerCase())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** @return vrai si les PV sont à zéro */
     public boolean isKO() {
         return pv == 0;

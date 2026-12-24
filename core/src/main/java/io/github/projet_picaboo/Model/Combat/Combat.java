@@ -19,7 +19,6 @@ public class Combat {
     private final Enemy enemy;
     private final List<CombatAction> heroActions; //le contenu du sous-menu "Action"
     private final CombatAction defend;            //la case "Defendre"
-    private final CombatAction enemyAction;       //pour l'instant l'ennemi attaque toujours (plus tard : MonsterBehavior)
 
     private State state;     //l'étape actuelle du combat
     private String message;  //ce qui vient de se passer, affiché à l'écran
@@ -35,7 +34,6 @@ public class Combat {
         this.enemy = enemy;
         this.heroActions = heroActions;
         this.defend = defend;
-        this.enemyAction = EffectAction.attaqueDeBase();
         this.state = State.PLAYER_TURN;
         this.message = enemy.getNom() + " apparait !";
         //chaque combat repart de zéro pour l'énergie, la défense et les statuts
@@ -107,8 +105,13 @@ public class Combat {
         if (etourdi) {
             message = joindre(statuts, enemy.getNom() + " est etourdi et ne peut pas agir");
         } else {
-            String resultat = enemyAction.execute(enemy, hero);
-            message = joindre(statuts, enemy.getNom() + " utilise " + enemyAction.getName() + " : " + resultat);
+            //le comportement choisit l'action, puis l'ennemi paie et gagne l'énergie comme le héros
+            CombatAction action = enemy.getComportement().choisirAction(enemy, hero);
+            enemy.setDefending(false);
+            enemy.spendEnergy(action.getEnergyCost());
+            String resultat = action.execute(enemy, hero);
+            enemy.gainEnergy(action.getEnergyGain());
+            message = joindre(statuts, enemy.getNom() + " utilise " + action.getName() + " : " + resultat);
         }
 
         if (hero.isKO()) {

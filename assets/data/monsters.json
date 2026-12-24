@@ -1,6 +1,11 @@
 {
   "slime": {
-    "name": "Slime", "hp": 30, "attack": 4, "experience": 10, "pieces": 5,
+    "name": "Slime", "hp": 30, "attack": 4, "energy": 60, "experience": 10, "pieces": 5,
+    "behavior": [
+      { "action": "light_attack", "weight": 70 },
+      { "action": "poison_dart",  "weight": 30, "ifTargetHasNot": "Poison" },
+      { "action": "small_heal",   "weight": 80, "ifHpBelow": 0.3 }
+    ],
     "sprite": "BloodMonster_A.png", "frameSize": 100,
     "animations": {
       "idle":    { "row": 0, "frames": 6, "speed": 0.2 },
@@ -12,7 +17,14 @@
     }
   },
   "golem": {
-    "name": "Golem", "hp": 60, "attack": 7, "experience": 25, "pieces": 12,
+    "name": "Golem", "hp": 60, "attack": 7, "energy": 100, "experience": 25, "pieces": 12,
+    "behavior": [
+      { "action": "light_attack", "weight": 60 },
+      { "action": "defend",       "weight": 20 },
+      { "action": "iron_skin",    "weight": 50, "ifHpBelow": 0.5, "ifSelfHasNot": "Defense" },
+      { "action": "heavy_attack", "weight": 70, "ifTargetHpBelow": 0.3 },
+      { "action": "stun_bash",    "weight": 25, "ifEnergyAbove": 60, "ifTargetHasNot": "Etourdi" }
+    ],
     "sprite": "Golem.png", "frameSize": 32,
     "animations": {
       "idle": { "row": 0, "frames": 4, "speed": 0.2 }
