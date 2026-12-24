@@ -10,6 +10,9 @@ import io.github.projet_picaboo.Controller.CombatController;
 import io.github.projet_picaboo.Model.Combat.Combat;
 import io.github.projet_picaboo.Model.Combat.Combatant;
 
+// Ajout Arnaud
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
 /**
  * Vue de l'écran de combat (le « V » du MVC) : dessine le titre du tour, les combattants
  * avec leurs barres de vie, le dernier message et les cases du menu.
@@ -20,6 +23,22 @@ public class CombatView {
     private final SpriteBatch batch = new SpriteBatch();
     private final BitmapFont font = new BitmapFont();
     private final ShapeRenderer shapes = new ShapeRenderer();
+
+    //Arnaud
+    private TextureRegion heroSprite;
+    private TextureRegion enemySprite;
+
+    /**
+     * Choisit les images des combattants. La vue ne les libère pas.
+     *
+     * @param hero  image du héros
+     * @param enemy image de l'ennemi
+     */
+    public void setSprites(TextureRegion hero, TextureRegion enemy) {
+        heroSprite = hero;
+        enemySprite = enemy;
+    }
+    //Jusqu'ici
 
     /**
      * Dessine tout l'écran de combat. À appeler à chaque frame.
@@ -53,6 +72,14 @@ public class CombatView {
 
         //textes
         batch.begin();
+        //Ajout des Sprites
+        if (heroSprite != null) {
+            batch.draw(heroSprite, 40, 110, 96, 96);
+        }
+        if (enemySprite != null) {
+            batch.draw(enemySprite, 260, 290, 120, 120);
+        }
+        //Fin de l'ajout des sprites
         font.draw(batch, titre(combat), 260, 450);
         font.draw(batch, combat.getHero().getNom(), 40, 400);
         font.draw(batch, combat.getHero().getPv() + "/" + combat.getHero().getPvMax() + " PV", 40, 320);

@@ -30,6 +30,9 @@ import io.github.projet_picaboo.View.NpcRenderer;
 import io.github.projet_picaboo.View.PlayerHUD;
 import io.github.projet_picaboo.View.PlayerRenderer;
 
+//Arnaud pour Sprite
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
 /**
  * Écran d'exploration : affiche la carte, déplace le joueur, gère les passages entre cartes,
  * les dialogues avec les PNJ, et lance un combat quand le joueur touche un monstre.
@@ -238,6 +241,17 @@ public class GameScreen extends ScreenAdapter {
      */
     public void ignorer(Monster monstre) {
         monstreIgnore = monstre;
+    }
+
+    //Pour les sprites de combat (les deux suivantes)
+    /** @return l'image du joueur pour le combat */
+    public TextureRegion getHeroSprite() {
+        return playerRenderer.getCombatSprite();
+    }
+
+    /** @return l'image de ce monstre pour le combat, ou null */
+    public TextureRegion getMonsterSprite(Monster monster) {
+        return monsterRenderer.getSprite(monster.getEnemyId());
     }
 
     /** Libère la mémoire graphique de la carte et des affichages. */

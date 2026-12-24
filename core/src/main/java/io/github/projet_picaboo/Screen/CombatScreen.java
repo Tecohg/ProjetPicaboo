@@ -69,6 +69,8 @@ public class CombatScreen extends ScreenAdapter {
         combat = new Combat(hero, ennemi, actions, defense);
         controller = new CombatController(combat);
         view = new CombatView();
+        //affichage Sprites
+        view.setSprites(retour.getHeroSprite(), retour.getMonsterSprite(monstre));
     }
 
     /**
