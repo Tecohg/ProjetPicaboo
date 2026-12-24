@@ -1,92 +1,53 @@
-
 {
-  "sprite": {
-    "file": "Sprites/Player.png",
-    "frameWidth": 175,
-    "frameHeight": 122,
-    "columns": 5,
-    "totalRows": 8,
-    "marginX": 0,
-    "marginY": 0,
-    "spacingX": 0,
-    "spacingY": 0
-  },
-
   "display": {
     "width": 32,
     "height": 32
   },
-
   "settings": {
-    "animationSpeed": 0.18
+    "animationSpeed": 0.15
   },
-
-  "controls": {
-    "up": "UP",
-    "down": "DOWN",
-    "left": "LEFT",
-    "right": "RIGHT"
-  },
-
-  "movement": {
-    "DOWN": "walkDown",
-    "UP": "walkUp",
-    "LEFT": "walkLeft",
-    "RIGHT": "walkRight"
-  },
-
   "animations": {
     "walkDown": {
-      "row": 0,
-      "start": 0,
-      "columns": 5,
-      "loop": true
-    },
-    "walkLeft": {
-      "row": 1,
-      "start": 0,
-      "columns": 5,
-      "loop": true
-    },
-    "walkRight": {
-      "row": 2,
-      "start": 0,
+      "file": "Sprites/Player/walkdown.png",
       "columns": 5,
       "loop": true
     },
     "walkUp": {
-      "row": 3,
-      "start": 0,
+      "file": "Sprites/Player/wallkup.png",
       "columns": 5,
       "loop": true
     },
-
-    "attack": {
-      "row": 4,
-      "start": 0,
+    "walkLeft": {
+      "file": "Sprites/Player/walkleft.png",
       "columns": 5,
-      "key": "NUM_1",
-      "loop": false
+      "loop": true
     },
-
-    "hurt": {
-      "row": 5,
-      "start": 0,
+    "walkRight": {
+      "file": "Sprites/Player/walkright.png",
       "columns": 5,
+      "loop": true
+    },
+    "attack": {
+      "file": "Sprites/Player/attack.png",
+      "columns": 6,
+      "loop": false,
+      "key": "NUM_1"
+    },
+    "hurt": {
+      "file": "Sprites/Player/hurt.png",
+      "columns": 4,
       "loop": false
     },
     "death": {
-      "row": 6,
-      "start": 0,
+      "file": "Sprites/Player/mort.png",
       "columns": 5,
       "loop": false
     },
     "protection": {
-      "row": 7,
-      "start": 0,
+      "file": "Sprites/Player/protection.png",
       "columns": 5,
-      "key": "NUM_2",
-      "loop": false
+      "loop": false,
+      "key": "NUM_2"
     }
   }
 }

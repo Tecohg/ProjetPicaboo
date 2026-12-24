@@ -11,23 +11,32 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import io.github.projet_picaboo.Model.Entity.Player;
 
-/** Dessine le joueur avec la bonne animation. Tout est lu dans data/player.json. */
 public class PlayerRenderer {
 
     private final SpriteBatch batch;
-    private final Texture playerTexture;
-    private final TextureRegion[][] frames;
+    private final List<Texture> textures = new ArrayList<>();
 
-    private final Map<String, Animation<TextureRegion>> animations = new HashMap<>();
-    private final Map<String, TextureRegion> idleFrames = new HashMap<>();
-    private final Map<String, Integer> animationKeys = new HashMap<>();
-    private final Map<String, Integer> controlKeys = new HashMap<>();
-    private final Map<String, String> movement = new HashMap<>();
+    private final Map<String, Animation<TextureRegion>> animations =
+        new HashMap<>();
+
+    private final Map<String, TextureRegion> idleFrames =
+        new HashMap<>();
+
+    private final Map<String, Integer> animationKeys =
+        new HashMap<>();
+
+    private final Map<String, Integer> controlKeys =
+        new HashMap<>();
+
+    private final Map<String, String> movement =
+        new HashMap<>();
 
     private String specialAnimation;
     private float specialTime;
@@ -36,7 +45,6 @@ public class PlayerRenderer {
     private final int playerWidth;
     private final int playerHeight;
 
-    /** Lit player.json, puis charge et découpe l'image du joueur. */
     public PlayerRenderer() {
 
         batch = new SpriteBatch();
@@ -45,64 +53,15 @@ public class PlayerRenderer {
             Gdx.files.internal("data/player.json")
         );
 
-        JsonValue sprite = json.get("sprite");
         JsonValue display = json.get("display");
         JsonValue settings = json.get("settings");
-
-        playerTexture = new Texture(
-            Gdx.files.internal(sprite.getString("file"))
-        );
 
         playerWidth = display.getInt("width");
         playerHeight = display.getInt("height");
 
-        // Paramètres du découpage
-        int frameWidth = sprite.getInt("frameWidth");
-        int frameHeight = sprite.getInt("frameHeight");
-        int columns = sprite.getInt("columns");
-        int rows = sprite.getInt("totalRows");
-
-        int marginX = sprite.getInt("marginX", 0);
-        int marginY = sprite.getInt("marginY", 0);
-        int spacingX = sprite.getInt("spacingX", 0);
-        int spacingY = sprite.getInt("spacingY", 0);
-
-        // Découpage personnalisé
-        frames = new TextureRegion[rows][columns];
-
-        for (int row = 0; row < rows; row++) {
-
-            for (int col = 0; col < columns; col++) {
-
-                int x = marginX + col * (frameWidth + spacingX);
-                int y = marginY + row * (frameHeight + spacingY);
-
-                if (x + frameWidth > playerTexture.getWidth()
-                    || y + frameHeight > playerTexture.getHeight()) {
-
-                    throw new IllegalArgumentException(
-                        "Decoupage invalide : ligne " + row
-                            + ", colonne " + col
-                    );
-                }
-
-                frames[row][col] = new TextureRegion(
-                    playerTexture,
-                    x,
-                    y,
-                    frameWidth,
-                    frameHeight
-                );
-            }
-        }
-
-        // Chargement des touches
         chargerControles(json.get("controls"));
-
-        // Chargement des directions
         chargerMovement(json.get("movement"));
 
-        // Chargement des animations
         chargerAnimations(
             json.get("animations"),
             settings.getFloat("animationSpeed")
@@ -110,6 +69,14 @@ public class PlayerRenderer {
     }
 
     private void chargerControles(JsonValue json) {
+
+        if (json == null) {
+            controlKeys.put("up", Input.Keys.UP);
+            controlKeys.put("down", Input.Keys.DOWN);
+            controlKeys.put("left", Input.Keys.LEFT);
+            controlKeys.put("right", Input.Keys.RIGHT);
+            return;
+        }
 
         for (JsonValue p = json.child; p != null; p = p.next) {
 
@@ -123,49 +90,75 @@ public class PlayerRenderer {
 
     private void chargerMovement(JsonValue json) {
 
+        if (json == null) {
+            movement.put("UP", "walkUp");
+            movement.put("DOWN", "walkDown");
+            movement.put("LEFT", "walkLeft");
+            movement.put("RIGHT", "walkRight");
+            return;
+        }
+
         for (JsonValue p = json.child; p != null; p = p.next) {
             movement.put(p.name, p.asString());
         }
     }
 
-    private void chargerAnimations(
-        JsonValue json,
-        float animationSpeed
-    ) {
+    private void chargerAnimations(JsonValue json, float animationSpeed) {
 
         for (JsonValue p = json.child; p != null; p = p.next) {
 
             String nom = p.name;
-
-            int row = p.getInt("row");
-            int start = p.getInt("start", 0);
+            String chemin = p.getString("file");
             int count = p.getInt("columns");
-
             boolean loop = p.getBoolean("loop", false);
 
-            if (row < 0 || row >= frames.length
-                || start < 0 || count <= 0
-                || start + count > frames[row].length) {
-
+            if (count <= 0) {
                 Gdx.app.error(
                     "PlayerRenderer",
-                    "Decoupage invalide : " + nom
+                    "Nombre de colonnes invalide : " + nom
                 );
+                continue;
+            }
 
+            Texture texture = new Texture(
+                Gdx.files.internal(chemin)
+            );
+
+            textures.add(texture);
+
+            int largeur = texture.getWidth();
+            int hauteur = texture.getHeight();
+
+            if (count > largeur) {
+                Gdx.app.error(
+                    "PlayerRenderer",
+                    "Trop de colonnes pour : " + chemin
+                );
                 continue;
             }
 
             TextureRegion[] images = new TextureRegion[count];
 
             for (int i = 0; i < count; i++) {
-                images[i] = frames[row][start + i];
+
+                int x = i * largeur / count;
+                int nextX = (i + 1) * largeur / count;
+
+                images[i] = new TextureRegion(
+                    texture,
+                    x,
+                    0,
+                    nextX - x,
+                    hauteur
+                );
             }
 
             Animation<TextureRegion> animation =
                 new Animation<>(animationSpeed, images);
 
             animation.setPlayMode(
-                loop ? Animation.PlayMode.LOOP
+                loop
+                    ? Animation.PlayMode.LOOP
                     : Animation.PlayMode.NORMAL
             );
 
@@ -183,10 +176,7 @@ public class PlayerRenderer {
         }
     }
 
-    private void enregistrerTouche(
-        String nomAnimation,
-        String nomTouche
-    ) {
+    private void enregistrerTouche(String nomAnimation, String nomTouche) {
 
         int keyCode = getKeyCode(nomTouche.toUpperCase());
 
@@ -231,14 +221,11 @@ public class PlayerRenderer {
         }
     }
 
-    /** Lance l'animation spéciale dont la touche vient d'être pressée. */
     public void verifierTouches() {
 
-        for (Map.Entry<String, Integer> entry
-            : animationKeys.entrySet()) {
+        for (Map.Entry<String, Integer> entry : animationKeys.entrySet()) {
 
             if (Gdx.input.isKeyJustPressed(entry.getValue())) {
-
                 specialAnimation = entry.getKey();
                 specialTime = 0;
                 break;
@@ -246,29 +233,30 @@ public class PlayerRenderer {
         }
     }
 
-    /**
-     * Dessine le joueur : animation spéciale en cours, sinon marche, sinon repos.
-     * @param player le joueur à dessiner
-     * @param camera la caméra, pour dessiner au bon endroit
-     */
     public void render(Player player, OrthographicCamera camera) {
 
         String direction = player.getDirection().name();
         String walk = movement.get(direction);
 
         float delta = Gdx.graphics.getDeltaTime();
-        TextureRegion currentFrame;
+
+        TextureRegion currentFrame = null;
 
         if (specialAnimation != null) {
-
-            specialTime += delta;
 
             Animation<TextureRegion> animation =
                 animations.get(specialAnimation);
 
-            currentFrame = animation.getKeyFrame(specialTime);
+            if (animation != null) {
 
-            if (animation.isAnimationFinished(specialTime)) {
+                specialTime += delta;
+                currentFrame = animation.getKeyFrame(specialTime);
+
+                if (animation.isAnimationFinished(specialTime)) {
+                    specialAnimation = null;
+                }
+
+            } else {
                 specialAnimation = null;
             }
 
@@ -277,23 +265,23 @@ public class PlayerRenderer {
             && animations.containsKey(walk)) {
 
             walkTime += delta;
-
-            currentFrame =
-                animations.get(walk).getKeyFrame(walkTime);
+            currentFrame = animations.get(walk).getKeyFrame(walkTime);
 
         } else {
 
             walkTime = 0;
-
             currentFrame = idleFrames.get(walk);
+        }
 
-            if (currentFrame == null) {
-                currentFrame = frames[0][0];
-            }
+        if (currentFrame == null) {
+            currentFrame = idleFrames.get("walkDown");
+        }
+
+        if (currentFrame == null) {
+            return;
         }
 
         batch.setProjectionMatrix(camera.combined);
-
         batch.begin();
 
         batch.draw(
@@ -307,22 +295,18 @@ public class PlayerRenderer {
         batch.end();
     }
 
-    /** @return le code de la touche ("up", "down", "left", "right"), ou -1 si elle n'existe pas */
     public int getControlKey(String nom) {
         return controlKeys.getOrDefault(nom.toLowerCase(), -1);
     }
 
-    /** @return true si cette animation existe */
     public boolean hasAnimation(String nom) {
         return animations.containsKey(nom);
     }
 
-    /** @return l'animation qui porte ce nom, ou null si elle n'existe pas */
     public Animation<TextureRegion> getAnimation(String nom) {
         return animations.get(nom);
     }
 
-    /** Lance une animation spéciale. Les animations de marche et les noms inconnus sont ignorés. */
     public void playAnimation(String nom) {
 
         if (animations.containsKey(nom)
@@ -333,19 +317,20 @@ public class PlayerRenderer {
         }
     }
 
-    /** @return la largeur du joueur sur la carte, en pixels */
     public int getPlayerWidth() {
         return playerWidth;
     }
 
-    /** @return la hauteur du joueur sur la carte, en pixels */
     public int getPlayerHeight() {
         return playerHeight;
     }
 
-    /** Libère la mémoire graphique. */
     public void dispose() {
+
         batch.dispose();
-        playerTexture.dispose();
+
+        for (Texture texture : textures) {
+            texture.dispose();
+        }
     }
 }
