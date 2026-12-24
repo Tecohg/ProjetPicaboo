@@ -14,7 +14,7 @@ public class NPC extends Entity {
     private final String spritePath;
 
     /**
-     *Constructeur.
+     *Constructeur
      * @param x            position horizontale sur la carte
      * @param y            position verticale sur la carte
      * @param name         le nom du PNJ
