@@ -1,4 +1,5 @@
 {
   "nabot": ["Yo, tu veux quoi ?", "Mouais, tu peux aller tout droit. Et méfie-toi des slimes."],
-  "perdu": ["Belle journée n'est ce pas ?"]
+  "perdu": ["Belle journée n'est ce pas ?"],
+  "chat": ["Miaou !", "Le chat vous regarde, puis recommence sa toilette."]
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="165">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="14" nextobjectid="166">
  <tileset firstgid="1" name="TX Tileset Grass" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="../tilesets/TX Tileset Grass.png" width="256" height="256"/>
  </tileset>
@@ -84,6 +84,13 @@
    <properties>
     <property name="dialogue" value="nabot, perdu"/>
     <property name="sprite" value="nabot.jpg"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="165" name="Chat" type="Npc" x="821" y="344">
+   <properties>
+    <property name="dialogue" value="chat"/>
+    <property name="sprite" value="chat_roux.png"/>
    </properties>
    <point/>
   </object>

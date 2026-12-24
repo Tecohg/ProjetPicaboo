@@ -1,0 +1,14 @@
+{
+  "chat_roux.png": {
+    "frameSize": 32,
+    "animations": [
+      { "nom": "assis",     "row": 28, "frames": 1,  "speed": 0.2,  "duration": 2 },
+      { "nom": "se lave",   "row": 36, "frames": 9,  "speed": 0.15, "duration": 2.7 },
+      { "nom": "assis",     "row": 28, "frames": 1,  "speed": 0.2,  "duration": 2 },
+      { "nom": "se gratte", "row": 39, "frames": 11, "speed": 0.1,  "duration": 2.2 },
+      { "nom": "bâille",    "row": 32, "frames": 8,  "speed": 0.2,  "duration": 1.6 },
+      { "nom": "dort",      "row": 12, "frames": 2,  "speed": 0.8,  "duration": 6.4 }
+    ]
+  }
+}
+
