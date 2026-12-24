@@ -12,6 +12,8 @@ import io.github.projet_picaboo.View.CombatView;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.badlogic.gdx.utils.ScreenUtils;
+
 /**
  * Écran de combat, affiché quand le joueur touche un monstre.
  * Il relie les règles du combat (Combat), le clavier (CombatController) et l'affichage (CombatView).
@@ -86,6 +88,8 @@ public class CombatScreen extends ScreenAdapter {
         boolean etaitFini = combat.isOver();
 
         controller.update(delta);
+        ScreenUtils.clear(0f, 0f, 0f, 1f);
+        retour.renderCombatBackground(monstre);
         view.render(combat, controller);
 
         if (etaitFini && Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
