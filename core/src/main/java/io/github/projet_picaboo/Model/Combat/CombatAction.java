@@ -22,9 +22,11 @@ public interface CombatAction {
     }
 
     /**
-     * execute une CombatAction, par le combatant qui agit sur le combatan visé
-     * @param user combatant qui agit
-     * @param target combatant visé
+     * Exécute l'action, par le combattant qui agit, sur le combattant visé.
+     *
+     * @param user le combattant qui agit
+     * @param target le combattant visé
+     * @return ce qui s'est passé, pour le message du combat (ex. "14 degats")
      */
-    void execute(Combatant user, Combatant target);
+    String execute(Combatant user, Combatant target);
 }

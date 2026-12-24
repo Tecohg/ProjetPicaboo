@@ -1,36 +1,70 @@
 package io.github.projet_picaboo.Model.Combat;
 
-//represente quelque chose qui peux combattre
+import io.github.projet_picaboo.Model.Combat.Status.StatusEffect;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Représente quelque chose qui peut combattre (le héros ou un ennemi).
+ * Classe abstraite : on crée toujours un Hero ou un Enemy.
+ */
 public abstract class Combatant {
 
     private final String nom;
     private final int pvMax;
     private final int attaque;
-    private int pv; //change pendant le combat
     private final int energieMax;
+    private int pv; //change pendant le combat
+    private int energie; //commence à 0 au début de chaque combat
+    private boolean defending; //vrai si le combattant se défend ce tour-ci
+    private final List<StatusEffect> statuts = new ArrayList<>(); //poison, régénération, étourdi...
 
-    private int energie; //comence a 0 au debut de chaques combats
-    private boolean defending; // boolean si le joueur defend ce tour la ou non
-
-
-    public Combatant(String nom, int pvMax,int attaque, int energieMax) {
+    public Combatant(String nom, int pvMax, int attaque, int energieMax) {
         this.nom = nom;
         this.pvMax = pvMax;
-        this.energieMax= energieMax;
         this.attaque = attaque;
+        this.energieMax = energieMax;
         this.pv = pvMax; //le combat commence avec tous les PV
-        this.energie=0;
+        this.energie = 0;
     }
 
     /**
-     * retire des pv sans descendre en dessous de 0
-     * @param degats nombre de degats a enlever au combatant
+     * Retire des PV en tenant compte de la défense et des statuts de défense.
+     * Les PV ne descendent jamais sous 0.
+     *
+     * @param degats les dégâts avant la défense
+     * @return les dégâts vraiment subis
      */
-    public void takeDamage(int degats) {
-        if (defending) {
-            degats = degats / 2;
+    public int takeDamage(int degats) {
+        float multiplicateur = 1f;
+        for (StatusEffect statut : statuts) {
+            multiplicateur *= statut.multiplicateurDegats();
         }
-        pv = Math.max(0, pv - degats);
+        if (defending) {
+            multiplicateur *= 0.5f;
+        }
+        int subis = Math.round(degats * multiplicateur);
+        perdrePv(subis);
+        return subis;
+    }
+
+    /** Retire des PV directement, sans défense (utilisé par le poison). Jamais sous 0. */
+    public void perdrePv(int quantite) {
+        pv = Math.max(0, pv - quantite);
+    }
+
+    /**
+     * Rend des PV, sans dépasser pvMax.
+     *
+     * @param soin le nombre de PV à rendre
+     * @return les PV vraiment rendus
+     */
+    public int heal(int soin) {
+        int avant = pv;
+        pv = Math.min(pvMax, pv + soin);
+        return pv - avant;
     }
 
     /** Active ou désactive la défense. */
@@ -42,18 +76,6 @@ public abstract class Combatant {
     public boolean isDefending() {
         return defending;
     }
-
-    /**
-     * redonne des p sans depasser maxpv
-     * @param soin nombre de points de vie a rendre au combatant
-     */
-    public void heal(int soin) {
-        pv = Math.min(pvMax, pv + soin);
-    }
-
-    /**
-     * @return true si la vie est a zero (mort) sinon false
-     */
 
     /** Ajoute de l'énergie, sans dépasser le maximum. */
     public void gainEnergy(int quantite) {
@@ -70,27 +92,61 @@ public abstract class Combatant {
         return energie >= cout;
     }
 
-    /**
-     * verifie si un combatant a zero de vie
-     * @return true si la vie est a zero, false sinon
-     */
+    /** @return vrai si les PV sont à zéro */
     public boolean isKO() {
         return pv == 0;
     }
 
-    /** Prépare un nouveau combat : l'énergie repart de 0 et la défense est retirée. */
+    /** Ajoute un statut (poison, étourdi...) qui durera plusieurs tours. */
+    public void addStatus(StatusEffect statut) {
+        statuts.add(statut);
+    }
+
+    /** @return vrai si un statut empêche le combattant d'agir ce tour-ci */
+    public boolean estEtourdi() {
+        for (StatusEffect statut : statuts) {
+            if (statut.empecheDAgir()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * À appeler au début du tour du combattant : applique ses statuts (poison, régénération),
+     * leur retire un tour, puis enlève ceux qui sont terminés.
+     *
+     * @return ce qui s'est passé, pour le message du combat (vide si rien)
+     */
+    public String debutTour() {
+        StringBuilder resume = new StringBuilder();
+        for (StatusEffect statut : statuts) {
+            String effet = statut.auDebutDuTour(this);
+            if (effet != null) {
+                resume.append(effet).append(". ");
+            }
+            statut.passerUnTour();
+        }
+        statuts.removeIf(StatusEffect::estTermine);
+        return resume.toString().trim();
+    }
+
+    /** Prépare un nouveau combat : l'énergie repart de 0, la défense et les statuts sont retirés. */
     public void debutCombat() {
         energie = 0;
         defending = false;
+        statuts.clear();
     }
-    /*
-    getters
-     */
+
     public String getNom() { return nom; }
     public int getPv() { return pv; }
     public int getPvMax() { return pvMax; }
     public int getAttaque() { return attaque; }
-
     public int getEnergie() { return energie; }
     public int getEnergieMax() { return energieMax; }
+
+    /** @return les statuts actuels, en lecture seule (pour l'affichage) */
+    public List<StatusEffect> getStatuts() {
+        return Collections.unmodifiableList(statuts);
+    }
 }

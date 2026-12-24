@@ -3,15 +3,15 @@ package io.github.projet_picaboo.View;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.badlogic.gdx.utils.ScreenUtils;
-
+import com.badlogic.gdx.utils.Align;
 import io.github.projet_picaboo.Controller.CombatController;
 import io.github.projet_picaboo.Model.Combat.Combat;
 import io.github.projet_picaboo.Model.Combat.Combatant;
+import io.github.projet_picaboo.Model.Combat.Status.StatusEffect;
 
 // Ajout Arnaud
-import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 /**
  * Vue de l'écran de combat (le « V » du MVC) : dessine le titre du tour, les combattants
@@ -85,7 +85,9 @@ public class CombatView {
         font.draw(batch, combat.getHero().getEnergie() + "/" + combat.getHero().getEnergieMax() + " EN", 40, 280);
         font.draw(batch, combat.getEnemy().getNom(), 400, 400);
         font.draw(batch, combat.getEnemy().getPv() + "/" + combat.getEnemy().getPvMax() + " PV", 400, 320);
-        font.draw(batch, combat.getMessage(), 40, 260);
+        font.draw(batch, combat.getMessage(), 40, 260, 560, Align.left, true); //revient à la ligne après 560 px
+        dessinerStatuts(combat.getHero(), 40, 380);
+        dessinerStatuts(combat.getEnemy(), 400, 380);
         for (int i = 0; i < options.length; i++) {
             font.setColor(controller.estDisponible(i) ? Color.WHITE : Color.GRAY);
             font.draw(batch, options[i], caseX(i) + 12, 75);
@@ -120,6 +122,15 @@ public class CombatView {
             shapes.setColor(Color.ROYAL);
             shapes.rect(x, y, 200f * c.getEnergie() / c.getEnergieMax(), 10);
         }
+    }
+
+    /** Écrit les statuts du combattant et leurs tours restants, ex. "Poison (2)  Etourdi (1)". */
+    private void dessinerStatuts(Combatant c, float x, float y) {
+        StringBuilder texte = new StringBuilder();
+        for (StatusEffect statut : c.getStatuts()) {
+            texte.append(statut.getNom()).append(" (").append(statut.getToursRestants()).append(")  ");
+        }
+        font.draw(batch, texte.toString(), x, y);
     }
 
     /**

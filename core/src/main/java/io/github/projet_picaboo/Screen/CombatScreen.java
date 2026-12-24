@@ -3,6 +3,7 @@ package io.github.projet_picaboo.Screen;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.utils.ScreenUtils;
 import io.github.projet_picaboo.Controller.CombatController;
 import io.github.projet_picaboo.Main;
 import io.github.projet_picaboo.Model.Combat.*;
@@ -11,8 +12,6 @@ import io.github.projet_picaboo.View.CombatView;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import com.badlogic.gdx.utils.ScreenUtils;
 
 /**
  * Écran de combat, affiché quand le joueur touche un monstre.
@@ -59,13 +58,13 @@ public class CombatScreen extends ScreenAdapter {
             }
         }
         if (actions.isEmpty()) {
-            actions.add(new Attack()); //au moins une attaque, pour que le combat reste jouable
+            actions.add(EffectAction.attaqueDeBase()); //au moins une attaque, pour que le combat reste jouable
         }
 
         //la case "Defendre", elle aussi définie dans actions.json
         CombatAction defense = game.getActionDatabase().create("defend");
         if (defense == null) {
-            defense = new Defend();
+            defense = EffectAction.defenseDeBase();
         }
 
         combat = new Combat(hero, ennemi, actions, defense);

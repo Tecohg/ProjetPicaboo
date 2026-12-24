@@ -1,1 +1,1 @@
-{ "name": "Sarah", "hp": 50, "attack": 8, "energy": 100, "actions": ["light_attack", "heavy_attack", "small_heal"] }
+{ "name": "Sarah", "hp": 50, "attack": 8, "energy": 100, "actions": ["light_attack", "venom_strike", "regen", "iron_skin"] }

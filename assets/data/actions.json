@@ -1,7 +1,68 @@
 {
-  "light_attack": { "name": "Attaque legere", "type": "attack", "power": 1.0, "energyGain": 10 },
-  "heavy_attack": { "name": "Attaque lourde", "type": "attack", "power": 1.8, "energyCost": 30 },
-  "small_heal":   { "name": "Petit soin",     "type": "heal",   "amount": 10, "energyCost": 20 },
-  "big_heal":     { "name": "Grand soin",     "type": "heal",   "amount": 25, "energyCost": 45 },
-  "defend":       { "name": "Defendre",       "type": "defend", "energyGain": 25 }
+  "light_attack": {
+    "name": "Attaque legere", "energyGain": 10,
+    "effects": [ { "type": "damage", "power": 1.0 } ]
+  },
+  "heavy_attack": {
+    "name": "Attaque lourde", "energyCost": 30,
+    "effects": [ { "type": "damage", "power": 1.8 } ]
+  },
+  "small_heal": {
+    "name": "Petit soin", "energyCost": 20,
+    "effects": [ { "type": "heal", "amount": 10 } ]
+  },
+  "big_heal": {
+    "name": "Grand soin", "energyCost": 45,
+    "effects": [ { "type": "heal", "amount": 25 } ]
+  },
+  "defend": {
+    "name": "Defendre", "energyGain": 25,
+    "effects": [ { "type": "defend" } ]
+  },
+
+  "venom_strike": {
+    "name": "Frappe venimeuse", "energyCost": 40,
+    "effects": [
+      { "type": "damage",  "power": 0.8 },
+      { "type": "defense", "amount": -0.3, "duration": 3, "target": "enemy" },
+      { "type": "poison",  "amount": 4,    "duration": 3, "target": "enemy" },
+      { "type": "stun",                    "duration": 1, "target": "enemy" }
+    ]
+  },
+  "poison_dart": {
+    "name": "Flechette", "energyCost": 15,
+    "effects": [
+      { "type": "damage", "power": 0.5 },
+      { "type": "poison", "amount": 3, "duration": 4, "target": "enemy" }
+    ]
+  },
+  "regen": {
+    "name": "Regeneration", "energyCost": 25,
+    "effects": [ { "type": "regeneration", "amount": 5, "duration": 4, "target": "self" } ]
+  },
+  "iron_skin": {
+    "name": "Peau de fer", "energyCost": 20,
+    "effects": [ { "type": "defense", "amount": 0.4, "duration": 3, "target": "self" } ]
+  },
+  "armor_break": {
+    "name": "Brise-armure", "energyCost": 25,
+    "effects": [
+      { "type": "damage",  "power": 1.0 },
+      { "type": "defense", "amount": -0.5, "duration": 2, "target": "enemy" }
+    ]
+  },
+  "stun_bash": {
+    "name": "Coup assommant", "energyCost": 35,
+    "effects": [
+      { "type": "damage", "power": 0.6 },
+      { "type": "stun", "duration": 1, "target": "enemy" }
+    ]
+  },
+  "vampire_bite": {
+    "name": "Morsure", "energyCost": 30,
+    "effects": [
+      { "type": "damage", "power": 1.0 },
+      { "type": "heal",   "amount": 8 }
+    ]
+  }
 }
