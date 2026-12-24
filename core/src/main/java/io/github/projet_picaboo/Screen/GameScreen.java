@@ -9,6 +9,7 @@ import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.maps.MapLayer;
 
 import java.util.List;
 
@@ -173,6 +174,11 @@ public class GameScreen extends ScreenAdapter {
         npcRenderer.render(camera, world.getEntities());
         playerRenderer.render(player, camera);
         monsterRenderer.render(monsters, camera);
+        // --- Calque "devant" (Sara) : le feuillage passe par-dessus les personnages ---
+        MapLayer devant = map.getLayers().get("devant");
+        if (devant != null) {
+            renderer.render(new int[] { map.getLayers().getIndex(devant) });
+        }
         playerHUD.render(player);
         if (dialogues.isActive()) {
             dialogueBox.render(speaker.getName(), dialogues.getCurrentLine());
