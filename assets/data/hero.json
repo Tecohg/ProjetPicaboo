@@ -1,1 +1,5 @@
-{ "name": "Sarah", "hp": 50, "attack": 8, "energy": 100, "actions": ["light_attack", "venom_strike", "regen", "iron_skin"] }
+{
+  "name": "Sarah", "hp": 50, "attack": 8, "energy": 100,
+  "actions": ["light_attack", "venom_strike", "regen", "iron_skin"],
+  "items": { "potion": 3, "antidote": 2, "boisson_energie": 1, "bombe_toxique": 2 }
+}

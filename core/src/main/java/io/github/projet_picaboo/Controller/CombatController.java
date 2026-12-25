@@ -5,14 +5,16 @@ import com.badlogic.gdx.Input;
 
 import io.github.projet_picaboo.Model.Combat.Combat;
 
+import java.util.List;
+
 /**
- * Lit le clavier pendant un combat : navigation dans le menu, choix des actions,
+ * Lit le clavier pendant un combat : navigation dans le menu, choix des actions et des objets,
  * et déclenchement du tour de l'ennemi après un court délai.
  */
 public class CombatController {
 
-    /** Le menu affiché : le menu principal ou le sous-menu "Action". */
-    public enum Menu { MAIN, ACTIONS }
+    /** Le menu affiché : le menu principal, le sous-menu "Action" ou le sous-menu "Item". */
+    public enum Menu { MAIN, ACTIONS, ITEMS }
 
     private static final String[] MAIN_OPTIONS = { "Action", "Defendre", "Item", "Fuir" };
     private static final float ENEMY_DELAY = 1f; //secondes avant que l'ennemi joue, pour lire le message
@@ -22,8 +24,6 @@ public class CombatController {
     private int selection = 0;      //la case choisie dans le menu affiché
     private float enemyTimer = 0;
 
-
-    //constructeur
     public CombatController(Combat combat) {
         this.combat = combat;
     }
@@ -46,7 +46,7 @@ public class CombatController {
         }
     }
 
-    //verifie les inputs pour se deplacer dans le menu de combat
+    //vérifie les touches pour se déplacer dans le menu de combat
     private void handleMenu() {
         int nombre = getOptions().length;
         if (Gdx.input.isKeyJustPressed(Input.Keys.RIGHT)) {
@@ -55,32 +55,36 @@ public class CombatController {
         if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT)) {
             selection = (selection - 1 + nombre) % nombre;
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE) && menu == Menu.ACTIONS) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE) && menu != Menu.MAIN) {
             ouvrir(Menu.MAIN); //retour au menu principal
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) && estDisponible(selection)) {
             valider();
         }
     }
 
-    //input pour valider la selection et dcp faire l'action
+    //valide la case choisie
     private void valider() {
         if (menu == Menu.ACTIONS) {
             combat.playerUse(combat.getHeroActions().get(selection));
             ouvrir(Menu.MAIN);
             return;
         }
+        if (menu == Menu.ITEMS) {
+            combat.playerUseItem(combat.getObjetsDisponibles().get(selection));
+            ouvrir(Menu.MAIN);
+            return;
+        }
         switch (selection) {
             case 0: ouvrir(Menu.ACTIONS); break;   //Action
             case 1: combat.playerDefend(); break;  //Defendre
-            case 2: break;                          //Item : pas encore disponible
+            case 2: ouvrir(Menu.ITEMS); break;     //Item
             case 3: combat.playerFlee(); break;    //Fuir
             default: break;
         }
     }
 
-
-    //ouvre le menu en entrée
+    //ouvre un menu, avec la première case choisie
     private void ouvrir(Menu nouveauMenu) {
         menu = nouveauMenu;
         selection = 0;
@@ -88,23 +92,31 @@ public class CombatController {
 
     /** @return les noms des cases du menu affiché */
     public String[] getOptions() {
-        if (menu == Menu.MAIN) {
-            return MAIN_OPTIONS;
+        if (menu == Menu.ACTIONS) {
+            String[] noms = new String[combat.getHeroActions().size()];
+            for (int i = 0; i < noms.length; i++) {
+                noms[i] = combat.getHeroActions().get(i).getName();
+            }
+            return noms;
         }
-        String[] noms = new String[combat.getHeroActions().size()];
-        for (int i = 0; i < noms.length; i++) {
-            noms[i] = combat.getHeroActions().get(i).getName();
+        if (menu == Menu.ITEMS) {
+            List<String> ids = combat.getObjetsDisponibles();
+            String[] noms = new String[ids.size()];
+            for (int i = 0; i < noms.length; i++) {
+                String id = ids.get(i);
+                noms[i] = combat.getObjet(id).getName() + " x" + combat.getHero().getQuantite(id);
+            }
+            return noms;
         }
-        return noms;
+        return MAIN_OPTIONS;
     }
-
 
     /**
      * @param i le numéro de la case
-     * @return son coût en énergie (0 dans le menu principal)
+     * @return son coût en énergie (0 hors du sous-menu "Action", les objets sont gratuits)
      */
     public int getCoutEnergie(int i) {
-        if (menu == Menu.MAIN) {
+        if (menu != Menu.ACTIONS) {
             return 0;
         }
         return combat.getHeroActions().get(i).getEnergyCost();
@@ -116,12 +128,14 @@ public class CombatController {
      */
     public boolean estDisponible(int i) {
         if (menu == Menu.MAIN) {
-            return i != 2; //la case Item n'est pas encore disponible
+            return i != 2 || !combat.getObjetsDisponibles().isEmpty(); //Item grisé si l'inventaire est vide
+        }
+        if (menu == Menu.ITEMS) {
+            return true;
         }
         return combat.getHero().hasEnergy(getCoutEnergie(i));
     }
 
-    //getters
     public Menu getMenu() { return menu; }
     public int getSelection() { return selection; }
-}
+}   

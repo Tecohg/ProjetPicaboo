@@ -11,7 +11,9 @@ import io.github.projet_picaboo.Model.Entity.Monster;
 import io.github.projet_picaboo.View.CombatView;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Écran de combat, affiché quand le joueur touche un monstre.
@@ -67,7 +69,16 @@ public class CombatScreen extends ScreenAdapter {
             defense = EffectAction.defenseDeBase();
         }
 
-        combat = new Combat(hero, ennemi, actions, defense);
+        //les objets de l'inventaire du héros, créés depuis items.json
+        Map<String, CombatAction> objets = new LinkedHashMap<>();
+        for (String id : hero.getInventaire().keySet()) {
+            CombatAction objet = game.getItemDatabase().create(id);
+            if (objet != null) {
+                objets.put(id, objet);
+            }
+        }
+
+        combat = new Combat(hero, ennemi, actions, defense, objets);
         controller = new CombatController(combat);
         view = new CombatView();
         //affichage Sprites

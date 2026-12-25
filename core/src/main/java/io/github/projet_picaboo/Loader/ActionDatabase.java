@@ -5,12 +5,8 @@ import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
 
 import io.github.projet_picaboo.Model.Combat.CombatAction;
+import io.github.projet_picaboo.Model.Combat.Effect.*;
 import io.github.projet_picaboo.Model.Combat.EffectAction;
-import io.github.projet_picaboo.Model.Combat.Effect.ApplyStatusEffect;
-import io.github.projet_picaboo.Model.Combat.Effect.DamageEffect;
-import io.github.projet_picaboo.Model.Combat.Effect.DefendEffect;
-import io.github.projet_picaboo.Model.Combat.Effect.Effect;
-import io.github.projet_picaboo.Model.Combat.Effect.HealEffect;
 import io.github.projet_picaboo.Model.Combat.Status.DefenseModifier;
 import io.github.projet_picaboo.Model.Combat.Status.Poison;
 import io.github.projet_picaboo.Model.Combat.Status.Regeneration;
@@ -94,6 +90,11 @@ public class ActionDatabase {
                 return new ApplyStatusEffect(new DefenseModifier(e.getFloat("amount", 0.3f), duree), surSoi);
             case "stun":
                 return new ApplyStatusEffect(new Stun(duree), surSoi);
+            case "cleanse":
+                //par défaut sur soi (antidote) ; "target": "enemy" retire un bonus de l'ennemi
+                return new CleanseEffect(e.getString("status", ""), !e.getString("target", "self").equals("enemy"));
+            case "energy":
+                return new EnergyEffect(e.getInt("amount", 20));
             default:
                 Gdx.app.log("ActionDatabase", "Type d'effet inconnu dans " + id + " : " + type);
                 return null;

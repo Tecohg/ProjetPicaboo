@@ -105,6 +105,17 @@ public abstract class Combatant {
         return false;
     }
 
+    /**
+     * Retire tous les statuts dont le nom commence ainsi (majuscules ignorées).
+     *
+     * @param debutNom ex. "Poison"
+     * @return vrai si au moins un statut a été retiré
+     */
+    public boolean retirerStatut(String debutNom) {
+        return statuts.removeIf(s -> s.getNom().toLowerCase().startsWith(debutNom.toLowerCase()));
+    }
+
+
     /** @return vrai si les PV sont à zéro */
     public boolean isKO() {
         return pv == 0;
