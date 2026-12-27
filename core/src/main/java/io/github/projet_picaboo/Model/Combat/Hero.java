@@ -66,6 +66,11 @@ public class Hero extends Combatant {
         return ids;
     }
 
+    /** Retire tous les objets. */
+    public void viderInventaire() {
+        inventaire.clear();
+    }
+
     /** @return tout l'inventaire, en lecture seule */
     public Map<String, Integer> getInventaire() {
         return Collections.unmodifiableMap(inventaire);

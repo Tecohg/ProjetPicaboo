@@ -31,15 +31,22 @@ import io.github.projet_picaboo.View.NpcRenderer;
 import io.github.projet_picaboo.View.PlayerHUD;
 import io.github.projet_picaboo.View.PlayerRenderer;
 
-//Arnaud pour Sprite
+//Arnaud
+// Pour Sprite
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
-//Arnaud pour shop
+// Pour shop
 import io.github.projet_picaboo.Controller.ShopController;
 import io.github.projet_picaboo.Model.Entity.Marchand;
 
-//Arnaud pour inventaire
+// Pour inventaire
 import java.util.Map;
+
+//Pour la sauvegarde
+import io.github.projet_picaboo.Controller.PauseMenu;
+import io.github.projet_picaboo.Loader.SaveManager;
+import io.github.projet_picaboo.Model.SaveData;
+import io.github.projet_picaboo.Model.Combat.Hero;
 
 /**
  * Écran d'exploration : affiche la carte, déplace le joueur, gère les passages entre cartes,
@@ -99,8 +106,12 @@ public class GameScreen extends ScreenAdapter {
     // --- Combat (Raphaël) ---
     private Monster monstreIgnore; //monstre qu'on vient de fuir : pas de combat tant qu'on le touche encore
 
-    //Inventaire
+    //Inventaire & Sauvegarde
     private boolean inventoryOpen;
+    private final PauseMenu menu = new PauseMenu();
+    private final SaveManager saveManager = new SaveManager();
+    private String currentMap = CARTE_DEPART;
+    private String currentSpawn = SPAWN_DEPART;
 
     /**
      * Charge la carte de départ et place le joueur sur son point d'apparition.
@@ -147,16 +158,22 @@ public class GameScreen extends ScreenAdapter {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
         // --- Dialogues (Arnaud) : le joueur ne bouge pas pendant une conversation ---
-        if (Gdx.input.isKeyJustPressed(Input.Keys.I)
-            && !dialogues.isActive() && !shop.isOpen()) {
-            inventoryOpen = !inventoryOpen;
-        }
+        boolean echap = Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE);
+        boolean libre = !dialogues.isActive();
         if (shop.isOpen()) {
             shop.update(player);
-        } else if (!inventoryOpen) {
+        } else if (menu.isOpen()) {
+            updateMenu();
+        } else if (inventoryOpen) {
+            inventoryOpen = !echap;
+        } else if (libre && echap) {
+            menu.open();
+        } else if (libre && Gdx.input.isKeyJustPressed(Input.Keys.I)) {
+            inventoryOpen = true;
+        } else {
             updateDialogue();
         }
-        if (!dialogues.isActive() && !shop.isOpen() && !inventoryOpen) {
+        if (!dialogues.isActive() && !shop.isOpen() && !inventoryOpen && !menu.isOpen()) {
             inputController.update(delta);
         } else {
             player.setMoving(false);
@@ -170,7 +187,7 @@ public class GameScreen extends ScreenAdapter {
         // --- Passage vers une autre carte (Sara) ---
         Warp warp = world.getWarpAt(player.getBounds());
         if (warp != null) {
-            changeMap(warp);
+            changeMap(warp.getTargetMap(), warp.getTargetSpawn());
         }
 
         // --- Lancement du combat (Raphaël) ---
@@ -217,8 +234,12 @@ public class GameScreen extends ScreenAdapter {
             dialogueBox.renderChoices(shop.getChoices(), shop.getSelectionOnPage());
         }
         if (inventoryOpen) {
-            dialogueBox.render("Inventaire - Or : " + player.getPieces() + "   (I : fermer)",
+            dialogueBox.render("Inventaire - Or : " + player.getPieces() + "   (Échap : fermer)",
                 inventoryText());
+        }
+        if (menu.isOpen()) {
+            dialogueBox.render(menu.getMessage(), "");
+            dialogueBox.renderChoices(menu.getChoices(), menu.getSelection());
         }
     }
 
@@ -299,12 +320,15 @@ public class GameScreen extends ScreenAdapter {
      * Remplace la carte courante par celle du passage, et place le joueur
      * sur le spawn indiqué par le Warp. Le joueur garde son XP et ses pièces.
      *
-     * @param warp le passage que le joueur vient de prendre
-     * @author Sara
+     * @param target carte à charger
+     * @param spawn  nom du point d'apparition
+     * @author Sara (modifié par Arnaud (5 premières lignes), 1 param -> 2 params.
      */
-    private void changeMap(Warp warp) {
+    private void changeMap(String target, String spawn) {
+        currentMap = target;
+        currentSpawn = spawn;
         map.dispose(); //libère l'ancienne carte
-        world = new MapLoader().load(warp.getTargetMap(), warp.getTargetSpawn());
+        world = new MapLoader().load(target, spawn);
         map = world.getMap();
         walls = world.getWalls();
         monsters = world.getMonsters();
@@ -312,6 +336,48 @@ public class GameScreen extends ScreenAdapter {
         player.move(world.getSpawnX() - player.getX(), world.getSpawnY() - player.getY());
         inputController = new InputController(player, walls, playerRenderer);
         monstreIgnore = null; //le monstre fui était sur l'ancienne carte
+    }
+
+    private void updateMenu() {
+        int option = menu.update();
+        if (option == 0) {
+            menu.close();
+        } else if (option == 1) {
+            menu.setMessage(saveManager.save(createSave()) ? "Partie sauvegardée" : "Échec");
+        } else if (option == 2) {
+            SaveData data = saveManager.load();
+            if (data != null && data.map != null && Gdx.files.internal(data.map).exists()) {
+                applySave(data);
+                menu.close();
+            } else {
+                menu.setMessage("Aucune sauvegarde valide");
+            }
+        }
+    }
+
+    private SaveData createSave() {
+        SaveData data = new SaveData();
+        data.map = currentMap;
+        data.spawn = currentSpawn;
+        data.x = player.getX();
+        data.y = player.getY();
+        data.experience = player.getExperience();
+        data.pieces = player.getPieces();
+        data.pv = game.getHero().getPv();
+        data.inventaire.putAll(game.getHero().getInventaire());
+        return data;
+    }
+
+    private void applySave(SaveData data) {
+        changeMap(data.map, data.spawn);
+        player.move(data.x - player.getX(), data.y - player.getY());
+        player.restaurer(data.experience, data.pieces);
+        Hero hero = game.getHero();
+        hero.debutCombat(); // retire une éventuelle défense
+        hero.heal(hero.getPvMax());
+        hero.takeDamage(hero.getPvMax() - data.pv);
+        hero.viderInventaire();
+        data.inventaire.forEach(hero::ajouterObjet);
     }
 
     /**
