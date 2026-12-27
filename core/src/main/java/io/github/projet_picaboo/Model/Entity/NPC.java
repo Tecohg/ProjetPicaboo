@@ -28,7 +28,7 @@ public class NPC extends Entity {
     }
 
     //Les getters.
-    /** @return la zone occupée par le PNJ, que le joueur ne peut pas traverser */
+    /** @return la zone occupée par le PNJ, que le joueur ne peut pas traverser. */
     public Rectangle getBounds() {
         return new Rectangle(x, y, 32, 32);
     }
