@@ -8,9 +8,14 @@ import io.github.projet_picaboo.Model.Entity.Entity;
 import io.github.projet_picaboo.Model.Entity.Monster;
 import io.github.projet_picaboo.Model.Entity.Warp;
 import io.github.projet_picaboo.Model.Entity.NPC;
+import com.badlogic.gdx.utils.ObjectMap;
+import com.badlogic.gdx.utils.OrderedMap;
+import io.github.projet_picaboo.Model.Entity.Marchand;
 
 /** Transforme un objet Tiled en entité du jeu, selon sa classe (pattern Factory). */
 public class EntityFactory {
+    private final ObjectMap<String, OrderedMap<String, Integer>> shops =
+        new ShopLoader().load("data/shops.json");
 
     /**
      * Crée l'entité qui correspond à un objet Tiled.
@@ -91,6 +96,12 @@ public class EntityFactory {
         if (sprite.isEmpty() || !Gdx.files.internal(spritePath).exists()) {
             Gdx.app.log("EntityFactory", "Npc " + name + " : image introuvable : '" + spritePath + "'");
             return null;
+        }
+        String shopId = properties.get("shop", "", String.class);
+        if (shops.containsKey(shopId)) {
+            return new Marchand(x, y, name, dialogueIds, spritePath, shops.get(shopId));
+        } else if (!shopId.isEmpty()) {
+            Gdx.app.log("EntityFactory", "Boutique inconnue : " + shopId);
         }
         return new NPC(x, y, name, dialogueIds, spritePath);
     }

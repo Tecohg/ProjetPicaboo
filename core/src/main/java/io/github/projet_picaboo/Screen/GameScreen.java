@@ -34,6 +34,10 @@ import io.github.projet_picaboo.View.PlayerRenderer;
 //Arnaud pour Sprite
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
+//Arnaud pour shop
+import io.github.projet_picaboo.Controller.ShopController;
+import io.github.projet_picaboo.Model.Entity.Marchand;
+
 /**
  * Écran d'exploration : affiche la carte, déplace le joueur, gère les passages entre cartes,
  * les dialogues avec les PNJ, et lance un combat quand le joueur touche un monstre.
@@ -87,6 +91,7 @@ public class GameScreen extends ScreenAdapter {
     // --- Dialogues (Arnaud) ---
     private final DialoguesController dialogues;
     private NPC speaker; //le PNJ qui parle en ce moment
+    private final ShopController shop;
 
     // --- Combat (Raphaël) ---
     private Monster monstreIgnore; //monstre qu'on vient de fuir : pas de combat tant qu'on le touche encore
@@ -123,6 +128,7 @@ public class GameScreen extends ScreenAdapter {
         npcRenderer = new NpcRenderer();
         dialogueBox = new DialogueBox();
         dialogues = new DialoguesController(new DialoguesLoader().load("data/dialogues.json"));
+        shop = new ShopController(game);
     }
 
     /**
@@ -135,9 +141,15 @@ public class GameScreen extends ScreenAdapter {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
         // --- Dialogues (Arnaud) : le joueur ne bouge pas pendant une conversation ---
-        updateDialogue();
-        if (!dialogues.isActive()) {
-            inputController.update(delta); // déplacement (Sarah)
+        if (shop.isOpen()) {
+            shop.update(player);
+        } else {
+            updateDialogue();
+        }
+        if (!dialogues.isActive() && !shop.isOpen()) {
+            inputController.update(delta);
+        } else {
+            player.setMoving(false); // évite de marcher sur place
         }
         world.update(delta);
 
@@ -186,6 +198,10 @@ public class GameScreen extends ScreenAdapter {
                 dialogueBox.renderChoices(dialogues.getChoices(), dialogues.getSelection());
             }
         }
+        if (shop.isOpen()) {
+            dialogueBox.render(speaker.getName(), shop.getText(player));
+            dialogueBox.renderChoices(shop.getChoices(), shop.getSelectionOnPage());
+        }
     }
 
     /**
@@ -230,6 +246,9 @@ public class GameScreen extends ScreenAdapter {
         }
         if (dialogues.isActive()) {
             dialogues.next();
+            if (!dialogues.isActive() && speaker instanceof Marchand) {
+                shop.open((Marchand) speaker);
+            }
             return;
         }
         //zone un peu plus grande que le joueur, pour parler sans chevaucher le PNJ

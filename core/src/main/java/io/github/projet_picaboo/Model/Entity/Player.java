@@ -113,6 +113,15 @@ public class Player extends Entity {
         bounds.setPosition(x, y);
     }
 
+    /** Retire des pièces si le joueur en a assez. @return faux s'il n'a pas assez */
+    public boolean depenserPieces(int montant) {
+        if (pieces < montant) {
+            return false;
+        }
+        pieces -= montant;
+        return true;
+    }
+
     @Override
     public void update(float delta) {
     }
