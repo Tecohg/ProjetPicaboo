@@ -57,7 +57,9 @@ public class CombatView {
         dessinerBarre(combat.getEnemy(), 400, 330);
         dessinerEnergie(combat.getHero(), 40, 290);
         dessinerEnergie(combat.getEnemy(), 400, 290);
-        for (int i = 0; i < options.length; i++) {
+        int premiere = controller.getPremiereCase();
+        for (int k = 0; k < CombatController.CASES_PAR_PAGE && premiere + k < options.length; k++) {
+            int i = premiere + k; //le numéro de la case dans la liste complète
             boolean choisie = tourJoueur && i == controller.getSelection();
             if (choisie) {
                 shapes.setColor(Color.GOLDENROD);
@@ -66,7 +68,7 @@ public class CombatView {
             } else {
                 shapes.setColor(0.18f, 0.18f, 0.18f, 1f); //case grisée
             }
-            shapes.rect(caseX(i), 40, 130, 50);
+            shapes.rect(caseX(k), 40, 130, 50); //k : la position à l'écran
         }
         shapes.end();
 
@@ -90,13 +92,22 @@ public class CombatView {
         font.draw(batch, combat.getMessage(), 40, 260, 560, Align.left, true); //revient à la ligne après 560 px
         dessinerStatuts(combat.getHero(), 40, 380);
         dessinerStatuts(combat.getEnemy(), 400, 380);
-        for (int i = 0; i < options.length; i++) {
+        for (int k = 0; k < CombatController.CASES_PAR_PAGE && premiere + k < options.length; k++) {
+            int i = premiere + k;
             font.setColor(controller.estDisponible(i) ? Color.WHITE : Color.GRAY);
-            font.draw(batch, options[i], caseX(i) + 12, 75);
+            font.draw(batch, options[i], caseX(k) + 12, 75);
             int cout = controller.getCoutEnergie(i);
             if (cout > 0) {
-                font.draw(batch, cout + " EN", caseX(i) + 12, 55); //le coût, sous le nom
+                font.draw(batch, cout + " EN", caseX(k) + 12, 55); //le coût, sous le nom
             }
+        }
+        font.setColor(Color.WHITE);
+        //des flèches s'il y a d'autres pages
+        if (premiere > 0) {
+            font.draw(batch, "<", 6, 72);
+        }
+        if (premiere + CombatController.CASES_PAR_PAGE < options.length) {
+            font.draw(batch, ">", 626, 72);
         }
         font.setColor(Color.WHITE);
         batch.end();

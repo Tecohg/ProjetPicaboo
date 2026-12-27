@@ -23,6 +23,7 @@ public class CombatController {
     private Menu menu = Menu.MAIN;
     private int selection = 0;      //la case choisie dans le menu affiché
     private float enemyTimer = 0;
+    public static final int CASES_PAR_PAGE = 4; //le nombre de cases qui tiennent à l'écran
 
     public CombatController(Combat combat) {
         this.combat = combat;
@@ -138,4 +139,9 @@ public class CombatController {
 
     public Menu getMenu() { return menu; }
     public int getSelection() { return selection; }
-}   
+
+    /** @return le numéro de la première case de la page affichée (0, 4, 8...) */
+    public int getPremiereCase() {
+        return selection - selection % CASES_PAR_PAGE;
+    }
+}
