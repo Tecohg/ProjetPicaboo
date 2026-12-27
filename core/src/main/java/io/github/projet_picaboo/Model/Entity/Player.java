@@ -113,6 +113,7 @@ public class Player extends Entity {
         bounds.setPosition(x, y);
     }
 
+    //Arnaud
     /** Retire des pièces si le joueur en a assez. @return faux s'il n'a pas assez */
     public boolean depenserPieces(int montant) {
         if (pieces < montant) {
@@ -120,6 +121,12 @@ public class Player extends Entity {
         }
         pieces -= montant;
         return true;
+    }
+
+    /** Remet l'expérience et les pièces d'une sauvegarde. */
+    public void restaurer(int experience, int pieces) {
+        this.experience = experience;
+        this.pieces = pieces;
     }
 
     @Override
