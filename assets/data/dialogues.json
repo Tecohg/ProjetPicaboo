@@ -9,5 +9,6 @@
   "nabot_chemin": ["Mouais, tu peux aller tout droit. Et méfie-toi des slimes."],
   "nabot_colere": ["Bah ouste de ma vue !"],
   "perdu": ["Belle journée n'est ce pas ?"],
-  "chat": ["Miaou !", "Le chat vous regarde, puis recommence sa toilette."]
+  "chat": ["Miaou !", "Le chat vous regarde, puis recommence sa toilette."],
+  "escrot": ["J'ai les marchandises les moins chères de la région !"]
 }
