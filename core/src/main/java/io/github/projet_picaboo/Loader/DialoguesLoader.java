@@ -2,6 +2,7 @@ package io.github.projet_picaboo.Loader;
 
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.utils.*;
+import io.github.projet_picaboo.Model.Dialogue.*;
 
 /**
  *Lit les dialogues des PNJ depuis le fichier JSON (dialogues.json).
@@ -15,21 +16,27 @@ public class DialoguesLoader {
      * @param path  chemin du fichier JSON, relatif au dossier assets
      * @return      les lignes de chaque dialogue, rangées par clé ou le cas d'erreur.
      */
-    public ObjectMap<String, Array<String>> load(String path) {
-        ObjectMap<String, Array<String>> dialogues = new ObjectMap<>();
+    public ObjectMap<String, Dialogue> load(String path) {
+        ObjectMap<String, Dialogue> dialogues = new ObjectMap<>();
         try {
             JsonValue root = new JsonReader().parse(Gdx.files.internal(path));
             for (JsonValue entry = root.child; entry != null; entry = entry.next) {
-                if (entry.isArray()) {
-                    dialogues.put(entry.name, new Array<>(entry.asStringArray()));
-                } else {
-                    Gdx.app.log("DialoguesLoader", "Dialogue ignoré (liste attendue) : " + entry.name);
+                try {
+                    // Une simple liste, ou un objet avec "lines" et "choices"
+                    JsonValue lines = entry.isArray() ? entry : entry.get("lines");
+                    Array<Choice> choices = new Array<>();
+                    if (entry.isObject() && entry.has("choices")) {
+                        for (JsonValue c : entry.get("choices")) {
+                            choices.add(new Choice(c.getString("text"), c.getString("next", "")));
+                        }
+                    }
+                    dialogues.put(entry.name,
+                        new Dialogue(new Array<>(lines.asStringArray()), choices));
+                } catch (RuntimeException e) {
+                    Gdx.app.log("DialoguesLoader", "Dialogue mal écrit, ignoré : " + entry.name);
                 }
             }
-        }
-
-        //Fichier absent ou mal écrit : on avertit sans faire planter le jeu.
-        catch (RuntimeException e) {
+        } catch (RuntimeException e) {
             Gdx.app.log("DialoguesLoader", "Lecture impossible de " + path + " : " + e.getMessage());
         }
         return dialogues;

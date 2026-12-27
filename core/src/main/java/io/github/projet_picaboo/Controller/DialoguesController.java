@@ -2,59 +2,62 @@ package io.github.projet_picaboo.Controller;
 
 import com.badlogic.gdx.*;
 import com.badlogic.gdx.utils.*;
+import io.github.projet_picaboo.Model.Dialogue.*;
 
 /**
 *Gère le déroulement des dialogue
  */
+/** Gère le déroulement d'un dialogue et le choix du joueur. */
 public class DialoguesController {
 
-    private final ObjectMap<String, Array<String>> dialogues;
-    private Array<String> lines;
+    private final ObjectMap<String, Dialogue> dialogues;
+    private Dialogue current;
     private int index;
+    private int selection;
 
-    /**
-     * On range les répliques
-     * @param dialogues les répliques rangées par clé
-     */
-    public DialoguesController(ObjectMap<String, Array<String>> dialogues) {
+    public DialoguesController(ObjectMap<String, Dialogue> dialogues) {
         this.dialogues = dialogues;
     }
 
-    /**
-     * On lance le dialogue
-     * @param dialogueId clé du dialogue à commencer
-     */
-    public void start(String dialogueId) {
-        lines = dialogues.get(dialogueId);
+    /** @param id clé du dialogue à commencer */
+    public void start(String id) {
+        current = dialogues.get(id);
         index = 0;
-        if (lines == null || lines.size == 0) {
-            Gdx.app.log("DialoguesController", "Dialogue introuvable ou vide : " + dialogueId);
-            lines = null;
+        selection = 0;
+        if (current == null || current.getLines().size == 0) {
+            Gdx.app.log("DialoguesController", "Dialogue introuvable ou vide : " + id);
+            current = null;
         }
     }
 
-    /**
-     * Passe à la réplique suivante et ferme le dialogue après la dernière.
-     */
+    /** Passe à la réplique suivante, ou valide le choix sélectionné. */
     public void next() {
-        if (isActive() && ++index >= lines.size) {
-            lines = null;
+        if (!isActive()) {
+            return;
+        }
+        if (index < current.getLines().size - 1) {
+            index++;
+        } else if (isShowingChoices() && !getChoices().get(selection).getNext().isEmpty()) {
+            start(getChoices().get(selection).getNext());
+        } else {
+            current = null;
         }
     }
 
-    /**
-     * Préviens si on est en cours de dialogue.
-     * @return true si on est en dialogue
-     */
-    public boolean isActive() {
-        return lines != null;
+    /** @param step -1 pour monter, 1 pour descendre */
+    public void moveSelection(int step) {
+        if (isShowingChoices()) {
+            selection = (selection + step + getChoices().size) % getChoices().size;
+        }
     }
 
-    /**
-     * Donne la ligne à afficher.
-     * @return la réplique à afficher, ou null
-     */
-    public String getCurrentLine() {
-        return isActive() ? lines.get(index) : null;
+    public boolean isActive() { return current != null; }
+
+    public boolean isShowingChoices() {
+        return isActive() && index == current.getLines().size - 1 && current.getChoices().size > 0;
     }
+
+    public String getCurrentLine() { return isActive() ? current.getLines().get(index) : null; }
+    public Array<Choice> getChoices() { return current.getChoices(); }
+    public int getSelection() { return selection; }
 }
