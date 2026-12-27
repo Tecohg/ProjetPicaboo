@@ -199,6 +199,17 @@ public class GameScreen extends ScreenAdapter {
         combatCamera.update();
         renderer.setView(combatCamera);
         renderer.render();
+        npcRenderer.render(combatCamera, world.getEntities());
+        renderer.getBatch().begin();
+        renderer.getBatch().draw(playerRenderer.getIdleSprite(player),
+            player.getX(), player.getY(),
+            playerRenderer.getPlayerWidth(), playerRenderer.getPlayerHeight());
+        renderer.getBatch().end();
+        monsterRenderer.render(monsters, combatCamera);
+        MapLayer devant = map.getLayers().get("devant");
+        if (devant != null) {
+            renderer.render(new int[] { map.getLayers().getIndex(devant) });
+        }
     }
 
     /**

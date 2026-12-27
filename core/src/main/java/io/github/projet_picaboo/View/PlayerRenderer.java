@@ -330,6 +330,15 @@ public class PlayerRenderer {
         return idleFrames.get(movement.get("DOWN"));
     }
 
+    /**
+     * @param player le joueur
+     * @return son image immobile, dans la direction où il regarde
+     */
+    public TextureRegion getIdleSprite(Player player) {
+        String walk = movement.get(player.getDirection().name());
+        return idleFrames.getOrDefault(walk, getCombatSprite());
+    }
+
     public void dispose() {
 
         batch.dispose();

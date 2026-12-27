@@ -77,7 +77,7 @@ public class CombatView {
             batch.draw(heroSprite, 40, 110, 96, 96);
         }
         if (enemySprite != null) {
-            batch.draw(enemySprite, 320, 10, 360, 360);
+            batch.draw(enemySprite, 400, 110, 96, 96);
         }
         //Fin de l'ajout des sprites
         font.draw(batch, titre(combat), 260, 450);
