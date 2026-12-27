@@ -1,5 +1,13 @@
 {
-  "nabot": ["Yo, tu veux quoi ?", "Mouais, tu peux aller tout droit. Et méfie-toi des slimes."],
+  "nabot": {
+    "lines": ["Yo, tu veux quoi ?"],
+    "choices": [
+      { "text": "Où aller ?", "next": "nabot_chemin" },
+      { "text": "Rien.", "next": "nabot_colere" }
+    ]
+  },
+  "nabot_chemin": ["Mouais, tu peux aller tout droit. Et méfie-toi des slimes."],
+  "nabot_colere": ["Bah ouste de ma vue !"],
   "perdu": ["Belle journée n'est ce pas ?"],
   "chat": ["Miaou !", "Le chat vous regarde, puis recommence sa toilette."]
 }

@@ -182,6 +182,9 @@ public class GameScreen extends ScreenAdapter {
         playerHUD.render(player);
         if (dialogues.isActive()) {
             dialogueBox.render(speaker.getName(), dialogues.getCurrentLine());
+            if (dialogues.isShowingChoices()) {
+                dialogueBox.renderChoices(dialogues.getChoices(), dialogues.getSelection());
+            }
         }
     }
 
@@ -218,6 +221,10 @@ public class GameScreen extends ScreenAdapter {
      * @author Arnaud
      */
     private void updateDialogue() {
+        if (dialogues.isShowingChoices()) {
+            if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) dialogues.moveSelection(-1);
+            if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) dialogues.moveSelection(1);
+        }
         if (!Gdx.input.isKeyJustPressed(Input.Keys.E)) {
             return;
         }
