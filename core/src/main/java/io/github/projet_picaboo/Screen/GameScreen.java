@@ -38,6 +38,9 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import io.github.projet_picaboo.Controller.ShopController;
 import io.github.projet_picaboo.Model.Entity.Marchand;
 
+//Arnaud pour inventaire
+import java.util.Map;
+
 /**
  * Écran d'exploration : affiche la carte, déplace le joueur, gère les passages entre cartes,
  * les dialogues avec les PNJ, et lance un combat quand le joueur touche un monstre.
@@ -96,6 +99,9 @@ public class GameScreen extends ScreenAdapter {
     // --- Combat (Raphaël) ---
     private Monster monstreIgnore; //monstre qu'on vient de fuir : pas de combat tant qu'on le touche encore
 
+    //Inventaire
+    private boolean inventoryOpen;
+
     /**
      * Charge la carte de départ et place le joueur sur son point d'apparition.
      *
@@ -141,17 +147,25 @@ public class GameScreen extends ScreenAdapter {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
         // --- Dialogues (Arnaud) : le joueur ne bouge pas pendant une conversation ---
+        if (Gdx.input.isKeyJustPressed(Input.Keys.I)
+            && !dialogues.isActive() && !shop.isOpen()) {
+            inventoryOpen = !inventoryOpen;
+        }
         if (shop.isOpen()) {
             shop.update(player);
-        } else {
+        } else if (!inventoryOpen) {
             updateDialogue();
         }
-        if (!dialogues.isActive() && !shop.isOpen()) {
+        if (!dialogues.isActive() && !shop.isOpen() && !inventoryOpen) {
             inputController.update(delta);
         } else {
-            player.setMoving(false); // évite de marcher sur place
+            player.setMoving(false);
         }
         world.update(delta);
+        if (inventoryOpen) {
+            dialogueBox.render("Inventaire - Or : " + player.getPieces() + "   (I : fermer)",
+                inventoryText());
+        }
 
         // --- Passage vers une autre carte (Sara) ---
         Warp warp = world.getWarpAt(player.getBounds());
@@ -202,6 +216,22 @@ public class GameScreen extends ScreenAdapter {
             dialogueBox.render(speaker.getName(), shop.getText(player));
             dialogueBox.renderChoices(shop.getChoices(), shop.getSelectionOnPage());
         }
+        if (inventoryOpen) {
+            dialogueBox.render("Inventaire - Or : " + player.getPieces() + "   (I : fermer)",
+                inventoryText());
+        }
+    }
+
+    /** @return un objet par ligne, avec sa quantité */
+    private String inventoryText() {
+        StringBuilder text = new StringBuilder();
+        for (Map.Entry<String, Integer> item : game.getHero().getInventaire().entrySet()) {
+            if (item.getValue() > 0) {
+                text.append(game.getItemDatabase().create(item.getKey()).getName())
+                    .append(" x").append(item.getValue()).append('\n');
+            }
+        }
+        return text.length() > 0 ? text.toString() : "Ton sac est vide.";
     }
 
     /**
