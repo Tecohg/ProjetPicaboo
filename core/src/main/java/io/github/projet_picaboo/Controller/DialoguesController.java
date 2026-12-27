@@ -4,9 +4,6 @@ import com.badlogic.gdx.*;
 import com.badlogic.gdx.utils.*;
 import io.github.projet_picaboo.Model.Dialogue.*;
 
-/**
-*Gère le déroulement des dialogue
- */
 /** Gère le déroulement d'un dialogue et le choix du joueur. */
 public class DialoguesController {
 
