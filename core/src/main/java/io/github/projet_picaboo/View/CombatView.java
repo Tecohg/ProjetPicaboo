@@ -10,6 +10,7 @@ import io.github.projet_picaboo.Controller.CombatController;
 import io.github.projet_picaboo.Model.Combat.Combat;
 import io.github.projet_picaboo.Model.Combat.Combatant;
 import io.github.projet_picaboo.Model.Combat.Status.StatusEffect;
+import com.badlogic.gdx.math.Matrix4;
 
 // Ajout Arnaud
 
@@ -23,6 +24,8 @@ public class CombatView {
     private final SpriteBatch batch = new SpriteBatch();
     private final BitmapFont font = new BitmapFont();
     private final ShapeRenderer shapes = new ShapeRenderer();
+    //on dessine toujours dans un écran de 640x480, étiré ensuite à la taille de la fenêtre
+    private final Matrix4 projection = new Matrix4().setToOrtho2D(0, 0, 640, 480);
 
     //Arnaud
     private TextureRegion heroSprite;
@@ -50,6 +53,8 @@ public class CombatView {
     public void render(Combat combat, CombatController controller) {
         String[] options = controller.getOptions();
         boolean tourJoueur = combat.getState() == Combat.State.PLAYER_TURN;
+        batch.setProjectionMatrix(projection);
+        shapes.setProjectionMatrix(projection);
 
         //formes : barres de vie et cases du menu
         shapes.begin(ShapeRenderer.ShapeType.Filled);

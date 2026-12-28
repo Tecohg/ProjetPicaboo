@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.utils.JsonReader;
 import com.badlogic.gdx.utils.JsonValue;
+import com.badlogic.gdx.graphics.Pixmap;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -109,59 +110,16 @@ public class PlayerRenderer {
 
             String nom = p.name;
             String chemin = p.getString("file");
-            int count = p.getInt("columns");
+            int count = p.getInt("columns", 1);
             boolean loop = p.getBoolean("loop", false);
 
-            if (count <= 0) {
-                Gdx.app.error(
-                    "PlayerRenderer",
-                    "Nombre de colonnes invalide : " + nom
-                );
-                continue;
-            }
-
-            Texture texture = new Texture(
-                Gdx.files.internal(chemin)
-            );
-
+            Texture texture = new Texture(Gdx.files.internal(chemin));
             textures.add(texture);
 
-            int largeur = texture.getWidth();
-            int hauteur = texture.getHeight();
+            TextureRegion[] images = decouper(texture, chemin, count);
 
-            if (count > largeur) {
-                Gdx.app.error(
-                    "PlayerRenderer",
-                    "Trop de colonnes pour : " + chemin
-                );
-                continue;
-            }
-
-            TextureRegion[] images = new TextureRegion[count];
-
-            for (int i = 0; i < count; i++) {
-
-                int x = i * largeur / count;
-                int nextX = (i + 1) * largeur / count;
-
-                images[i] = new TextureRegion(
-                    texture,
-                    x,
-                    0,
-                    nextX - x,
-                    hauteur
-                );
-            }
-
-            Animation<TextureRegion> animation =
-                new Animation<>(animationSpeed, images);
-
-            animation.setPlayMode(
-                loop
-                    ? Animation.PlayMode.LOOP
-                    : Animation.PlayMode.NORMAL
-            );
-
+            Animation<TextureRegion> animation = new Animation<>(animationSpeed, images);
+            animation.setPlayMode(loop ? Animation.PlayMode.LOOP : Animation.PlayMode.NORMAL);
             animations.put(nom, animation);
 
             if (movement.containsValue(nom)) {
@@ -169,13 +127,55 @@ public class PlayerRenderer {
             }
 
             String touche = p.getString("key", null);
-
             if (touche != null) {
                 enregistrerTouche(nom, touche);
             }
         }
     }
 
+    /**
+     * Découpe une planche d'animation en images. Dans les PNG, le personnage n'est pas toujours
+     * au même endroit dans chaque case : on cherche donc les blocs de pixels non transparents,
+     * et chaque bloc séparé des autres par du vide devient une image, coupée au plus près.
+     * Si on ne trouve aucun bloc, on coupe en "colonnes" cases de même largeur.
+     */
+    private TextureRegion[] decouper(Texture texture, String chemin, int colonnes) {
+        Pixmap pixmap = new Pixmap(Gdx.files.internal(chemin));
+        int largeur = pixmap.getWidth();
+        int hauteur = pixmap.getHeight();
+
+        List<TextureRegion> images = new ArrayList<>();
+        int debut = -1; //début du bloc en cours, -1 s'il n'y en a pas
+        for (int x = 0; x <= largeur; x++) {
+            boolean visible = x < largeur && colonneVisible(pixmap, x, hauteur);
+            if (visible && debut == -1) {
+                debut = x;
+            } else if (!visible && debut != -1) {
+                images.add(new TextureRegion(texture, debut, 0, x - debut, hauteur));
+                debut = -1;
+            }
+        }
+        pixmap.dispose();
+
+        if (images.isEmpty()) {
+            int n = Math.max(1, colonnes);
+            for (int i = 0; i < n; i++) {
+                int x = i * largeur / n;
+                images.add(new TextureRegion(texture, x, 0, (i + 1) * largeur / n - x, hauteur));
+            }
+        }
+        return images.toArray(new TextureRegion[0]);
+    }
+
+    /** @return vrai si au moins un pixel de cette colonne n'est pas transparent */
+    private boolean colonneVisible(Pixmap pixmap, int x, int hauteur) {
+        for (int y = 0; y < hauteur; y++) {
+            if ((pixmap.getPixel(x, y) & 0xFF) != 0) { //les 8 derniers bits = la transparence
+                return true;
+            }
+        }
+        return false;
+    }
     private void enregistrerTouche(String nomAnimation, String nomTouche) {
 
         int keyCode = getKeyCode(nomTouche.toUpperCase());
@@ -284,12 +284,15 @@ public class PlayerRenderer {
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
 
+        //on garde les proportions de l'image : hauteur fixe, largeur calculée, centré sur le joueur
+        float hauteurDessin = playerHeight;
+        float largeurDessin = currentFrame.getRegionWidth() * hauteurDessin / currentFrame.getRegionHeight();
         batch.draw(
             currentFrame,
-            player.getX(),
+            player.getX() + (playerWidth - largeurDessin) / 2,
             player.getY(),
-            playerWidth,
-            playerHeight
+            largeurDessin,
+            hauteurDessin
         );
 
         batch.end();
