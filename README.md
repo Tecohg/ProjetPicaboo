@@ -9,7 +9,7 @@ Le contenu du jeu (cartes, monstres, actions, objets, dialogues, marchands) est 
 
 - **Raphaël FLEURY-DENAIX** (22316105) : moteur de combat et game manager
 - **Arnaud FERRARI** (22405398) : PNJ, dialogues et interface
-- **Sara PORTELA-MARQUES** (22206405) : moteur de cartes
+- **Sara PORTELA-MARQUES** (22206405) : moteur de cartes et wrap.
 - **Sarah BOURENNANI** (22510981) : joueur et collisions
 
 ## Lancer le jeu

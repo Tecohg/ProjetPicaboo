@@ -19,6 +19,10 @@ import java.util.Map;
 
 import io.github.projet_picaboo.Model.Entity.Player;
 
+/**
+ * Dessine le joueur avec la bonne animation.
+ * Les images, les touches et les animations sont lues dans data/player.json.
+ */
 public class PlayerRenderer {
 
     private final SpriteBatch batch;
@@ -46,6 +50,7 @@ public class PlayerRenderer {
     private final int playerWidth;
     private final int playerHeight;
 
+    /** Lit player.json, puis charge les touches et les animations du joueur. */
     public PlayerRenderer() {
 
         batch = new SpriteBatch();
@@ -69,6 +74,7 @@ public class PlayerRenderer {
         );
     }
 
+    /** Lit les touches de déplacement. Sans réglage dans le JSON, on utilise les flèches. */
     private void chargerControles(JsonValue json) {
 
         if (json == null) {
@@ -89,6 +95,7 @@ public class PlayerRenderer {
         }
     }
 
+    /** Lit le nom de l'animation de marche de chaque direction. */
     private void chargerMovement(JsonValue json) {
 
         if (json == null) {
@@ -104,6 +111,11 @@ public class PlayerRenderer {
         }
     }
 
+    /**
+     * Charge toutes les animations décrites dans le JSON.
+     * @param json la liste des animations
+     * @param animationSpeed durée de chaque image, en secondes
+     */
     private void chargerAnimations(JsonValue json, float animationSpeed) {
 
         for (JsonValue p = json.child; p != null; p = p.next) {
@@ -176,6 +188,8 @@ public class PlayerRenderer {
         }
         return false;
     }
+
+    /** Associe une touche à une animation, si cette touche est encore libre. */
     private void enregistrerTouche(String nomAnimation, String nomTouche) {
 
         int keyCode = getKeyCode(nomTouche.toUpperCase());
@@ -195,6 +209,7 @@ public class PlayerRenderer {
         animationKeys.put(nomAnimation, keyCode);
     }
 
+    /** @return le code LibGDX de cette touche, ou -1 si elle est inconnue */
     private int getKeyCode(String nomTouche) {
 
         try {
@@ -221,6 +236,7 @@ public class PlayerRenderer {
         }
     }
 
+    /** Lance l'animation spéciale dont la touche vient d'être pressée. */
     public void verifierTouches() {
 
         for (Map.Entry<String, Integer> entry : animationKeys.entrySet()) {
@@ -233,6 +249,11 @@ public class PlayerRenderer {
         }
     }
 
+    /**
+     * Dessine le joueur : animation spéciale en cours, sinon marche, sinon image immobile.
+     * @param player le joueur à dessiner
+     * @param camera la caméra, pour dessiner au bon endroit
+     */
     public void render(Player player, OrthographicCamera camera) {
 
         String direction = player.getDirection().name();
@@ -298,18 +319,22 @@ public class PlayerRenderer {
         batch.end();
     }
 
+    /** @return le code de la touche ("up", "down", "left" ou "right"), ou -1 si elle n'existe pas */
     public int getControlKey(String nom) {
         return controlKeys.getOrDefault(nom.toLowerCase(), -1);
     }
 
+    /** @return true si cette animation existe */
     public boolean hasAnimation(String nom) {
         return animations.containsKey(nom);
     }
 
+    /** @return l'animation qui porte ce nom, ou null si elle n'existe pas */
     public Animation<TextureRegion> getAnimation(String nom) {
         return animations.get(nom);
     }
 
+    /** Lance une animation spéciale. Les marches et les noms inconnus sont ignorés. */
     public void playAnimation(String nom) {
 
         if (animations.containsKey(nom)
@@ -320,10 +345,12 @@ public class PlayerRenderer {
         }
     }
 
+    /** @return la largeur du joueur sur la carte, en pixels */
     public int getPlayerWidth() {
         return playerWidth;
     }
 
+    /** @return la hauteur du joueur sur la carte, en pixels */
     public int getPlayerHeight() {
         return playerHeight;
     }
@@ -342,6 +369,7 @@ public class PlayerRenderer {
         return idleFrames.getOrDefault(walk, getCombatSprite());
     }
 
+    /** Libère la mémoire graphique. */
     public void dispose() {
 
         batch.dispose();
