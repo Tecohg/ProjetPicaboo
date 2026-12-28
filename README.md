@@ -21,7 +21,8 @@ Il faut un **JDK 17 ou supérieur**. Gradle est fourni avec le projet.
 
 ## Commandes
 
-**Sur la carte**, on se déplace avec les **flèches**. **E** permet de parler à un PNJ ou à un marchand, et **I** ouvre l'inventaire. **Échap** ouvre le menu pause, d'où on peut reprendre, sauvegarder ou charger la partie. Dans un dialogue ou chez un marchand, on choisit avec **↑ / ↓** et on valide avec **Entrée**.
+**Sur la carte**, on se déplace avec les **flèches**. **E** permet de parler à un PNJ ou à un marchand, et **I** ouvre l'inventaire. **Échap** ouvre le menu pause, d'où on peut reprendre, sauvegarder ou charger la partie. 
+Dans un dialogue, on choisit une réponse avec ↑ / ↓ et on valide avec E. Chez un marchand, on choisit un objet avec ↑ / ↓, on l'achète avec Entrée, et Échap permet de partir.
 Toucher un monstre lance un combat.
 
 **En combat**, on choisit une case avec **← / →** et on valide avec **Entrée**. **Échap** ramène au menu principal. Quand le combat est fini, **Entrée** ramène sur la carte.
