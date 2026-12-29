@@ -6,7 +6,8 @@
       { "text": "Rien.", "next": "nabot_colere" }
     ]
   },
-  "nabot_chemin": ["Mouais, tu peux aller tout droit. Et méfie-toi des slimes."],
+  "nabot_chemin": ["Mouais, tu peux aller tout droit. Et méfie-toi des slimes.",
+    "Quoi que attend ! Si tu arrives à vaincre le légendaire golem, je to'ffrirai un cadeau !"],
   "nabot_colere": ["Bah ouste de ma vue !"],
   "perdu": ["Belle journée n'est ce pas ?"],
 
@@ -25,5 +26,18 @@
   "rebouteuse_petit_soin": ["Rien n'vaut une bonne bouteille !"],
   "rebouteuse_soin": ["Laisse moi finir d'appliquer le cataplasme...", "Ça fera l'affaire !"],
   "rebouteuse_soin_plein": ["Mais t'es déjà en pleine forme voyons, contrôle ton addiction à la bouteille !"],
-  "rebouteuse_soin_refus": ["Eh, je sais que je t'aime bien mais je bosse pas gratis !"]
+  "rebouteuse_soin_refus": ["Eh, je sais que je t'aime bien mais je bosse pas gratis !"],
+
+  "fou?": {
+    "lines": ["Ce monde est en train de s'écrouler..."],
+    "choices": [
+      { "text": "Qu'est ce que vous voulez dire ?", "next":  "fou_explication"},
+      { "text": "Bien sûr, bien sûr.", "next":  "fou_panique"}
+    ]
+  },
+  "fou_explication": ["Depuis le grand éboulement ayant révélé la faille, ce monde s'écroule sur lui même.",
+  "Ce qui devrait être solide ne l'est plus toujours, et des murs invisibles semblent émerger des fois...",
+  "Mais ce n'est pas tout, des gens disparaissent comme par magie !",
+    "Un ami à moi et aller s'assoir sur le ponton, à l'est du marchand et à simplement disparu sous mes yeux..."],
+  "fou_panique": ["Méfie toi du bord de terrain à l'est du marchand !!"]
 }
