@@ -41,7 +41,7 @@ public class DialoguesController {
         }
     }
 
-    /** @param step -1 pour monter, 1 pour descendre */
+    /** @param step -1 pour monter, 1 pour descendre. */
     public void moveSelection(int step) {
         if (isShowingChoices()) {
             selection = (selection + step + getChoices().size) % getChoices().size;
