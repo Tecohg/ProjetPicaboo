@@ -16,7 +16,7 @@ public class DialoguesController {
         this.dialogues = dialogues;
     }
 
-    /** @param id clé du dialogue à commencer */
+    /** @param id clé du dialogue à commencer. */
     public void start(String id) {
         current = dialogues.get(id);
         index = 0;
