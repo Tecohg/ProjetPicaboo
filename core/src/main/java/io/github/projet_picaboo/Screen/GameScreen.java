@@ -39,14 +39,17 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import io.github.projet_picaboo.Controller.ShopController;
 import io.github.projet_picaboo.Model.Entity.Marchand;
 
-// Pour inventaire
-import java.util.Map;
-
 //Pour la sauvegarde
 import io.github.projet_picaboo.Controller.PauseMenu;
 import io.github.projet_picaboo.Loader.SaveManager;
 import io.github.projet_picaboo.Model.SaveData;
 import io.github.projet_picaboo.Model.Combat.Hero;
+
+// objets de soin
+import java.util.Set;
+import io.github.projet_picaboo.Loader.HealingItemsLoader;
+import io.github.projet_picaboo.Model.Combat.CombatAction;
+import io.github.projet_picaboo.Model.Dialogue.Choice;
 
 /**
  * Écran d'exploration : affiche la carte, déplace le joueur, gère les passages entre cartes,
@@ -113,6 +116,11 @@ public class GameScreen extends ScreenAdapter {
     private String currentMap = CARTE_DEPART;
     private String currentSpawn = SPAWN_DEPART;
 
+    //Objets de soin
+    private final Set<String> healingItems = new HealingItemsLoader().load("data/items.json");
+    private int itemSelection;
+    private String itemMessage = "";
+
     /**
      * Charge la carte de départ et place le joueur sur son point d'apparition.
      *
@@ -166,10 +174,13 @@ public class GameScreen extends ScreenAdapter {
             updateMenu();
         } else if (inventoryOpen) {
             inventoryOpen = !echap;
+            updateInventory();
         } else if (libre && echap) {
             menu.open();
         } else if (libre && Gdx.input.isKeyJustPressed(Input.Keys.I)) {
             inventoryOpen = true;
+            itemSelection = 0;
+            itemMessage = "";
         } else {
             updateDialogue();
         }
@@ -179,10 +190,6 @@ public class GameScreen extends ScreenAdapter {
             player.setMoving(false);
         }
         world.update(delta);
-        if (inventoryOpen) {
-            dialogueBox.render("Inventaire - Or : " + player.getPieces() + "   (I : fermer)",
-                inventoryText());
-        }
 
         // --- Passage vers une autre carte (Sara) ---
         Warp warp = world.getWarpAt(player.getBounds());
@@ -234,8 +241,7 @@ public class GameScreen extends ScreenAdapter {
             dialogueBox.renderChoices(shop.getChoices(), shop.getSelectionOnPage());
         }
         if (inventoryOpen) {
-            dialogueBox.render("Inventaire - Or : " + player.getPieces() + "   (Échap : fermer)",
-                inventoryText());
+            renderInventory();
         }
         if (menu.isOpen()) {
             dialogueBox.render(menu.getMessage(), "");
@@ -243,16 +249,53 @@ public class GameScreen extends ScreenAdapter {
         }
     }
 
-    /** @return un objet par ligne, avec sa quantité */
-    private String inventoryText() {
-        StringBuilder text = new StringBuilder();
-        for (Map.Entry<String, Integer> item : game.getHero().getInventaire().entrySet()) {
-            if (item.getValue() > 0) {
-                text.append(game.getItemDatabase().create(item.getKey()).getName())
-                    .append(" x").append(item.getValue()).append('\n');
-            }
+    /** Choisit un objet avec les flèches, l'utilise avec Entrée. */
+    private void updateInventory() {
+        Hero hero = game.getHero();
+        List<String> ids = hero.getObjetsPossedes();
+        if (ids.isEmpty()) {
+            return;
         }
-        return text.length() > 0 ? text.toString() : "Ton sac est vide.";
+        if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+            itemSelection += ids.size() - 1;
+        }
+        if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) {
+            itemSelection++;
+        }
+        itemSelection %= ids.size();
+        if (!Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+            return;
+        }
+        String id = ids.get(itemSelection);
+        CombatAction item = game.getItemDatabase().create(id);
+        if (!healingItems.contains(id)) {
+            itemMessage = "Seulement en combat.";
+        } else if (hero.getPv() == hero.getPvMax()) {
+            itemMessage = "PV déjà au maximum.";
+        } else if (item != null && hero.retirerObjet(id)) {
+            itemMessage = item.execute(hero, hero);
+        }
+    }
+
+    /** Affiche l'or, les PV et les objets, par pages de trois. */
+    private void renderInventory() {
+        Hero hero = game.getHero();
+        List<String> ids = hero.getObjetsPossedes();
+        String status = "PV : " + hero.getPv() + "/" + hero.getPvMax() + "   "
+            + (ids.isEmpty() ? "Ton sac est vide." : itemMessage);
+        dialogueBox.render("Inventaire - Or : " + player.getPieces() + "   (Échap : fermer)", status);
+        if (ids.isEmpty()) {
+            return;
+        }
+        int selected = Math.min(itemSelection, ids.size() - 1);
+        int start = selected - selected % 3;
+        Array<Choice> page = new Array<>();
+        for (int i = start; i < Math.min(start + 3, ids.size()); i++) {
+            String id = ids.get(i);
+            page.add(new Choice(game.getItemDatabase().create(id).getName()
+                + " x" + hero.getQuantite(id), ""));
+        }
+        dialogueBox.renderChoices(page, selected - start);
     }
 
     /**

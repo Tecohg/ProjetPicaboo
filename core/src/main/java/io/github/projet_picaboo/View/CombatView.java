@@ -10,9 +10,8 @@ import io.github.projet_picaboo.Controller.CombatController;
 import io.github.projet_picaboo.Model.Combat.Combat;
 import io.github.projet_picaboo.Model.Combat.Combatant;
 import io.github.projet_picaboo.Model.Combat.Status.StatusEffect;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.math.Matrix4;
-
-// Ajout Arnaud
 
 /**
  * Vue de l'écran de combat (le « V » du MVC) : dessine le titre du tour, les combattants
@@ -24,12 +23,11 @@ public class CombatView {
     private final SpriteBatch batch = new SpriteBatch();
     private final BitmapFont font = new BitmapFont();
     private final ShapeRenderer shapes = new ShapeRenderer();
-    //on dessine toujours dans un écran de 640x480, étiré ensuite à la taille de la fenêtre
-    private final Matrix4 projection = new Matrix4().setToOrtho2D(0, 0, 640, 480);
 
     //Arnaud
     private TextureRegion heroSprite;
     private TextureRegion enemySprite;
+    private final Matrix4 projection = new Matrix4();
 
     /**
      * Choisit les images des combattants. La vue ne les libère pas.
@@ -51,17 +49,22 @@ public class CombatView {
      * @param controller le contrôleur, pour savoir quel menu est ouvert et quelle case est choisie
      */
     public void render(Combat combat, CombatController controller) {
+        float largeur = Gdx.graphics.getWidth();
+        float moitie = largeur / 2; // toute l'interface tient à gauche
+        float droite = moitie - 40 - largeurBarre(); // colonne de l'ennemi
+        font.getData().setScale(1.25f);
+        projection.setToOrtho2D(0, 0, largeur, Gdx.graphics.getHeight());
+        shapes.setProjectionMatrix(projection);
+        batch.setProjectionMatrix(projection);
         String[] options = controller.getOptions();
         boolean tourJoueur = combat.getState() == Combat.State.PLAYER_TURN;
-        batch.setProjectionMatrix(projection);
-        shapes.setProjectionMatrix(projection);
 
         //formes : barres de vie et cases du menu
         shapes.begin(ShapeRenderer.ShapeType.Filled);
         dessinerBarre(combat.getHero(), 40, 330);
-        dessinerBarre(combat.getEnemy(), 400, 330);
+        dessinerBarre(combat.getEnemy(), droite, 330);
         dessinerEnergie(combat.getHero(), 40, 290);
-        dessinerEnergie(combat.getEnemy(), 400, 290);
+        dessinerEnergie(combat.getEnemy(), droite, 290);
         int premiere = controller.getPremiereCase();
         for (int k = 0; k < CombatController.CASES_PAR_PAGE && premiere + k < options.length; k++) {
             int i = premiere + k; //le numéro de la case dans la liste complète
@@ -73,7 +76,7 @@ public class CombatView {
             } else {
                 shapes.setColor(0.18f, 0.18f, 0.18f, 1f); //case grisée
             }
-            shapes.rect(caseX(k), 40, 130, 50); //k : la position à l'écran
+            shapes.rect(caseX(k), 40, pasCase() - 10, 50); //k : la position à l'écran
         }
         shapes.end();
 
@@ -84,19 +87,19 @@ public class CombatView {
             batch.draw(heroSprite, 40, 110, 96, 96);
         }
         if (enemySprite != null) {
-            batch.draw(enemySprite, 400, 110, 96, 96);
+            batch.draw(enemySprite, droite, 110, 96, 96);
         }
         //Fin de l'ajout des sprites
-        font.draw(batch, titre(combat), 260, 450);
+        font.draw(batch, titre(combat), 0, 450, moitie, Align.center, false);
         font.draw(batch, combat.getHero().getNom(), 40, 400);
         font.draw(batch, combat.getHero().getPv() + "/" + combat.getHero().getPvMax() + " PV", 40, 320);
         font.draw(batch, combat.getHero().getEnergie() + "/" + combat.getHero().getEnergieMax() + " EN", 40, 280);
-        font.draw(batch, combat.getEnemy().getEnergie() + "/" + combat.getEnemy().getEnergieMax() + " EN", 400, 280);
-        font.draw(batch, combat.getEnemy().getNom(), 400, 400);
-        font.draw(batch, combat.getEnemy().getPv() + "/" + combat.getEnemy().getPvMax() + " PV", 400, 320);
-        font.draw(batch, combat.getMessage(), 40, 260, 560, Align.left, true); //revient à la ligne après 560 px
+        font.draw(batch, combat.getEnemy().getEnergie() + "/" + combat.getEnemy().getEnergieMax() + " EN", droite, 280);
+        font.draw(batch, combat.getEnemy().getNom(), droite, 400);
+        font.draw(batch, combat.getEnemy().getPv() + "/" + combat.getEnemy().getPvMax() + " PV", droite, 320);
+        font.draw(batch, combat.getMessage(), 40, 260, moitie - 80, Align.left, true); //revient à la ligne après 560 px
         dessinerStatuts(combat.getHero(), 40, 380);
-        dessinerStatuts(combat.getEnemy(), 400, 380);
+        dessinerStatuts(combat.getEnemy(), droite, 380);
         for (int k = 0; k < CombatController.CASES_PAR_PAGE && premiere + k < options.length; k++) {
             int i = premiere + k;
             font.setColor(controller.estDisponible(i) ? Color.WHITE : Color.GRAY);
@@ -112,7 +115,7 @@ public class CombatView {
             font.draw(batch, "<", 6, 72);
         }
         if (premiere + CombatController.CASES_PAR_PAGE < options.length) {
-            font.draw(batch, ">", 626, 72);
+            font.draw(batch, ">", moitie  - 14, 72);
         }
         font.setColor(Color.WHITE);
         batch.end();
@@ -127,18 +130,18 @@ public class CombatView {
      */
     private void dessinerBarre(Combatant c, float x, float y) {
         shapes.setColor(Color.DARK_GRAY);
-        shapes.rect(x, y, 200, 16);
+        shapes.rect(x, y, largeurBarre(), 16);
         shapes.setColor(Color.FOREST);
-        shapes.rect(x, y, 200f * c.getPv() / c.getPvMax(), 16);
+        shapes.rect(x, y, largeurBarre() * c.getPv() / c.getPvMax(), 16);
     }
 
     /** Barre d'énergie : fond gris, partie bleue proportionnelle à l'énergie actuelle. */
     private void dessinerEnergie(Combatant c, float x, float y) {
         shapes.setColor(Color.DARK_GRAY);
-        shapes.rect(x, y, 200, 10);
+        shapes.rect(x, y, largeurBarre(), 10);
         if (c.getEnergieMax() > 0) {
             shapes.setColor(Color.ROYAL);
-            shapes.rect(x, y, 200f * c.getEnergie() / c.getEnergieMax(), 10);
+            shapes.rect(x, y, largeurBarre() * c.getEnergie() / c.getEnergieMax(), 10);
         }
     }
 
@@ -151,12 +154,19 @@ public class CombatView {
         font.draw(batch, texte.toString(), x, y);
     }
 
-    /**
-     * @param i le numéro de la case dans le menu (0 pour la première)
-     * @return la position horizontale de cette case, en pixels de la fenêtre
-     */
+    /** @return l'écart entre deux cases, pour quatre cases sur la moitié gauche */
+    private float pasCase() {
+        return (Gdx.graphics.getWidth() / 2f - 30) / 4f;
+    }
+
+    /** @return la largeur des barres : 17,5 % de la fenêtre */
+    private float largeurBarre() {
+        return Gdx.graphics.getWidth() * 0.175f;
+    }
+
+    /** @return la position horizontale de la case i */
     private float caseX(int i) {
-        return 20 + i * 155;
+        return 20 + i * pasCase();
     }
 
     /**
