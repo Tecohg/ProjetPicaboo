@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="15" nextobjectid="195">
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="39" height="39" tilewidth="32" tileheight="32" infinite="0" nextlayerid="15" nextobjectid="196">
  <tileset firstgid="1" name="TX Tileset Grass" tilewidth="32" tileheight="32" tilecount="64" columns="8">
   <image source="../tilesets/TX Tileset Grass.png" width="256" height="256"/>
  </tileset>
@@ -14,7 +14,7 @@
   <object id="90" x="411.852" y="624.148" width="130" height="57"/>
   <object id="91" x="465.852" y="678.148"/>
   <object id="92" x="456.852" y="669.148" width="27" height="29"/>
-  <object id="95" x="638.852" y="207.148" width="69" height="61"/>
+  <object id="95" x="632.699" y="207.148" width="69" height="61"/>
   <object id="98" x="633.852" y="249.148" width="17" height="18"/>
   <object id="99" x="628.852" y="248.148" width="30" height="44"/>
   <object id="100" x="758.852" y="206.148" width="70" height="65"/>
@@ -53,7 +53,7 @@
   <object id="143" x="671.519" y="343.148" width="32.6667" height="31.3333"/>
   <object id="146" x="843.519" y="291.815" width="9.33333" height="27.3333"/>
   <object id="147" x="874.185" y="288.481" width="5.33333" height="30.6667"/>
-  <object id="151" x="574.852" y="397.148" width="219" height="6"/>
+  <object id="151" x="567.161" y="397.148" width="219" height="6"/>
   <object id="153" x="447.852" y="432.148" width="4" height="91"/>
   <object id="154" x="505.852" y="432.148" width="7" height="89"/>
   <object id="155" x="518.852" y="541.148"/>
@@ -82,8 +82,8 @@
   <object id="188" name="tombe2" x="773" y="1105" width="19" height="16"/>
   <object id="189" name="panneau1" x="713" y="538" width="8" height="16"/>
   <object id="190" name="panneau2" x="597" y="1052" width="9" height="16"/>
-  <object id="191" name="arche" x="790" y="490" width="24" height="64"/>
-  <object id="192" name="arche" x="846" y="490" width="24" height="64"/>
+  <object id="191" name="arche" x="783.847" y="491.538" width="24" height="64"/>
+  <object id="192" name="arche" x="841.385" y="491.538" width="24" height="64"/>
  </objectgroup>
  <objectgroup id="6" name="entites" offsetx="-13" offsety="-5">
   <object id="5" name="player" type="PlayerSpawn" x="747.066" y="151.187">
@@ -92,7 +92,7 @@
   <object id="141" name="depuis_map2" type="PlayerSpawn" x="1050" y="690">
    <point/>
   </object>
-  <object id="83" name="monster1" type="Monster" x="787" y="483">
+  <object id="83" name="&quot;Slime&quot;" type="Monster" x="787" y="483">
    <properties>
     <property name="enemy" value="slime"/>
    </properties>
@@ -112,7 +112,7 @@
    </properties>
    <point/>
   </object>
-  <object id="193" name="&quot;Marchand&quot;" type="Npc" x="968.267" y="654.15">
+  <object id="193" name="&quot;Marchand&quot;" type="Npc" x="968.267" y="684.915">
    <properties>
     <property name="dialogue" value="escrot"/>
     <property name="shop" value="arnaqueur_village"/>
@@ -124,6 +124,13 @@
    <properties>
     <property name="dialogue" value="rebouteuse"/>
     <property name="sprite" value="healeuse.jpg"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="195" name="Guide" type="Npc" x="655.998" y="518.783">
+   <properties>
+    <property name="dialogue" value="fou?"/>
+    <property name="sprite" value="fou.png"/>
    </properties>
    <point/>
   </object>
