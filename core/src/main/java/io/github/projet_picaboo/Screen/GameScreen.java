@@ -339,7 +339,11 @@ public class GameScreen extends ScreenAdapter {
             return;
         }
         if (dialogues.isActive()) {
+            Choice choix = dialogues.getSelectedChoice();
             dialogues.next();
+            if (choix != null && choix.getSoin() > 0) {
+                soigner(choix);
+            }
             if (!dialogues.isActive() && speaker instanceof Marchand) {
                 shop.open((Marchand) speaker);
             }
@@ -421,6 +425,18 @@ public class GameScreen extends ScreenAdapter {
         hero.takeDamage(hero.getPvMax() - data.pv);
         hero.viderInventaire();
         data.inventaire.forEach(hero::ajouterObjet);
+    }
+
+    /** Soigne le héros et fait payer le soin choisi. */
+    private void soigner(Choice choix) {
+        Hero hero = game.getHero();
+        if (hero.getPv() == hero.getPvMax()) {
+            dialogues.start("soin_plein");
+        } else if (player.depenserPieces(choix.getPrix())) {
+            hero.heal(choix.getSoin());
+        } else {
+            dialogues.start("soin_refus");
+        }
     }
 
     /**

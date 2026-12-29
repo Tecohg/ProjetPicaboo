@@ -9,6 +9,21 @@
   "nabot_chemin": ["Mouais, tu peux aller tout droit. Et méfie-toi des slimes."],
   "nabot_colere": ["Bah ouste de ma vue !"],
   "perdu": ["Belle journée n'est ce pas ?"],
+
   "chat": ["Miaou !", "Le chat vous regarde, puis recommence sa toilette."],
-  "escrot": ["J'ai les marchandises les moins chères de la région !"]
+
+  "escrot": ["J'ai les marchandises les moins chères de la région !"],
+
+  "rebouteuse": {
+    "lines": ["Salut p'tit truc, b'soin d'une p'tite remise en forme ?"],
+    "choices": [
+      { "text": "Petit soin", "next": "rebouteuse_petit_soin", "prix": 10, "soin": 20 },
+      { "text": "Grand soin", "next": "rebouteuse_soin", "prix": 25, "soin": 50 },
+      { "text": "Non merci", "next": "" }
+    ]
+  },
+  "rebouteuse_petit_soin": ["Rien n'vaut une bonne bouteille !"],
+  "rebouteuse_soin": ["Laisse moi finir d'appliquer le cataplasme...", "Ça fera l'affaire !"],
+  "rebouteuse_soin_plein": ["Mais t'es déjà en pleine forme voyons, contrôle ton addiction à la bouteille !"],
+  "rebouteuse_soin_refus": ["Eh, je sais que je t'aime bien mais je bosse pas gratis !"]
 }
