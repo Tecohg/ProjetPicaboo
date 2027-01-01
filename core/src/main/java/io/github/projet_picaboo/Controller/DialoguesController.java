@@ -60,7 +60,7 @@ public class DialoguesController {
     public Array<Choice> getChoices() { return current.getChoices(); }
     public int getSelection() { return selection; }
 
-    /** @return le choix surligné, ou null s'il n'y en a pas */
+    /** @return le choix surligné, ou null s'il n'y en a pas. */
     public Choice getSelectedChoice() {
         return isShowingChoices() ? getChoices().get(selection) : null;
     }
