@@ -27,7 +27,13 @@ public class DialoguesLoader {
                     Array<Choice> choices = new Array<>();
                     if (entry.isObject() && entry.has("choices")) {
                         for (JsonValue c : entry.get("choices")) {
-                            choices.add(new Choice(c.getString("text"), c.getString("next", "")));
+                            int prix = Math.max(0, c.getInt("prix", 0));
+                            int soin = Math.max(0, c.getInt("soin", 0));
+                            String text = c.getString("text");
+                            if (soin > 0) { // le prix affiché est toujours le bon
+                                text += " (+" + soin + " PV, " + prix + " pièces)";
+                            }
+                            choices.add(new Choice(text, c.getString("next", ""), prix, soin));
                         }
                     }
                     dialogues.put(entry.name,

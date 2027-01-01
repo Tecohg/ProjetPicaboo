@@ -11,6 +11,7 @@ public class DialoguesController {
     private Dialogue current;
     private int index;
     private int selection;
+    private String currentId;
 
     public DialoguesController(ObjectMap<String, Dialogue> dialogues) {
         this.dialogues = dialogues;
@@ -18,6 +19,7 @@ public class DialoguesController {
 
     /** @param id clé du dialogue à commencer. */
     public void start(String id) {
+        currentId = id;
         current = dialogues.get(id);
         index = 0;
         selection = 0;
@@ -61,5 +63,10 @@ public class DialoguesController {
     /** @return le choix surligné, ou null s'il n'y en a pas */
     public Choice getSelectedChoice() {
         return isShowingChoices() ? getChoices().get(selection) : null;
+    }
+
+    /** @return la clé du dialogue en cours */
+    public String getCurrentId() {
+        return currentId;
     }
 }

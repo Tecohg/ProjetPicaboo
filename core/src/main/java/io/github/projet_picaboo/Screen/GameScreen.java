@@ -325,10 +325,10 @@ public class GameScreen extends ScreenAdapter {
         }
     }
 
+//Arnaud
     /**
      * Avec la touche E, parle au PNJ proche ou passe à la réplique suivante.
-     *
-     * @author Arnaud
+     * POUR LES DIALOGUES DE SOIN : Rajouter "nom de dialogue de base" + "_soin_plein" et "_soin_refus" (voir la méthode soigner).
      */
     private void updateDialogue() {
         if (dialogues.isShowingChoices()) {
@@ -339,10 +339,11 @@ public class GameScreen extends ScreenAdapter {
             return;
         }
         if (dialogues.isActive()) {
+            String origine = dialogues.getCurrentId(); // avant next()
             Choice choix = dialogues.getSelectedChoice();
             dialogues.next();
             if (choix != null && choix.getSoin() > 0) {
-                soigner(choix);
+                soigner(choix, origine);
             }
             if (!dialogues.isActive() && speaker instanceof Marchand) {
                 shop.open((Marchand) speaker);
@@ -427,15 +428,15 @@ public class GameScreen extends ScreenAdapter {
         data.inventaire.forEach(hero::ajouterObjet);
     }
 
-    /** Soigne le héros et fait payer le soin choisi. */
-    private void soigner(Choice choix) {
+    /** Soigne le héros et fait payer, ou joue la réplique de refus de ce soigneur. */
+    private void soigner(Choice choix, String origine) {
         Hero hero = game.getHero();
         if (hero.getPv() == hero.getPvMax()) {
-            dialogues.start("soin_plein");
+            dialogues.start(origine + "_soin_plein");
         } else if (player.depenserPieces(choix.getPrix())) {
             hero.heal(choix.getSoin());
         } else {
-            dialogues.start("soin_refus");
+            dialogues.start(origine + "_soin_refus");
         }
     }
 
