@@ -30,7 +30,7 @@ public class PauseMenu {
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) {
             selection = (selection + 1) % OPTIONS.length;
         }
-        return open && Gdx.input.isKeyJustPressed(Input.Keys.ENTER) ? selection : -1;
+        return open && ValidationInput.isPressed() ? selection : -1;
     }
 
     public Array<Choice> getChoices() {

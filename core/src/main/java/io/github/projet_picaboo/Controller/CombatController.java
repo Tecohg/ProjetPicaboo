@@ -59,7 +59,7 @@ public class CombatController {
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE) && menu != Menu.MAIN) {
             ouvrir(Menu.MAIN); //retour au menu principal
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER) && estDisponible(selection)) {
+        if (ValidationInput.isPressed() && estDisponible(selection)) {
             valider();
         }
     }

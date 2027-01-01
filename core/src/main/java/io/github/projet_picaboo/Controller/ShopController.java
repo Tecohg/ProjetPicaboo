@@ -46,7 +46,7 @@ public class ShopController {
         if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) {
             selection = (selection + 1) % ids.size;
         }
-        if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+        if (ValidationInput.isPressed()) {
             buy(player, ids.get(selection));
         }
     }

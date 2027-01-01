@@ -9,6 +9,7 @@ import io.github.projet_picaboo.Main;
 import io.github.projet_picaboo.Model.Combat.*;
 import io.github.projet_picaboo.Model.Entity.Monster;
 import io.github.projet_picaboo.View.CombatView;
+import io.github.projet_picaboo.Controller.ValidationInput;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -102,7 +103,7 @@ public class CombatScreen extends ScreenAdapter {
         retour.renderCombatBackground(monstre);
         view.render(combat, controller);
 
-        if (etaitFini && Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+        if (etaitFini && ValidationInput.isPressed()) {
             finir();
         }
     }

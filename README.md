@@ -21,12 +21,27 @@ Il faut un **JDK 17 ou supérieur**. Gradle est fourni avec le projet.
 
 ## Commandes
 
-**Sur la carte**, on se déplace avec les **flèches**. **E** permet de parler à un PNJ ou à un marchand, et **I** ouvre l'inventaire. **Échap** ouvre le menu pause, d'où on peut reprendre, sauvegarder ou charger la partie. 
-Dans un dialogue, on choisit une réponse avec ↑ / ↓ et on valide avec E. Chez un marchand, on choisit un objet avec ↑ / ↓, on l'achète avec Entrée, et Échap permet de partir.
+**Sur la carte**, on se déplace avec les **flèches**. 
+On peut parler aux pnj et aux un marchand avec **E et Entrée** (nommé par la suite **Valider**).
+**I** ouvre l'inventaire. **Échap** ouvre le menu pause, d'où on peut reprendre, sauvegarder ou charger la partie.
+Dans un dialogue, on choisit une réponse avec ↑ / ↓ et on valide avec E. Chez un marchand, on choisit un objet avec ↑ / ↓, on l'achète avec Valider, et Échap permet de partir.
 Toucher un monstre lance un combat.
 
-**En combat**, on choisit une case avec **← / →** et on valide avec **Entrée**. **Échap** ramène au menu principal. Quand le combat est fini, **Entrée** ramène sur la carte.
+**En combat**, on choisit une case avec **← / →** et on valide avec **Valider**. **Échap** ramène au menu principal. Quand le combat est fini, **Valider** ramène sur la carte.
 Le menu propose quatre cases : **Action**, **Défendre**, **Item** et **Fuir**. Chaque action coûte ou rapporte de l'**énergie**. Défendre divise par deux les dégâts du prochain coup reçu et rend de l'énergie. S'il y a plus de 4 actions ou objets, le menu défile.
+
+## Modifier les touches pour valider
+
+Il faut se rendre dans le fichier `core/src/main/java/io.github.project_picaboo/Controller/ValidationInput` et modifier cette partie du code :
+```json
+/** @return vrai si E ou Entrée vient d'être pressée */
+public static boolean isPressed() {
+  return Gdx.input.isKeyJustPressed(Input.Keys.E)
+    || Gdx.input.isKeyJustPressed(Input.Keys.ENTER);
+}
+```
+
+Normalement si vous êtes en train de lire ça, c'est que vous vous y connaissez assez pour que ce soit suffisement clair.
 
 ## Ajouter du contenu
 
@@ -127,6 +142,25 @@ Un marchand est un PNJ qui a en plus la propriété `shop`. Elle donne la clé d
 ```json
 "arnaqueur_village": { "potion": 25, "boisson_energie": 40, "antidote": 25 }
 ```
+
+### Un soigneur
+
+Un soigneur est un PNJ ordinaire (type `Npc`, avec `dialogue` et `sprite`). Ce sont les choix de son dialogue qui le rendent soigneur : `soin` indique les PV rendus et `prix` le coût en pièces. Le montant et le prix s'affichent automatiquement à côté du choix.
+
+```json
+"rebouteuse": {
+  "lines": ["Besoin d'une remise en forme ?"],
+  "choices": [
+    { "text": "Petit soin", "next": "rebouteuse_petit_soin", "prix": 10, "soin": 20 },
+    { "text": "Non merci", "next": "" }
+  ]
+},
+"rebouteuse_petit_soin": ["Rien n'vaut une bonne bouteille !"],
+"rebouteuse_soin_plein": ["T'es déjà en pleine forme !"],
+"rebouteuse_soin_refus": ["J'bosse pas gratis !"]
+```
+
+Les répliques `_soin_plein` (PV au maximum) et `_soin_refus` (pas assez de pièces) doivent commencer par la clé du dialogue qui propose les soins. Un dialogue affiche au maximum trois choix.
 
 ### Le héros
 

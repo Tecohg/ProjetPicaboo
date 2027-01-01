@@ -32,6 +32,7 @@ import io.github.projet_picaboo.View.PlayerHUD;
 import io.github.projet_picaboo.View.PlayerRenderer;
 
 //Arnaud
+import io.github.projet_picaboo.Controller.ValidationInput;
 // Pour Sprite
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
@@ -263,7 +264,7 @@ public class GameScreen extends ScreenAdapter {
             itemSelection++;
         }
         itemSelection %= ids.size();
-        if (!Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+        if (!ValidationInput.isPressed()) {
             return;
         }
         String id = ids.get(itemSelection);
@@ -335,7 +336,7 @@ public class GameScreen extends ScreenAdapter {
             if (Gdx.input.isKeyJustPressed(Input.Keys.UP)) dialogues.moveSelection(-1);
             if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN)) dialogues.moveSelection(1);
         }
-        if (!Gdx.input.isKeyJustPressed(Input.Keys.E)) {
+        if (!ValidationInput.isPressed()) {
             return;
         }
         if (dialogues.isActive()) {
