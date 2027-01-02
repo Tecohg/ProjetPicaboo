@@ -21,6 +21,11 @@ public interface CombatAction {
         return 0;
     }
 
+    /** @return faux si l'action ne doit pas être proposée en combat */
+    default boolean isUsableInCombat() {
+        return true;
+    }
+
     /**
      * Exécute l'action, par le combattant qui agit, sur le combattant visé.
      *

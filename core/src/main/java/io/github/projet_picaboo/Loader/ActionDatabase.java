@@ -14,6 +14,7 @@ import io.github.projet_picaboo.Model.Combat.Status.Stun;
 
 import java.util.ArrayList;
 import java.util.List;
+import io.github.projet_picaboo.Model.Combat.Combatant;
 
 /**
  * Lit les actions de combat dans un fichier JSON (ex. "data/actions.json") et les construit (pattern Factory).
@@ -45,6 +46,15 @@ public class ActionDatabase {
         }
         List<Effect> effets = new ArrayList<>();
         JsonValue liste = data.get("effects");
+        // Liste vide volontaire : objet à conserver, inutilisable
+        if (liste != null && liste.size == 0) {
+            String nom = data.getString("name", id);
+            return new CombatAction() {
+                @Override public String getName() { return nom; }
+                @Override public boolean isUsableInCombat() { return false; }
+                @Override public String execute(Combatant user, Combatant target) { return ""; }
+            };
+        }
         if (liste != null) {
             for (JsonValue e : liste) {
                 Effect effet = creerEffet(e, id);

@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import io.github.projet_picaboo.Loader.DropLoader;
 
 /**
  * Écran de combat, affiché quand le joueur touche un monstre.
@@ -120,6 +121,12 @@ public class CombatScreen extends ScreenAdapter {
                 monstre.recevoirDegats(monstre.getPointsDeVie()); //le monstre disparaît de la carte
                 retour.getPlayer().gagnerExperience(combat.getEnemy().getExperience());
                 retour.getPlayer().gagnerPieces(combat.getEnemy().getPieces());
+                for (String objet : new DropLoader().roll("data/monsters.json", monstre.getEnemyId())) {
+                    boolean connu = game.getItemDatabase().create(objet) != null;
+                    if (connu) {
+                        combat.getHero().ajouterObjet(objet, 1);
+                    }
+                }
                 break;
             case DEFEAT:
                 combat.getHero().heal(combat.getHero().getPvMax()); //le héros récupère tous ses PV

@@ -14,7 +14,8 @@
       "attack2": { "row": 3, "frames": 8, "speed": 0.12 },
       "damaged": { "row": 4, "frames": 4, "speed": 0.15 },
       "death":   { "row": 5, "frames": 4, "speed": 0.15 }
-    }
+    },
+    "drops": { "item": "antidote", "chance": 1 }
   },
   "golem": {
     "name": "Golem", "hp": 60, "attack": 7, "energy": 100, "experience": 25, "pieces": 12,
@@ -28,6 +29,7 @@
     "sprite": "Golem.png", "frameSize": 32,
     "animations": {
       "idle": { "row": 0, "frames": 4, "speed": 0.2 }
-    }
+    },
+    "drops": [ { "item": "coeur_golem", "chance": 1 }, { "item": "epee", "chance": 0.2 } ]
   }
 }

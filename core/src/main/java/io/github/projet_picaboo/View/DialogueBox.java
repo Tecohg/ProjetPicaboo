@@ -30,7 +30,7 @@ public class DialogueBox {
     private final Matrix4 projection = new Matrix4().setToOrtho2D(0, 0, 640, 480);
 
    /**
-     * Le fond
+     * Affiche un titre et un texte.
      * @param name le nom
      * @param line la réplique
      */
@@ -80,7 +80,7 @@ public class DialogueBox {
     }
 
     /**
-     * Libère ce qui doit l'être
+     * Libère la mémoire graphique.
      */
     public void dispose() {
         shapes.dispose();

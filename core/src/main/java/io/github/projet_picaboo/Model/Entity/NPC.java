@@ -14,7 +14,7 @@ public class NPC extends Entity {
     private final String spritePath;
 
     /**
-     *Constructeur.
+     * Crée un PNJ avec son nom, ses dialogues et son image.
      * @param x            position horizontale sur la carte.
      * @param y            position verticale sur la carte.
      * @param name         le nom du PNJ.
@@ -33,6 +33,7 @@ public class NPC extends Entity {
         return new Rectangle(x, y, 32, 32);
     }
 
+    /** @return le nom du PNJ */
     public String getName() {
         return name;
     }

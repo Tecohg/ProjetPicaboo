@@ -2,12 +2,20 @@
   "nabot": {
     "lines": ["Yo, tu veux quoi ?"],
     "choices": [
-      { "text": "Où aller ?", "next": "nabot_chemin" },
+      { "text": "Où aller ?", "next": "nabot_quete" },
       { "text": "Rien.", "next": "nabot_colere" }
     ]
   },
+  "nabot_quete": {
+    "lines": ["T'as vraiment battu le golem !? Bah non je n'ai pas de cadeau, je me moquais de toi. Prends quand même ça. (Fin du tuto)"],
+    "objetRequis": "coeur_golem",
+    "sinon": "nabot_chemin",
+    "apres": "nabot_merci",
+    "recompense": 10
+  },
   "nabot_chemin": ["Mouais, tu peux aller tout droit. Et méfie-toi des slimes.",
-    "Quoi que attend ! Si tu arrives à vaincre le légendaire golem, je to'ffrirai un cadeau !"],
+    "Quoique, attends ! Si tu arrives à vaincre le légendaire golem, je t'offrirai un cadeau !"],
+  "nabot_merci": ["Le pig- tueur de golem ! Tout droit, comme d'hab."],
   "nabot_colere": ["Bah ouste de ma vue !"],
   "perdu": ["Belle journée n'est ce pas ?"],
 

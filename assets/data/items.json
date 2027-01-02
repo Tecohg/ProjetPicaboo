@@ -1,4 +1,6 @@
 {
+  "epee": { "name": "Epée", "effects": [], "bonusAttaque": 5 },
+
   "potion": {
     "name": "Potion",
     "effects": [ { "type": "heal", "amount": 20 } ]
@@ -15,11 +17,14 @@
     "name": "Boisson",
     "effects": [ { "type": "energy", "amount": 40 } ]
   },
+
   "bombe_toxique": {
     "name": "Bombe toxique",
     "effects": [
       { "type": "damage", "power": 1.2 },
       { "type": "poison", "amount": 3, "duration": 3, "target": "enemy" }
     ]
-  }
+  },
+
+  "coeur_golem": { "name": "Coeur de golem", "effects": [] }
 }

@@ -27,7 +27,6 @@ public abstract class Entity {
     public abstract void update(float delta);
 
     /** @return la position horizontale, en pixels */
-    //getters de position horizontal et vertical
     public float getX() {
         return x;
     }
