@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.HashMap;
 
 /**
  * Le joueur pendant un combat. Ses stats, ses actions et ses objets de départ viennent de hero.json.
@@ -14,6 +15,8 @@ public class Hero extends Combatant {
 
     private final List<String> actionIds;          //les clés de ses actions dans actions.json
     private final Map<String, Integer> inventaire; //clé de l'objet dans items.json -> quantité
+    private final Map<String, Integer> bonus = new HashMap<>();
+    private String arme = "";
 
     public Hero(String nom, int pvMax, int attaque, int energieMax, List<String> actionIds, Map<String, Integer> inventaire) {
         super(nom, pvMax, attaque, energieMax);
@@ -74,5 +77,15 @@ public class Hero extends Combatant {
     /** @return tout l'inventaire, en lecture seule */
     public Map<String, Integer> getInventaire() {
         return Collections.unmodifiableMap(inventaire);
+    }
+
+    public void definirBonus(Map<String, Integer> valeurs) { bonus.putAll(valeurs); }
+    public boolean estEquipement(String id) { return bonus.containsKey(id); }
+    public void equiper(String id) { arme = estEquipement(id) ? id : ""; }
+    public String getArme() { return arme; }
+
+    @Override
+    public int getAttaque() {
+        return super.getAttaque() + (getQuantite(arme) > 0 ? bonus.getOrDefault(arme, 0) : 0);
     }
 }

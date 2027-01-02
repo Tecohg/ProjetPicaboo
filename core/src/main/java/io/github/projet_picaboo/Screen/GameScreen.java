@@ -32,9 +32,14 @@ import io.github.projet_picaboo.View.PlayerHUD;
 import io.github.projet_picaboo.View.PlayerRenderer;
 
 //Arnaud
+//Valide Imput
 import io.github.projet_picaboo.Controller.ValidationInput;
+
 // Pour Sprite
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
+// Dialogues
+import io.github.projet_picaboo.Model.Dialogue.Dialogue;
 
 // Pour shop
 import io.github.projet_picaboo.Controller.ShopController;
@@ -51,6 +56,9 @@ import java.util.Set;
 import io.github.projet_picaboo.Loader.HealingItemsLoader;
 import io.github.projet_picaboo.Model.Combat.CombatAction;
 import io.github.projet_picaboo.Model.Dialogue.Choice;
+
+// pour l'équipement
+import io.github.projet_picaboo.Loader.EquipmentLoader;
 
 /**
  * Écran d'exploration : affiche la carte, déplace le joueur, gère les passages entre cartes,
@@ -153,8 +161,10 @@ public class GameScreen extends ScreenAdapter {
         // --- PNJ et dialogues (Arnaud) ---
         npcRenderer = new NpcRenderer();
         dialogueBox = new DialogueBox();
-        dialogues = new DialoguesController(new DialoguesLoader().load("data/dialogues.json"));
+        dialogues = new DialoguesController(
+            new DialoguesLoader().load("data/dialogues.json"), this::remettreObjet);
         shop = new ShopController(game);
+        game.getHero().definirBonus(new EquipmentLoader().load("data/items.json"));
     }
 
     /**
@@ -250,7 +260,6 @@ public class GameScreen extends ScreenAdapter {
         }
     }
 
-    /** Choisit un objet avec les flèches, l'utilise avec Entrée. */
     private void updateInventory() {
         Hero hero = game.getHero();
         List<String> ids = hero.getObjetsPossedes();
@@ -269,7 +278,10 @@ public class GameScreen extends ScreenAdapter {
         }
         String id = ids.get(itemSelection);
         CombatAction item = game.getItemDatabase().create(id);
-        if (!healingItems.contains(id)) {
+        if (hero.estEquipement(id)) {
+            hero.equiper(id.equals(hero.getArme()) ? "" : id);
+            itemMessage = hero.getArme().isEmpty() ? "Arme retirée." : "Arme équipée.";
+        } else if (!healingItems.contains(id)) {
             itemMessage = "Seulement en combat.";
         } else if (hero.getPv() == hero.getPvMax()) {
             itemMessage = "PV déjà au maximum.";
@@ -278,25 +290,29 @@ public class GameScreen extends ScreenAdapter {
         }
     }
 
-    /** Affiche l'or, les PV et les objets, par pages de trois. */
     private void renderInventory() {
         Hero hero = game.getHero();
         List<String> ids = hero.getObjetsPossedes();
-        String status = "PV : " + hero.getPv() + "/" + hero.getPvMax() + "   "
-            + (ids.isEmpty() ? "Ton sac est vide." : itemMessage);
-        dialogueBox.render("Inventaire - Or : " + player.getPieces() + "   (Échap : fermer)", status);
-        if (ids.isEmpty()) {
-            return;
-        }
-        int selected = Math.min(itemSelection, ids.size() - 1);
-        int start = selected - selected % 3;
+        String stats = "PV " + hero.getPv() + "/" + hero.getPvMax()
+            + "   Or " + player.getPieces() + "   XP " + player.getExperience()
+            + "\nArme : " + nomObjet(hero.getArme()) + "   Attaque " + hero.getAttaque();
+        dialogueBox.render("Inventaire (Échap : fermer)  " + itemMessage, stats);
+
         Array<Choice> page = new Array<>();
+        int selected = Math.max(0, Math.min(itemSelection, ids.size() - 1));
+        int start = selected - selected % 3;
         for (int i = start; i < Math.min(start + 3, ids.size()); i++) {
-            String id = ids.get(i);
-            page.add(new Choice(game.getItemDatabase().create(id).getName()
-                + " x" + hero.getQuantite(id), ""));
+            page.add(new Choice(nomObjet(ids.get(i)) + " x" + hero.getQuantite(ids.get(i)), ""));
         }
         dialogueBox.renderChoices(page, selected - start);
+    }
+
+    private String nomObjet(String id) {
+        if (id.isEmpty()) {
+            return "aucune";
+        }
+        CombatAction objet = game.getItemDatabase().create(id);
+        return objet == null ? id : objet.getName();
     }
 
     /**
@@ -414,6 +430,8 @@ public class GameScreen extends ScreenAdapter {
         data.pieces = player.getPieces();
         data.pv = game.getHero().getPv();
         data.inventaire.putAll(game.getHero().getInventaire());
+        data.quetes.addAll(dialogues.getQuetes());
+        data.arme = game.getHero().getArme();
         return data;
     }
 
@@ -427,6 +445,17 @@ public class GameScreen extends ScreenAdapter {
         hero.takeDamage(hero.getPvMax() - data.pv);
         hero.viderInventaire();
         data.inventaire.forEach(hero::ajouterObjet);
+        dialogues.restaurerQuetes(data.quetes);
+        hero.equiper(data.arme);
+    }
+
+    /** Prend l'objet demandé et donne la récompense. */
+    private boolean remettreObjet(Dialogue quete) {
+        if (!game.getHero().retirerObjet(quete.getObjetRequis())) {
+            return false;
+        }
+        player.gagnerPieces(quete.getRecompense());
+        return true;
     }
 
     /** Soigne le héros et fait payer, ou joue la réplique de refus de ce soigneur. */

@@ -104,7 +104,7 @@ public class Combat {
     public List<String> getObjetsDisponibles() {
         List<String> ids = new ArrayList<>();
         for (String id : hero.getObjetsPossedes()) {
-            if (objets.containsKey(id)) {
+            if (objets.containsKey(id) && objets.get(id).isUsableInCombat()) {
                 ids.add(id);
             }
         }

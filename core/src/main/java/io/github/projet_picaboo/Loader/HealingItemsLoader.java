@@ -16,7 +16,7 @@ public class HealingItemsLoader {
         Set<String> ids = new HashSet<>();
         try {
             for (JsonValue item : new JsonReader().parse(Gdx.files.internal(path))) {
-                boolean healOnly = item.has("effects");
+                boolean healOnly = item.has("effects") && item.get("effects").size > 0;
                 if (healOnly) {
                     for (JsonValue effect : item.get("effects")) {
                         healOnly &= effect.getString("type", "").equals("heal");

@@ -9,7 +9,7 @@ Le contenu du jeu (cartes, monstres, actions, objets, dialogues, marchands) est 
 
 - **Raphaël FLEURY-DENAIX** (22316105) : moteur de combat et game manager
 - **Arnaud FERRARI** (22405398) : PNJ, dialogues et interface
-- **Sara PORTELA-MARQUES** (22206405) : moteur de cartes et wrap.
+- **Sara PORTELA-MARQUES** (22206405) : moteur de cartes et wraps.
 - **Sarah BOURENNANI** (22510981) : joueur et collisions
 
 ## Lancer le jeu
@@ -22,7 +22,7 @@ Il faut un **JDK 17 ou supérieur**. Gradle est fourni avec le projet.
 ## Commandes
 
 **Sur la carte**, on se déplace avec les **flèches**. 
-On peut parler aux pnj et aux un marchand avec **E et Entrée** (nommé par la suite **Valider**).
+On peut parler aux pnj et aux marchand avec **E et Entrée** (nommé par la suite **Valider**).
 **I** ouvre l'inventaire. **Échap** ouvre le menu pause, d'où on peut reprendre, sauvegarder ou charger la partie.
 Dans un dialogue, on choisit une réponse avec ↑ / ↓ et on valide avec E. Chez un marchand, on choisit un objet avec ↑ / ↓, on l'achète avec Valider, et Échap permet de partir.
 Toucher un monstre lance un combat.
@@ -32,7 +32,7 @@ Le menu propose quatre cases : **Action**, **Défendre**, **Item** et **Fuir**. 
 
 ## Modifier les touches pour valider
 
-Il faut se rendre dans le fichier `core/src/main/java/io.github.project_picaboo/Controller/ValidationInput` et modifier cette partie du code :
+Il faut se rendre dans le fichier `core/src/main/java/io.github.projet_picaboo/Controller/ValidationInput` et modifier cette partie du code :
 ```json
 /** @return vrai si E ou Entrée vient d'être pressée */
 public static boolean isPressed() {
@@ -122,6 +122,10 @@ Les objets sont écrits dans `items.json`, au même format que les actions, mais
 
 Les objets de départ sont donnés dans `hero.json`, par exemple `"items": { "potion": 3, "antidote": 2 }`.
 
+### Butin, objets de quête et armes
+
+Dans `monsters.json`, `drops` liste les objets qu'un monstre peut lâcher, chacun avec sa chance entre 0 et 1. Dans `items.json`, un objet avec `"effects": []` ne peut pas être utilisé en combat. Avec `bonusAttaque`, c'est une arme, qu'on équipe depuis l'inventaire.
+
 ### Un PNJ et ses dialogues
 
 Dans Tiled, on ajoute un point de type `Npc` dans le calque `entites`, avec deux propriétés (bouton + Add Property dans Tiled) : `dialogue`, la ou les clés de ses répliques dans `dialogues.json` (séparées par des virgules), et `sprite`, son image, rangée dans `assets/Sprites/`. Ses animations se règlent dans `npcs.json`.
@@ -161,6 +165,10 @@ Un soigneur est un PNJ ordinaire (type `Npc`, avec `dialogue` et `sprite`). Ce s
 ```
 
 Les répliques `_soin_plein` (PV au maximum) et `_soin_refus` (pas assez de pièces) doivent commencer par la clé du dialogue qui propose les soins. Un dialogue affiche au maximum trois choix.
+
+### Une quête
+
+Dans `dialogues.json`, un dialogue avec `objetRequis` est une quête. `sinon` est la demande, `lines` la réplique de réussite, `apres` la réplique une fois la quête finie et `recompense` les pièces données. La première conversation donne la quête, qui ne se valide qu'une fois.
 
 ### Le héros
 

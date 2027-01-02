@@ -60,6 +60,7 @@ public class ShopController {
         }
     }
 
+    /** @return vrai si une boutique est ouverte */
     public boolean isOpen() {
         return marchand != null;
     }
@@ -81,6 +82,7 @@ public class ShopController {
         return page;
     }
 
+    /** @return la position du choix dans la page */
     public int getSelectionOnPage() {
         return selection % PAGE_SIZE;
     }

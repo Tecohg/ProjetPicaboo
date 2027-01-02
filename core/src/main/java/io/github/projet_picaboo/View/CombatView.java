@@ -39,7 +39,6 @@ public class CombatView {
         heroSprite = hero;
         enemySprite = enemy;
     }
-    //Jusqu'ici
 
     /**
      * Dessine tout l'écran de combat. À appeler à chaque frame.

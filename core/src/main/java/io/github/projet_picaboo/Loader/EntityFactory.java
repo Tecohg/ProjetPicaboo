@@ -87,7 +87,7 @@ public class EntityFactory {
         for (int i = 0; i < dialogueIds.length; i++) {
             dialogueIds[i] = dialogueIds[i].trim();
         }
-        //Ajout Arnaud, si ça bug c'est peut-être ça.
+        //Ajout Arnaud.
         String sprite = properties.get("sprite", "", String.class).trim();
         String spritePath = "Sprites/" + sprite;
         if (sprite.isEmpty() || !Gdx.files.internal(spritePath).exists()) {
