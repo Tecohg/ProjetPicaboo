@@ -72,22 +72,22 @@ public class DialoguesController {
     /** @return vrai si un dialogue est en cours */
     public boolean isActive() { return current != null; }
 
-    /** @return vrai si des choix sont affichés */
+    /** @return vrai si des choix sont affichés. */
     public boolean isShowingChoices() {
         return isActive() && index == current.getLines().size - 1 && current.getChoices().size > 0;
     }
 
-    /** @return la réplique affichée, ou null */
+    /** @return la réplique affichée, ou null. */
     public String getCurrentLine() { return isActive() ? current.getLines().get(index) : null; }
-    /** @return la clé du dialogue en cours */
+    /** @return la clé du dialogue en cours. */
     public String getCurrentId() { return currentId; }
-    /** @return les choix du dialogue en cours */
+    /** @return les choix du dialogue en cours. */
     public Array<Choice> getChoices() { return current.getChoices(); }
-    /** @return le choix surligné, ou null */
+    /** @return le choix surligné, ou null. */
     public Choice getSelectedChoice() { return isShowingChoices() ? getChoices().get(selection) : null; }
-    /** @return le numéro du choix surligné */
+    /** @return le numéro du choix surligné. */
     public int getSelection() { return selection; }
-    /** @return les quêtes données et terminées */
+    /** @return les quêtes données et terminées. */
     public Array<String> getQuetes() { return quetes; }
 
     /** Remet les quêtes d'une sauvegarde. */
