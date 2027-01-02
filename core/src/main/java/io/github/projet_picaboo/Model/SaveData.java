@@ -17,4 +17,5 @@ public class SaveData {
     public HashMap<String, Integer> inventaire = new HashMap<>();
     public Array<String> quetes = new Array<>();
     public String arme = "";
+    public boolean combatToutLeBas;
 }

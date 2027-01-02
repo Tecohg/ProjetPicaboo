@@ -7,7 +7,7 @@ import io.github.projet_picaboo.Model.Dialogue.Choice;
 /** Menu de pause : navigation au clavier. */
 public class PauseMenu {
 
-    private static final String[] OPTIONS = { "Reprendre", "Sauvegarder", "Charger" };
+    private static final String[] OPTIONS = { "Reprendre", "Sauvegarder", "Charger", "Combat" };
 
     private boolean open;
     private int selection;
@@ -33,9 +33,13 @@ public class PauseMenu {
         return open && ValidationInput.isPressed() ? selection : -1;
     }
 
+    /** @return les options à afficher */
     public Array<Choice> getChoices() {
         Array<Choice> choices = new Array<>();
         for (String option : OPTIONS) {
+            if (option.equals("Combat")) {
+                option += CombatController.isToutLeBas() ? " : tout le bas" : " : coin";
+            }
             choices.add(new Choice(option, ""));
         }
         return choices;

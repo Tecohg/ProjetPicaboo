@@ -45,11 +45,12 @@ import io.github.projet_picaboo.Model.Dialogue.Dialogue;
 import io.github.projet_picaboo.Controller.ShopController;
 import io.github.projet_picaboo.Model.Entity.Marchand;
 
-//Pour la sauvegarde
+//Pour le menu et la sauvegarde
 import io.github.projet_picaboo.Controller.PauseMenu;
 import io.github.projet_picaboo.Loader.SaveManager;
 import io.github.projet_picaboo.Model.SaveData;
 import io.github.projet_picaboo.Model.Combat.Hero;
+import io.github.projet_picaboo.Controller.CombatController;
 
 // objets de soin
 import java.util.Set;
@@ -255,8 +256,7 @@ public class GameScreen extends ScreenAdapter {
             renderInventory();
         }
         if (menu.isOpen()) {
-            dialogueBox.render(menu.getMessage(), "");
-            dialogueBox.renderChoices(menu.getChoices(), menu.getSelection());
+            dialogueBox.renderMenu(menu.getMessage(), menu.getChoices(), menu.getSelection());
         }
     }
 
@@ -418,6 +418,9 @@ public class GameScreen extends ScreenAdapter {
                 menu.setMessage("Aucune sauvegarde valide");
             }
         }
+        else if (option == 3) {
+            CombatController.changerDisposition();
+        }
     }
 
     private SaveData createSave() {
@@ -432,6 +435,7 @@ public class GameScreen extends ScreenAdapter {
         data.inventaire.putAll(game.getHero().getInventaire());
         data.quetes.addAll(dialogues.getQuetes());
         data.arme = game.getHero().getArme();
+        data.combatToutLeBas = CombatController.isToutLeBas();
         return data;
     }
 
@@ -447,6 +451,7 @@ public class GameScreen extends ScreenAdapter {
         data.inventaire.forEach(hero::ajouterObjet);
         dialogues.restaurerQuetes(data.quetes);
         hero.equiper(data.arme);
+        CombatController.setToutLeBas(data.combatToutLeBas);
     }
 
     /** Prend l'objet demandé et donne la récompense. */

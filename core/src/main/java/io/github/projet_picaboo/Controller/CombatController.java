@@ -144,4 +144,24 @@ public class CombatController {
     public int getPremiereCase() {
         return selection - selection % CASES_PAR_PAGE;
     }
+
+    private static boolean toutLeBas; // static : gardé d'un combat à l'autre
+
+    /** @return vrai si l'interface occupe toute la largeur */
+    public static boolean isToutLeBas() {
+        return toutLeBas;
+    }
+
+    /** Passe du coin à toute la largeur, et inversement. */
+    public static void changerDisposition() {
+        toutLeBas = !toutLeBas;
+    }
+
+    /**
+     * Applique la disposition d'une sauvegarde.
+     * @param valeur vrai pour occuper toute la largeur
+     */
+    public static void setToutLeBas(boolean valeur) {
+        toutLeBas = valeur;
+    }
 }

@@ -28,6 +28,7 @@ public class CombatView {
     private TextureRegion heroSprite;
     private TextureRegion enemySprite;
     private final Matrix4 projection = new Matrix4();
+    private float zone; // largeur occupée par l'interface
 
     /**
      * Choisit les images des combattants. La vue ne les libère pas.
@@ -49,9 +50,10 @@ public class CombatView {
      */
     public void render(Combat combat, CombatController controller) {
         float largeur = Gdx.graphics.getWidth();
-        float moitie = largeur / 2; // toute l'interface tient à gauche
+        zone = CombatController.isToutLeBas() ? largeur : largeur / 2;
+        float moitie = zone;
         float droite = moitie - 40 - largeurBarre(); // colonne de l'ennemi
-        font.getData().setScale(1.25f);
+        font.getData().setScale(1.4f);
         projection.setToOrtho2D(0, 0, largeur, Gdx.graphics.getHeight());
         shapes.setProjectionMatrix(projection);
         batch.setProjectionMatrix(projection);
@@ -153,9 +155,14 @@ public class CombatView {
         font.draw(batch, texte.toString(), x, y);
     }
 
-    /** @return l'écart entre deux cases, pour quatre cases sur la moitié gauche */
+    /** @return vrai si la zone est trop étroite pour quatre cases alignées */
+    private boolean petiteFenetre() {
+        return zone < 500;
+    }
+
+    /** @return l'écart entre deux cases voisines */
     private float pasCase() {
-        return (Gdx.graphics.getWidth() / 2f - 30) / 4f;
+        return (zone - 30) / (petiteFenetre() ? 2 : 4);
     }
 
     /** @return la largeur des barres : 17,5 % de la fenêtre */

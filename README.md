@@ -23,8 +23,10 @@ Il faut un **JDK 17 ou supérieur**. Gradle est fourni avec le projet.
 
 **Sur la carte**, on se déplace avec les **flèches**. 
 On peut parler aux pnj et aux marchand avec **E et Entrée** (nommé par la suite **Valider**).
-**I** ouvre l'inventaire. **Échap** ouvre le menu pause, d'où on peut reprendre, sauvegarder ou charger la partie.
-Dans un dialogue, on choisit une réponse avec ↑ / ↓ et on valide avec E. Chez un marchand, on choisit un objet avec ↑ / ↓, on l'achète avec Valider, et Échap permet de partir.
+**I** ouvre l'inventaire. 
+**Échap** ouvre le menu pause, d'où on peut reprendre, sauvegarder, charger la partie ou choisir si l'interface de combat s'affiche dans le coin ou sur tout le bas. 
+Dans un dialogue, on choisit une réponse avec ↑ / ↓ et on valide avec E. 
+Chez un marchand, on choisit un objet avec ↑ / ↓, on l'achète avec Valider, et Échap permet de partir.
 Toucher un monstre lance un combat.
 
 **En combat**, on choisit une case avec **← / →** et on valide avec **Valider**. **Échap** ramène au menu principal. Quand le combat est fini, **Valider** ramène sur la carte.
